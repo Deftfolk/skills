@@ -1,0 +1,7 @@
+# Deftfolk skill routing
+
+For integration work run `python3 tools/pick.py --list` only if the topic is unclear. Load one guide with `python3 tools/pick.py TOPIC --repo PATH_TO_DEFTFOLK`. Examples are `mattermost-thread`, `holmesgpt`, `temporal` and `gh-aw`. Add one explicit persona skill such as `df-triage-impact` only for role-specific judgment. Follow the target checkout's instructions and inspect the named symbols first. If a source changed, compare just those contracts before relying on the guide.
+
+Avoid bulk-reading catalogs, logs and skill trees. Use fixtures, keep production credentials out of context and report skipped checks. This pack grants no execution authority.
+
+For edits here keep Markdown canonical, update the README and routing metadata, and run `python3 -B -m unittest discover -s tests -v`. Only refresh mapped hashes after reviewing the source change.

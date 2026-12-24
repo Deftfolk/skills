@@ -14,12 +14,12 @@ Target repository, observed problem, reproduction or desired behavior, approved 
 ## Procedure
 
 1. Check duplicates and current behavior. Reference the accepted design version. Separate independent outcomes.
-2. Write 2 to 6 numbered criteria using exact preconditions, input and observable result. Include the negative case most likely to break a legitimate use.
-3. Define exclusions, dependencies, migration constraints and verification owner. Preserve prior approved revisions. Send scope changes back for fresh authorization.
+2. Sweep empty, missing, malformed, large, duplicate, first and last inputs and existing callers. Assign each relevant boundary to a criterion, an explicit assumption or an exclusion. Write 2 to 6 numbered criteria using exact preconditions, input and observable result. Include the negative case most likely to break a legitimate use.
+3. Estimate changed files and directories from the target tree. List only genuine build or test prerequisites. Check for cycles. Define migration constraints and verification owner. Preserve prior approved revisions. Send scope changes back for fresh authorization.
 
 ## Result
 
-Return Problem, Acceptance criteria, Out of scope, Size (S/M/L) and Priority (P1/P2/P3 with reason). Return the complete draft to the authorized issue adapter.
+Use level-two Markdown headings in order for Problem, Acceptance criteria, Assumptions, Out of scope, Touches, Depends on, Size (S/M/L) and Priority (P1/P2/P3 with reason). Write one assumption per line or `none`. Put each repository-relative path in backticks on its own list item. Include affected tests and docs, prefer specific files and end directory names with a slash. Use only `#N`, `owner/repo#N` or `none` under Depends on. Return the complete draft to the authorized issue adapter.
 
 Return the full deliverable in the result field when available. Keep the summary short. Attach the request and revision, redacted evidence references, open questions and next accountable role. Use the caller's stricter output format where required. A suggested handoff does not dispatch another worker.
 

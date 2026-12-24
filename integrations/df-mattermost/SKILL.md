@@ -1,0 +1,35 @@
+---
+name: df-mattermost
+description: Use when configuring Mattermost bot identities, owner mentions or silent replies in Deftfolk. Provides source locations and offline acceptance checks.
+---
+
+# Mattermost
+
+Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 16067ce. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
+
+## Start here
+
+- `deploy/bin/deftfolk_configure.py`
+- `crew/hermes/profiles.json`
+- `crew/skills/chief-of-staff/conversation/SKILL.md`
+
+## Procedure
+
+1. Trace configure_mattermost for profile loop, private decisions and crew channels, membership and per-bot token reuse. The separate SRE setup owns ops. Verify an existing username is the expected bot before issuing credentials. Add a refusal test for a human name collision.
+2. In configure_hermes inspect the effective environment after profile overrides. Preserve MATTERMOST_ALLOWED_USERS from MM_OWNER_ID, REQUIRE_MENTION=true, REPLY_MODE=thread and ALLOW_BOTS=none under the MATTERMOST_ prefix. Preserve suppression of tool progress and restart noise.
+3. For a silent bot check identity, membership, enabled platform, home channel, owner ID and explicit mention in that order. Do not assume DM or unmentioned follow-up support from the flags alone. Route asynchronous results through df-mattermost-thread.
+
+## Prove the change
+
+Capture fake provisioning twice. Expect one distinct credential per profile, no extra issuance on repeat and no credentials in logs. Check owner mention, stranger, bot echo and DM separately. Config assertions alone cannot prove gateway behavior.
+
+From the target checkout run the relevant checks below, then its required suite. A skipped dependency leaves the associated behavior unverified.
+
+```sh
+python3 -B -m unittest discover -s tests -p 'test_crew.py'
+python3 -B -m unittest discover -s tests -p 'test_jobs.py'
+```
+
+## Check before you hand off
+
+Report changed contract, test evidence, remaining live checks and rollback in four short bullets. If a gate or required input is absent, stop that action and name the gap.

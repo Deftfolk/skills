@@ -1,0 +1,411 @@
+{
+  "baseline": "16067ce0c238ba912c52fb5dbdac6f53971fb7f9",
+  "routes": {
+    "mattermost": {
+      "summary": "configuring Mattermost bot identities, owner mentions or silent replies",
+      "roles": [
+        "chief-of-staff",
+        "platform"
+      ],
+      "sources": [
+        "deploy/bin/deftfolk_configure.py",
+        "crew/hermes/profiles.json",
+        "crew/skills/chief-of-staff/conversation/SKILL.md"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_jobs.py"
+      ]
+    },
+    "mattermost-thread": {
+      "summary": "carrying a Mattermost request through asynchronous replies, retries or handoffs",
+      "roles": [
+        "chief-of-staff",
+        "product-engineer"
+      ],
+      "sources": [
+        "crew/process/activities.py",
+        "crew/process/worker.py",
+        "crew/process/posts.py",
+        "deploy/sre/bridge/sre_bridge.py"
+      ],
+      "tests": [
+        "tests/test_process.py",
+        "tests/test_sre.py"
+      ]
+    },
+    "hermes": {
+      "summary": "adding a Hermes profile, changing tool permissions or mounting a selected skill",
+      "roles": [
+        "platform",
+        "chief-of-staff"
+      ],
+      "sources": [
+        "crew/hermes/profiles.json",
+        "deploy/bin/deftfolk_configure.py",
+        "deploy/kube/deftfolk.yaml",
+        "crew/personas/pm/SOUL.md"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_hardening.py"
+      ]
+    },
+    "kanban": {
+      "summary": "routing Hermes Kanban cards, research delegation or blocked assignments",
+      "roles": [
+        "chief-of-staff",
+        "pm",
+        "researcher"
+      ],
+      "sources": [
+        "crew/skills/chief-of-staff/conversation/SKILL.md",
+        "crew/skills/pm/research/SKILL.md",
+        "crew/process/activities.py",
+        "crew/process/delivery.py"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_process.py",
+        "tests/test_answers.py"
+      ]
+    },
+    "outbox": {
+      "summary": "repairing research answers, design drafts or the GitHub draft outbox",
+      "roles": [
+        "pm",
+        "marketing",
+        "researcher"
+      ],
+      "sources": [
+        "crew/scripts/common/draft_path.py",
+        "crew/scripts/pm/answers.py",
+        "crew/process/activities.py",
+        "crew/actions/propose-draft.yml"
+      ],
+      "tests": [
+        "tests/test_outbox.py",
+        "tests/test_answers.py",
+        "tests/test_process.py"
+      ]
+    },
+    "holmesgpt": {
+      "summary": "integrating HolmesGPT investigation, CLI ask or streaming tool results",
+      "roles": [
+        "sre",
+        "ai-evaluator"
+      ],
+      "sources": [
+        "deploy/sre/bridge/sre_bridge.py",
+        "deploy/bin/deftfolk_sre.py",
+        "deploy/sre/holmes/toolsets.yaml",
+        "deploy/sre/prompts/incident.txt"
+      ],
+      "tests": [
+        "tests/test_sre.py",
+        "tests/test_sre_actions.py"
+      ]
+    },
+    "holmes-runbook": {
+      "summary": "adding a HolmesGPT runbook, alert mapping or SRE evaluation fixture",
+      "roles": [
+        "sre",
+        "ai-evaluator"
+      ],
+      "sources": [
+        "deploy/sre/alerts.json",
+        "deploy/sre/skills/mattermost-down/SKILL.md",
+        "deploy/sre/evals/run_evals.py",
+        "deploy/sre/evals/cases/mattermost-down-postgres-oom.json",
+        "deploy/sre/bridge/sre_bridge.py"
+      ],
+      "tests": [
+        "tests/test_sre.py",
+        "tests/test_sre_contract.py"
+      ]
+    },
+    "alertmanager": {
+      "summary": "connecting Prometheus alerts through Alertmanager to Mattermost incident threads",
+      "roles": [
+        "sre",
+        "platform"
+      ],
+      "sources": [
+        "deploy/sre/alerts.json",
+        "deploy/sre/rules_test.yml",
+        "deploy/sre/prometheus.yml",
+        "deploy/sre/alertmanager.yml",
+        "deploy/sre/bridge/sre_bridge.py"
+      ],
+      "tests": [
+        "tests/test_sre.py"
+      ]
+    },
+    "sre-actions": {
+      "summary": "changing guarded SRE proposals, owner reactions or remediation policy",
+      "roles": [
+        "sre",
+        "security"
+      ],
+      "sources": [
+        "deploy/sre/actions.json",
+        "deploy/sre/bridge/sre_actions.py",
+        "deploy/sre/actuator/sre_actuator.py",
+        "docs/SRE-CONTRACT.md"
+      ],
+      "tests": [
+        "tests/test_sre_actions.py",
+        "tests/test_sre_contract.py"
+      ]
+    },
+    "temporal": {
+      "summary": "changing Temporal workflow history, retry semantics or durable handoffs",
+      "roles": [
+        "platform",
+        "chief-of-staff"
+      ],
+      "sources": [
+        "crew/process/delivery.py",
+        "crew/process/activities.py",
+        "crew/process/rules.py",
+        "crew/process/worker.py",
+        "tests/record_histories.py"
+      ],
+      "tests": [
+        "tests/test_process.py"
+      ]
+    },
+    "github-apps": {
+      "summary": "connecting a repository, troubleshooting GitHub App access or changing MCP permissions",
+      "roles": [
+        "platform",
+        "security"
+      ],
+      "sources": [
+        "deploy/bin/deftfolk_connect.py",
+        "crew/apps.json",
+        "deploy/bin/deftfolk_configure.py",
+        "crew/hermes/profiles.json"
+      ],
+      "tests": [
+        "tests/test_connect.py",
+        "tests/test_crew.py"
+      ]
+    },
+    "gh-aw": {
+      "summary": "editing GitHub Agentic Workflows for implementation, review or verified delivery",
+      "roles": [
+        "engineer",
+        "reviewer"
+      ],
+      "sources": [
+        "crew/workflows/engineer.md",
+        "crew/workflows/reviewer.md",
+        "deploy/bin/deftfolk_connect.py",
+        "crew/process/activities.py",
+        "crew/process/rules.py"
+      ],
+      "tests": [
+        "tests/test_workflow_yaml.py",
+        "tests/test_crew.py",
+        "tests/test_process.py"
+      ]
+    },
+    "openshell": {
+      "summary": "reviewing OpenShell sandbox boundaries, workload policies or rollback",
+      "roles": [
+        "security",
+        "platform"
+      ],
+      "sources": [
+        "deploy/openshell/openshell.json",
+        "deploy/openshell/policies/hermes.yaml",
+        "deploy/openshell/policies/holmes.yaml",
+        "deploy/bin/deftfolk_openshell.py"
+      ],
+      "tests": [
+        "tests/test_openshell.py",
+        "tests/test_hardening.py"
+      ]
+    },
+    "models": {
+      "summary": "changing model endpoints, fallback selection, token metering or budget holds",
+      "roles": [
+        "finops",
+        "ai-evaluator"
+      ],
+      "sources": [
+        "crew/models.example.json",
+        "crew/spend.example.json",
+        "crew/scripts/common/spend.py",
+        "deploy/bin/deftfolk_configure.py",
+        "crew/workflows/engineer.md",
+        "crew/workflows/reviewer.md"
+      ],
+      "tests": [
+        "tests/test_spend.py",
+        "tests/test_crew.py"
+      ]
+    },
+    "research-web": {
+      "summary": "connecting SearXNG search, extraction backends or restricted research",
+      "roles": [
+        "researcher",
+        "pm"
+      ],
+      "sources": [
+        "crew/hermes/profiles.json",
+        "deploy/bin/deftfolk_configure.py",
+        "deploy/searxng/settings.yml",
+        "crew/skills/researcher/deep-research/SKILL.md"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_hardening.py"
+      ]
+    },
+    "podman": {
+      "summary": "changing the Podman stack, Ansible inputs or deployment wiring",
+      "roles": [
+        "platform",
+        "sre"
+      ],
+      "sources": [
+        "deploy/kube/deftfolk.yaml",
+        "deploy/ansible/roles/inputs/tasks/main.yml",
+        "deploy/config.example.env",
+        "deploy/bin/deftfolk_doctor.py",
+        "deploy/sre/render.py"
+      ],
+      "tests": [
+        "tests/test_ansible.py",
+        "tests/test_doctor.py",
+        "tests/test_upgrade.py"
+      ]
+    },
+    "sre-chat": {
+      "summary": "designing a read-only Mattermost to HolmesGPT question path for ops",
+      "roles": [
+        "sre",
+        "security"
+      ],
+      "sources": [
+        "deploy/bin/deftfolk_sre.py",
+        "deploy/sre/bridge/sre_bridge.py",
+        "deploy/sre/prompts/chat.txt",
+        "tests/test_sre.py"
+      ],
+      "tests": [
+        "tests/test_sre.py",
+        "tests/test_sre_actions.py"
+      ]
+    },
+    "persona-import": {
+      "summary": "bringing one portable persona skill into the native Deftfolk crew",
+      "roles": [
+        "chief-of-staff",
+        "platform"
+      ],
+      "sources": [
+        "crew/hermes/profiles.json",
+        "crew/skills/chief-of-staff/conversation/SKILL.md",
+        "crew/skills/pm/write-spec/SKILL.md",
+        "crew/skills/pm/research/SKILL.md",
+        "deploy/kube/deftfolk.yaml"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_jobs.py"
+      ]
+    },
+    "ordering": {
+      "summary": "adding dependency-aware specs or debugging held engineering work",
+      "roles": [
+        "pm",
+        "engineer",
+        "chief-of-staff"
+      ],
+      "sources": [
+        "crew/skills/pm/write-spec/SKILL.md",
+        "crew/scripts/chief-of-staff/delivery_state.py",
+        "crew/process/rules.py",
+        "crew/process/delivery.py",
+        "crew/process/activities.py"
+      ],
+      "tests": [
+        "tests/test_ordering.py",
+        "tests/test_process.py",
+        "tests/test_crew.py"
+      ]
+    }
+  },
+  "sha256": {
+    "crew/actions/propose-draft.yml": "84cf5bf0fea2a6f1989054c2bfbc34f672b2a44705eeec4234a40512a220de9e",
+    "crew/apps.json": "f8aba4010b019b3e187a32869982471fad1b83d8e00735f80de5687508581ccb",
+    "crew/hermes/profiles.json": "0b675638940f97431ec312e17fb5905d5c6a83e7691d4b470ed0d7623586b746",
+    "crew/models.example.json": "5a51ddb69821e1671e347efdf515da52258a8ac1bbe390056df7f19006e1d139",
+    "crew/personas/pm/SOUL.md": "7b4baf1a66efa01629dc409c7fa67e0a45312413138c894334cfaff235922fdb",
+    "crew/process/activities.py": "ef532be342d17be56983a7dc1ea857245327dad12b61f8b11248aae6803a2880",
+    "crew/process/delivery.py": "850dc2dfb335bdc1e3db9f6de01d00fa5bcd44bd131148bc03b1cc9d89c00f74",
+    "crew/process/posts.py": "9ecab55645d8c96b2955a574c072a9bfb830b8ebf50b4e55eea62374947d142f",
+    "crew/process/rules.py": "eb761e178d9c6f3a5dd8c1540a8a2a97ce6614ecee1bfc5d1080649435dbb00c",
+    "crew/process/worker.py": "6eef2f76b8af298d3972d211c91a294169f6b36bc19cdab5d8cdd10ef9e5f1f7",
+    "crew/scripts/chief-of-staff/delivery_state.py": "5f7117439dcb9bffd12731973bac56e2eb0b7d80bfe2f859ba9b345394482e38",
+    "crew/scripts/common/draft_path.py": "6317027b3f25dd4295c80ffe3b09fab9ca5b359afccef14aea336cb0de08bfaa",
+    "crew/scripts/common/spend.py": "c1363a8728f7439c04b7de56bef445ea46d3843c483f5e97de244c99af9e5255",
+    "crew/scripts/pm/answers.py": "088b3c47f9b7751103e654cc09820beb5c50bd09aa6f04308be592c18076a151",
+    "crew/skills/chief-of-staff/conversation/SKILL.md": "d241a78d49aea3fc9323b48b5028dbce3768ca174828d39eb0b5a56cc6fb90c8",
+    "crew/skills/pm/research/SKILL.md": "aa7f56d8edd0facf4a6657a939f96798a4fb714e8184042867caad4f2fcebc83",
+    "crew/skills/pm/write-spec/SKILL.md": "2d4ab4376399ae75688f6a0885f47765e445dd2900ed152ae125a8faeba504ac",
+    "crew/skills/researcher/deep-research/SKILL.md": "ee1d44668d67840793b92112e4b835065542d74ec5faf2caf11bd1d2c49b735b",
+    "crew/spend.example.json": "337b5b7c6529bdc3e42b1501909c3ff1acc1973c0a6f55bcfe35f332b25260ca",
+    "crew/workflows/engineer.md": "dbabe50154b971ba013ff29a4197de0fd17b923f7ea33d501bcc875631ea7f1d",
+    "crew/workflows/reviewer.md": "7ee01ab23992acd0651288c0af8efaf162bd652dd2f5b4183d1d0bb67679d86d",
+    "deploy/ansible/roles/inputs/tasks/main.yml": "66a542bb63cada148ff935ff7bcd3f979a2a219e434440a9867d589ca0135ef3",
+    "deploy/bin/deftfolk_configure.py": "687f7ddf93cc216b97c0236f05506c7e71c5d54ec9d7d0415c08a64359859216",
+    "deploy/bin/deftfolk_connect.py": "af39ff07d8ea498542aa7019c38bbbb7d14d5713d54a4317fbbfed8728effa75",
+    "deploy/bin/deftfolk_doctor.py": "15e0021111f65afc898071594b441041690a0feacc2c8c7c047980c4fd43b759",
+    "deploy/bin/deftfolk_openshell.py": "7021c8b799e237166255e6512f20a57e3d1a8140066ea1cfbf4e9e041e2123f0",
+    "deploy/bin/deftfolk_sre.py": "01270242c5ff6b1249c93163098f508402ead3891f990fd13bdce04d185d9fb3",
+    "deploy/config.example.env": "22be13c6aa6c166ee95b51d4d5867a822aff356350941e377f9a64fc318884e0",
+    "deploy/kube/deftfolk.yaml": "eb750a1973bda429e1e3306b059c7bbecb1db307d44d6306528abe98fd91fb4d",
+    "deploy/openshell/openshell.json": "707cd1fb65b59cbc68ab563287f82053e5dcc19d02df971be437a6d46bd2cd42",
+    "deploy/openshell/policies/hermes.yaml": "15cf2d5bfd175845100340314440863026e7b938fe9c02f4aebf92e2d7361e01",
+    "deploy/openshell/policies/holmes.yaml": "8bf5985c200f2345120d5bf3cb5b2eaa79a549203a977dbd25f9457d983d63f5",
+    "deploy/searxng/settings.yml": "7f2b21a21bf809bfa88b846116f254d3cae252a1890179654e6d6df27487d47f",
+    "deploy/sre/actions.json": "1aa6d05f4d15c12d23449311be5c7c4db27d3c742ab50908d4e50e68d5090ed2",
+    "deploy/sre/actuator/sre_actuator.py": "4b4973551f7e4eababa7c117fcfcbaf21e7fca48d6b083a891465acd51475ccf",
+    "deploy/sre/alertmanager.yml": "fcbc312088b14ca5687088018a7bca34532db8bd60e033c633b4e8b62c64e725",
+    "deploy/sre/alerts.json": "cc6122c73035e6f8c383785be118bd284b17f6a9bde961914443e4b19f46c9bf",
+    "deploy/sre/bridge/sre_actions.py": "fa1ac10fa1b2a2b85d0083909b68781e4c78c7d90c2af689aa92b71a316b9039",
+    "deploy/sre/bridge/sre_bridge.py": "2429c7265376c7e7f85fd835d5dbde1cf89207014ee36da1831c094c7c1d134a",
+    "deploy/sre/evals/cases/mattermost-down-postgres-oom.json": "251eab50094ed1d0987dd912407cae51ff345263250369c89c6cf037c80dd217",
+    "deploy/sre/evals/run_evals.py": "74c884e29031484767d8ea005d309a1d82bb5ecb21d987bb704ee557b6b85e37",
+    "deploy/sre/holmes/toolsets.yaml": "a5d94093d255b96b4e20a4bc570323c30f119467d117a72f9c25e0d15822387a",
+    "deploy/sre/prometheus.yml": "fa44ab233c22507be17595b86db0a1e68891fc91f3462ee7b66e2a192e7c9c2c",
+    "deploy/sre/prompts/chat.txt": "4bfecf18972909a0c5bacc0fd90c0f9a5a9887f50874611d7dde298074f54566",
+    "deploy/sre/prompts/incident.txt": "5f38745eb639e0e43d6401b2a76e4daf318cfaee1428c8db206427c571078407",
+    "deploy/sre/render.py": "6f4573e392bf0b43def93fdabbf18b52d631df1fbe3abf2edc3d8fdb244f2f95",
+    "deploy/sre/rules_test.yml": "2f0c2f000fe471ff129dcb4002a19e6b9bc8f580e94b773cff09c505255683b4",
+    "deploy/sre/skills/mattermost-down/SKILL.md": "11047e06ff145ab00444578940e07d7779d74c845ce6cb0df84c4a45f9f431a7",
+    "docs/SRE-CONTRACT.md": "c95a54411a78534cbde566d02cf67e700a6b50a02c059e82128998a6d51df5a3",
+    "tests/record_histories.py": "d38d9ce00943ed0a3503c66d92ad8caaaf6fd97e4303ff797aaf0b516b148bd0",
+    "tests/test_ansible.py": "e67a0f13822f78b094edb197c1ae1f078e35f107aac0053f7351fc3e100c0c04",
+    "tests/test_answers.py": "e60fc313aae537db7efa790c1dec2e64ffc9c25775b03bc4fecdc12b2e49caad",
+    "tests/test_connect.py": "98680b8c2566154c92002c7136c6fa59e51b162b58187c4f565fa22c69c09394",
+    "tests/test_crew.py": "fd11e6860a15e0ea5d8b95be07480f25112c3d610442e580398f30102d907cbf",
+    "tests/test_doctor.py": "296b76d80064a822c5d30d00363d8d5e51d52444c6d48c7285dfa034fd8bd7df",
+    "tests/test_hardening.py": "6a7cab8e2f439a4ffff08f0e6f3531783853dda70d5159719f1a82e3e8ad4bfc",
+    "tests/test_jobs.py": "a54eee15910db0de0610d3479d64d38585ae78ed6b8235fb67efb9b33789458b",
+    "tests/test_openshell.py": "8dd3814ed79876ea2748e92135b7ce20d890a5f2ef8201ead4f8ea0df2ee3e55",
+    "tests/test_ordering.py": "bc5863c71651926240743bb0bace0a9684d3d7e07b1d887ab93a1fb4192e1032",
+    "tests/test_outbox.py": "ab7b7d0d43a1431a3d4b5b30827a4fcf21df6e3b505af1944941b776262587e1",
+    "tests/test_process.py": "053de0a84e1a5f8ad7b0771867ab8373947ca9e775d7dfeefc84f1b380388af8",
+    "tests/test_spend.py": "7ae633c8e96b2a842db3996d5664c3a2124db8432580f9fa5df73041327cbbcf",
+    "tests/test_sre.py": "094d09ad283ed937ff9de884c5a3da820c0b064cb77244a1ae768a36e56dab20",
+    "tests/test_sre_actions.py": "d344819e61a3edfd334825a40fb46bb4129c55fea964b4cc6dae060883694052",
+    "tests/test_sre_contract.py": "f4d29bc53555fe105e213fcf7faf7dff513225b757f539db7532c34765ea6b28",
+    "tests/test_upgrade.py": "da9c71d7cc228ce7428865503f8daf74a6c17476b5a0b436a44d3c586e99f650",
+    "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b"
+  }
+}

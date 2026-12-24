@@ -1,10 +1,92 @@
 # Deftfolk Skills
 
-Portable instructions for an AI team working across product discovery, engineering, field deployments and operations. Start with one persona and add a specialist only when their evidence can change the decision.
+**Give a coding agent one integration task without making it rediscover the whole stack.** Pick a guide for the code being changed, a persona skill for a judgment call, or a playbook for a team handoff.
 
-**Example.** A user reports duplicate imports. Support checks for a known issue. The field engineer reproduces the retry with synthetic data. The product engineer checks whether identical content might be intentional. The PM writes criteria for both cases. An authorized builder implements the change and an independent reviewer checks it. The field engineer verifies the original journey after deployment. A configuration fix can skip the entire build path.
+| Choose | Use it for | Example |
+|---|---|---|
+| [19 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
+| [31 skills across 24 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
+| [10 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
 
-## Use one skill
+The guides reference [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9). These instructions do not install bots, change permissions or start workflows.
+
+## Start in Claude Code
+
+Use sibling checkouts named `skills` and `deftfolk`. Run these commands from the parent folder, skipping clones you already have. The selector needs Python 3.10+ and the standard library.
+
+```sh
+git clone https://github.com/Deftfolk/skills.git skills
+git clone https://github.com/Deftfolk/deftfolk.git deftfolk
+cd deftfolk
+python3 ../skills/tools/pick.py --list
+```
+
+**Already in a Claude Code session?** Paste this from the Deftfolk repository, replacing the example task as needed.
+
+```text
+Follow this checkout's AGENTS.md. Run python3 ../skills/tools/pick.py mattermost-thread --repo .
+Use that one guide and inspect the named code paths. Trace a delayed reply
+back to its original thread. Find where the root ID is lost and propose the
+smallest compatible fix and a regression test for a lost post response.
+Report current behavior separately from proposed behavior. No live calls.
+```
+
+**Starting a fresh session?** Create a temporary local plugin containing only the guides you select. This example covers an owner asking HolmesGPT a question in Mattermost.
+
+```sh
+plugin_dir="$(python3 ../skills/tools/pick.py sre-chat holmesgpt --repo . --plugin)" &&
+  claude --plugin-dir "$plugin_dir"
+```
+
+In Claude Code, invoke `/deftfolk:df-sre-chat` and describe the task. For example, ask for an offline demonstration where a repeated mention starts one investigation and an unauthorized mention starts none. The proposed chat path is separate from existing alert posts and CLI questions.
+
+The plugin is a temporary snapshot. It contains a manifest and selected Markdown files only. No hooks, credential setup or changes to your checkout. Restart without the flag to omit it. Regenerate after changing a guide. See [Claude Code local plugins](https://code.claude.com/docs/en/plugins/overview) and the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference). The [short project instructions](CLAUDE.md) apply when working in this repository. A sibling checkout does not automatically load them.
+
+## Keep context small
+
+- Run `python3 ../skills/tools/pick.py holmesgpt --repo .` for one guide or add a specific persona name such as `df-triage-impact`. Plain output works with any harness. The selector never calls a model.
+- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 104,994 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
+- With `--repo`, the selector compares only mapped integration source and test files against [the reviewed hashes](routes.json). A missing or changed file stops export and lists the affected paths. Compare those files with the baseline before relying on the recipe. A match cannot verify live configuration, transitive dependencies or model behavior.
+- For a full compatibility check run `python3 ../skills/tools/pick.py --check-all --repo .`. For focused work start with a single guide. Never send credentials, full logs or unrelated repositories into context.
+
+## Integration guides
+
+Use the key in the first column with `pick.py`. Each guide names the relevant files, decision points, proposed checks and targeted test commands. Run those commands in the Deftfolk checkout. Tests described as additions are acceptance criteria for the implementer.
+
+| Key | Use when | Collaborators |
+|---|---|---|
+| [mattermost](integrations/df-mattermost/SKILL.md) | configuring Mattermost bot identities, owner mentions or silent replies | chief-of-staff, platform |
+| [mattermost-thread](integrations/df-mattermost-thread/SKILL.md) | carrying a Mattermost request through asynchronous replies, retries or handoffs | chief-of-staff, product-engineer |
+| [hermes](integrations/df-hermes/SKILL.md) | adding a Hermes profile, changing tool permissions or mounting a selected skill | platform, chief-of-staff |
+| [kanban](integrations/df-kanban/SKILL.md) | routing Hermes Kanban cards, research delegation or blocked assignments | chief-of-staff, pm, researcher |
+| [outbox](integrations/df-outbox/SKILL.md) | repairing research answers, design drafts or the GitHub draft outbox | pm, marketing, researcher |
+| [holmesgpt](integrations/df-holmesgpt/SKILL.md) | integrating HolmesGPT investigation, CLI ask or streaming tool results | sre, ai-evaluator |
+| [holmes-runbook](integrations/df-holmes-runbook/SKILL.md) | adding a HolmesGPT runbook, alert mapping or SRE evaluation fixture | sre, ai-evaluator |
+| [alertmanager](integrations/df-alertmanager/SKILL.md) | connecting Prometheus alerts through Alertmanager to Mattermost incident threads | sre, platform |
+| [sre-actions](integrations/df-sre-actions/SKILL.md) | changing guarded SRE proposals, owner reactions or remediation policy | sre, security |
+| [temporal](integrations/df-temporal/SKILL.md) | changing Temporal workflow history, retry semantics or durable handoffs | platform, chief-of-staff |
+| [github-apps](integrations/df-github-apps/SKILL.md) | connecting a repository, troubleshooting GitHub App access or changing MCP permissions | platform, security |
+| [gh-aw](integrations/df-gh-aw/SKILL.md) | editing GitHub Agentic Workflows for implementation, review or verified delivery | engineer, reviewer |
+| [openshell](integrations/df-openshell/SKILL.md) | reviewing OpenShell sandbox boundaries, workload policies or rollback | security, platform |
+| [models](integrations/df-models/SKILL.md) | changing model endpoints, fallback selection, token metering or budget holds | finops, ai-evaluator |
+| [research-web](integrations/df-research-web/SKILL.md) | connecting SearXNG search, extraction backends or restricted research | researcher, pm |
+| [podman](integrations/df-podman/SKILL.md) | changing the Podman stack, Ansible inputs or deployment wiring | platform, sre |
+| [sre-chat](integrations/df-sre-chat/SKILL.md) | designing a read-only Mattermost to HolmesGPT question path for ops | sre, security |
+| [persona-import](integrations/df-persona-import/SKILL.md) | bringing one portable persona skill into the native Deftfolk crew | chief-of-staff, platform |
+| [ordering](integrations/df-ordering/SKILL.md) | adding dependency-aware specs or debugging held engineering work | pm, engineer, chief-of-staff |
+
+### Which path should I change?
+
+| Symptom | Start here | Boundary to preserve |
+|---|---|---|
+| The PM ignores a mention | `mattermost` | Check identity and owner filtering before opening permissions. |
+| A direct reply is threaded but the later PR notice is elsewhere | `mattermost-thread` | The gateway and Temporal use different senders. |
+| An alert reaches ops but the diagnosis lacks observations | `holmesgpt` | A tool returning no data cannot establish the cause. |
+| The wrong incident instructions were selected | `holmes-runbook` | Validate the native SRE annotation and folder mapping. |
+| A human wants to ask SRE in chat | `sre-chat` | Proposed read-only route. Preserve separate actuator approval. |
+| A portable skill duplicates a native one | `persona-import` | Keep one authoritative handler and preserve its native contract. |
+
+## Hermes and other workers
 
 1. Choose a persona below. Open its skill and provide the listed inputs with a scoped request. Return the result to the caller. Missing evidence should produce a bounded question or a blocked result.
 2. For a harness that supports Agent Skills, expose the selected skill directories under its configured skills root. For other workers pass the selected Markdown body as reviewed task guidance. Tool permissions and sandboxing must be enforced outside the prompt.
