@@ -10,6 +10,10 @@
 
 The guides reference [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9). These instructions do not install bots, change permissions or start workflows.
 
+## Start with a user journey
+
+Read [one request across field, engineering and release](journeys/walkthrough.md) or [choose one of 21 scenarios](journeys/README.md). Every workflow has a synthetic opening, visible thread turns, stage transitions, evidence gates, a changed-evidence case and acceptance criteria. These are test fixtures for the implementer. They do not represent live runs.
+
 ## Visible peer conversations
 
 The intended experience is for teammates to ask, challenge, revise and hand off work directly in the relevant Mattermost channel thread. The owner can watch or join without relaying messages. Roles without bot accounts speak through an explicitly attributed relay. Keep polling and retries quiet. Existing approval rules still apply to consequential actions.
