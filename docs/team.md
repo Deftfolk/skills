@@ -38,7 +38,7 @@ Bind sender, project, role and audience to trusted session data. Reject spoofed 
 ## Conversation policy
 
 - For advice, answer directly. Keep routine dispatch, retries and polling silent. One question to one qualified colleague is usually sufficient.
-- In visible mode post genuine findings, challenges, revisions and decisions to the original authorized thread. Use the actual identity or a clearly attributed coordinator summary. Bot posts never initiate another task. Do not share bot tokens.
+- By default post substantive questions, answers, handoffs, disagreements and decisions to the authorized channel thread. Use the real bot identity or an attributed relay. Verified peer turns may wake participants autonomously through the [peer route](mattermost.md#peer-routing-contract). Do not share bot tokens.
 - Permit one challenge and one evidence-based response per disagreement by default. Escalate persistent conflicts with options and costs. Suppress acknowledgments that add no information.
 - Pause on cancellation, stale scope, exhausted time, budget or missing consent. Invalidate outstanding attempts. Reconcile completed effects before retry. Resume only after authorization and fresh evidence. Report irreversible effects.
 - Keep private field evidence in its original boundary. Ask before sharing a sanitized summary more widely. During a chat outage preserve state, use a preauthorized operator path if available and reconcile notices after recovery.

@@ -16,8 +16,8 @@ Work on the requested integration only. Read the target repository instructions 
 
 ## Procedure
 
-1. This is a proposed extension. Baseline cmd_mattermost_setup joins the SRE bot to ops only. The bridge creates posts and cmd_ask is a CLI route. Preserve the outbound-only bridge invariant in test_bridge_only_creates_posts. Use a separately authorized ingress if needed. Do not enable bot-to-bot listening.
-2. For an initial slice accept only an explicit owner mention in the configured ops channel. Verify event authenticity, current membership, sender ID and thread ownership from the trusted adapter. Drop bot, edit, non-owner, wrong-channel and replay events before any model call. Keep DMs out of scope.
+1. This is a proposed extension. Baseline cmd_mattermost_setup joins the SRE bot to ops only. The bridge creates posts and cmd_ask is a CLI route. Preserve the outbound-only bridge invariant in test_bridge_only_creates_posts. Use a separately authorized ingress if needed. Support verified teammate questions through df-peer-dialogue in ops.
+2. Accept owner questions and authorized peer requests in the configured ops channel. Verify event authenticity, current membership, sender ID and thread ownership from the trusted adapter. Drop unknown senders, edits, wrong-channel and replay events before any model call. Keep DMs out of scope.
 3. Correlate channel, root or post ID, event ID and request revision. Queue one bounded read-only question. Check both stops, quota and expiry at intake and dequeue. Pass sanitized text through chat_prompt to an investigation-only adapter. Never use investigate with proposal tools, a shell command, or the actuator for chat questions.
 4. Require relevant observations. For an empty result say what telemetry is missing. Return a redacted answer only to the validated original root. Hold on chat outage, revalidate visibility on retry and reconcile lost responses. Keep incident and actuator approvals independent.
 

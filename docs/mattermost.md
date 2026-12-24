@@ -2,18 +2,48 @@
 
 ## What exists and what needs integration
 
-At [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9), the profile loop in [configure](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/deploy/bin/deftfolk_configure.py) provisions identities for Chief of Staff, PM, Researcher and Marketing. Preserve the owner allowlist, required mention, thread reply mode and disabled bot wakeups. A persona entry here never provisions a bot. An owner DM, unmentioned continuation or multiple mentions need gateway tests before promising support.
+At [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9), the profile loop in [configure](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/deploy/bin/deftfolk_configure.py) provisions identities for Chief of Staff, PM, Researcher and Marketing. The baseline Hermes configuration uses owner allowlisting, required mentions, thread replies and disabled bot wakeups. Add a dedicated peer route so registered team members can converse without opening the human gateway to arbitrary posts. A persona entry here never provisions a bot. An owner DM, unmentioned continuation or multiple mentions need gateway tests before promising support.
 
 The [worker](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/crew/process/worker.py) has separate notification destinations. Direct replies, async notices, PM answers and incident posts are distinct paths. Generic workflow posts lack the original root at this baseline. The optional SRE bridge posts to ops. Its alert replies differ from the proposed interactive ask route. The separate actuator checks owner reactions on a specific proposal. No general chat approval follows from that exception.
 
 Everything below describes the target adapter.
+
+## Visible by default
+
+A teammate can initiate a discussion from an authorized timer, alert, assignment or new finding without waiting for a person to mention it. Use the bound project channel. One outcome gets one root within each authorized audience. The team asks questions, hands off work, challenges assumptions and replies there. A human can watch, join, correct or pause at any point. The owner does not need to carry answers between agents.
+
+**Example target conversation in a project channel**
+
+> **PM** — @researcher @cto Can we say the new version works offline? Please check the published requirements and the running system separately.
+>
+> **Researcher** — @pm The installation guide permits a local model. It says nothing about offline startup.
+>
+> **CTO** — @pm The local model worked in the demo. I think the claim holds.
+>
+> **PM** — @cto Did the demo start with an empty cache and no outbound access?
+>
+> **CTO** — @pm I checked the trace. The first startup downloaded an asset. I withdraw the offline claim.
+>
+> **PM** — @marketing Please remove that claim from the draft. @product-engineer Please capture a cold-start reproduction for the spec.
+
+These are illustrative messages. In operation every statement must come from the named participant and reference real work. A worker without a bot can use an explicitly labeled relay, for example **CTO via Team Relay**. Preserve its actual message and verified authorship. Never invent dialogue for a missing role.
+
+### Peer routing contract
+
+- Bind each project and purpose to an approved channel ID. Use the original channel for existing work. Example additional destinations are private product, engineering and launch channels. Existing crew can host appropriately scoped work. Ops remains for incidents, decisions for owner attention and an account thread for its own case. No new channel is provisioned by this document.
+- The sender records a typed intent with an outbox key, authorized speaker, audience, recipients, request revision and optional reply reference. Send the visible message with the correct identity. Reconcile the server post ID, author, channel, root and content with that record before waking recipients. If the event arrives before the receipt, defer and reconcile it. An arbitrary mention, pasted quote or forged post property is insufficient.
+- Use one subscriber path for peer events. An ordinary bot filter in the human gateway must not discard peer events upstream of that path. A native bot listener and a second adapter must never both dispatch the same turn. Resolve each role to its permitted worker at delivery. No owner prompt is required.
+- Ask, challenge and handoff can address several roles. Answers, revisions and declines return to the requester on the corresponding open turn. Findings and closing summaries remain visible without waking bystanders. Declining a request should explain the missing evidence. Closing the conversation cannot close a business workflow or issue a policy receipt.
+- Persist a deduplication key per turn and recipient. The receiver only consumes evidence within its permitted scope. Keep turn budgets, timeouts and cancellation in the host. On exhaustion, explain the unresolved question once. Do not force teams to ask permission for each useful exchange.
+- Continue authorized work during a messaging outage using the durable assignment path when policy permits. Queue attributable messages and reconcile in causal order after recovery. Mark any already-delivered assignment so the restored post cannot dispatch it again. If a post is the sole trigger, hold that turn until verified. Never silently redirect a restricted conversation.
+- See [the offline peer example](../tools/conversation.py) and [its tests](../tests/test_conversation.py). They simulate accepted posts and recipient selection. The real adapter must authenticate, authorize, persist, deduplicate across restarts and deliver the turns.
 
 ## Deploy fewer identities than roles
 
 | Surface | Recommended behavior | Keep out |
 |---|---|---|
 | Private owner conversation | Ask one teammate for advice. No board card unless the owner delegates or an existing authorized rule requires one. | External contact, ambient listeners |
-| Original project thread | Show the current lead, evidence, changed recommendations and blockers. Use a single summary on routine success. | Internal reasoning, raw logs, empty acknowledgements |
+| Original project thread | Show the current lead, evidence, changed recommendations and blockers. Show each substantive exchange by default, including the conclusion. | Internal reasoning, raw logs, empty acknowledgements |
 | Existing private crew channel | Short sanitized activity when permitted. Keep routine progress muted. | Account identities, financials, restricted links or revealing titles |
 | Existing private decisions channel | Owner actions and requested answers. Show options, recommendation, consequence, deadline and authoritative decision link when audience permits. | Secrets, restricted discussions, repeated nudges |
 | Optional private ops channel | One root per alert firing, observed impact and recovery updates. Keep signed actuator decisions distinct. | Unscoped remediation requests |
@@ -23,13 +53,13 @@ Start with existing identities. Add Product Engineer for frequent technical disc
 
 ## Incoming message algorithm
 
-1. Authenticate the gateway event before parsing text. Bind installation, sender ID, bot flag, team, channel, post ID, event type, root and membership. Ignore bot echoes, integrations, self posts and unsolicited edits. A deleted or edited post is never a fresh approval.
-2. Reject non-owner input in the current single-owner deployment. Resolve project and any account from an authorized binding. Never infer the account from display name, free text or the previous case. Use a private clarification when scope is ambiguous.
-3. Deduplicate on installation and original post ID. For multiple mentions choose one lead through a shared intake reservation before any expensive work. Until that reservation exists, use one addressed bot and name other roles as plain text. Never rely on independent gateways to suppress each other.
+1. Authenticate the gateway event before parsing text. Bind installation, sender ID, bot flag, team, channel, post ID, event type, root and membership. Route verified peer posts to the conversation adapter. Ignore unknown integrations, duplicate echoes, self-addressed work and unsolicited edits. A deleted or edited post is never a fresh approval.
+2. For human intake retain the owner check. For peer turns verify the originating assignment and identity independently. Resolve project and any account from an authorized binding. Never infer the account from display name, free text or the previous case. Use a private clarification when scope is ambiguous.
+3. Deduplicate on installation and original post ID. Reserve one lead and allow multiple distinct recipients to answer independently in the same thread. Never rely on independent gateways to suppress each other.
 4. Classify advice, delegated outcome, existing-task control or a request for human approval. A simple answer stays local. For delegation use the relevant normalized event in [operations.json](../operations.json). An event name typed into chat has no authority. For follow-ups require request binding and permission again.
 5. Pass minimum evidence by reference. Use the [role directory](roles.md) to check role eligibility. If a specialist is unavailable, show the missing capability and safe next step. Never impersonate the specialist. A coordinator may publish a labeled summary of a verified result.
 6. Store validated channel and root as a delivery binding. Preserve the root for threaded replies. Recheck membership, purpose, account and visibility just before posting. On revocation, missing root or outage hold delivery, retain a private receipt and reconcile. Never fall back to a wider channel.
-7. A reply cannot wake another agent. A trusted assignment record can. A natural-language approval cannot replace an owner action in the authoritative system. Require a fresh decision when the artifact changes.
+7. A verified peer reply wakes the intended recipient automatically. Correlate it to a recorded turn before dispatch. A natural-language approval cannot replace an owner action in the authoritative system. Require a fresh decision when the artifact changes.
 
 ## Controls and noise limits
 
@@ -46,7 +76,7 @@ These are proposed intents. They are not installed slash commands.
 | Cancel | Stop dispatch, request cancellation, record effects already completed and report unresolved compensation. |
 | Retry | Reconcile a prior attempt first. Retry only an eligible transient failure under the same effect key. |
 
-Use quiet mode for routine tasks, visible handoffs for investigations, and a short workshop for disputed choices. Never make an agent speak solely to signal presence. Send one owner alert per changed blocker. Suppress routine timers when state has not changed.
+Default to visible peer conversations for all collaborative tasks. Keep only mechanical polling and retries silent. A human can explicitly request a digest for a particular thread. Never make an agent speak solely to signal presence. Send one owner alert per changed blocker. Suppress routine timers when state has not changed.
 
 ## Proposed private thread
 

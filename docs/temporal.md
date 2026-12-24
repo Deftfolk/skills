@@ -59,3 +59,11 @@ Before changing workflow commands, capture histories from the previous crew rele
 2. Prove intake and one private assignment with a simulated sales and solutions engineering pair. Assert one task on repeat and zero outbound contact. Use [contract.py](../tools/contract.py) only as a pure fixture oracle. It accepts host-supplied facts, performs no authentication and has no storage or side effects.
 3. Add an external gate receipt fixture and a missed response. Test rejection of a stale account, revoked scope and edited artifact. Exercise replay and recovery. Verify one handoff and no double publication.
 4. Enable only after a disposable integration run shows correct identity, permissions and recovery. Retain a per-route disable switch and drain earlier active runs safely. Compare human interventions and cost per verified outcome against the simpler single-worker approach.
+
+## Peer conversations are work events
+
+Use the [Mattermost peer route](mattermost.md#peer-routing-contract) for autonomous teammate dialogue. Preserve one business lead while independent specialists answer concurrently. Persist each turn, addressed roles, outstanding answers, channel binding and post receipt separately from business approvals. Bind the logical turn to a stable activity key per recipient. A post received twice must neither duplicate the visible reply nor repeat the assigned work.
+
+Feed a validated receipt through a versioned signal or existing durable assignment path. Reconcile late or lost deliveries in an activity. A task can progress on trusted evidence without waiting for an owner to repeat a teammate's reply. A conversational answer can request another task. It cannot by itself certify completion, approve a merge, publish a draft or authorize an operational action. Keep the decision records in their owning services.
+
+Test a worker restart after a post succeeds but before receipt persistence, a multi-recipient question, an answer without a fresh mention, a disputed answer, revoked channel membership, stop and resume, and an out-of-order replay after a chat outage.

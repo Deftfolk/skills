@@ -375,6 +375,26 @@
         "tests/test_process.py",
         "tests/test_ordering.py"
       ]
+    },
+    "peer-dialogue": {
+      "summary": "letting agents initiate and answer each other visibly in Mattermost without owner relays",
+      "roles": [
+        "chief-of-staff",
+        "pm",
+        "product-engineer",
+        "sre"
+      ],
+      "sources": [
+        "deploy/bin/deftfolk_configure.py",
+        "crew/hermes/profiles.json",
+        "crew/process/activities.py",
+        "crew/process/worker.py",
+        "crew/process/delivery.py"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_process.py"
+      ]
     }
   },
   "sha256": {

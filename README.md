@@ -4,11 +4,17 @@
 
 | Choose | Use it for | Example |
 |---|---|---|
-| [21 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
+| [22 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
 | [49 skills across 40 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
 | [21 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
 
 The guides reference [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9). These instructions do not install bots, change permissions or start workflows.
+
+## Visible peer conversations
+
+The intended experience is for teammates to ask, challenge, revise and hand off work directly in the relevant Mattermost channel thread. The owner can watch or join without relaying messages. Roles without bot accounts speak through an explicitly attributed relay. Keep polling and retries quiet. Existing approval rules still apply to consequential actions.
+
+Start with the [conversation example and protocol](docs/mattermost.md), [implementation skill](integrations/df-peer-dialogue/SKILL.md) and [offline routing tests](tests/test_conversation.py). The live gateway still needs a peer adapter. From this repository, use `python3 tools/pick.py peer-dialogue --repo ../deftfolk`.
 
 ## Who should answer?
 
@@ -73,7 +79,7 @@ The plugin is a temporary snapshot. It contains a manifest and selected Markdown
 ## Keep context small
 
 - Run `python3 ../skills/tools/pick.py holmesgpt --repo .` for one guide or add a specific persona name such as `df-triage-impact`. Plain output works with any harness. The selector never calls a model.
-- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 147,251 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
+- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 150,191 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
 - With `--repo`, the selector compares only mapped integration source and test files against [the reviewed hashes](routes.json). A missing or changed file stops export and lists the affected paths. Compare those files with the baseline before relying on the recipe. A match cannot verify live configuration, transitive dependencies or model behavior.
 - For a full compatibility check run `python3 ../skills/tools/pick.py --check-all --repo .`. For focused work start with a single guide. Never send credentials, full logs or unrelated repositories into context.
 
@@ -83,6 +89,7 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 
 | Key | Use when | Collaborators |
 |---|---|---|
+| [peer-dialogue](integrations/df-peer-dialogue/SKILL.md) | autonomous teammate conversations in channel threads | chief-of-staff, pm, product-engineer, sre |
 | [mattermost](integrations/df-mattermost/SKILL.md) | configuring Mattermost bot identities, owner mentions or silent replies | chief-of-staff, platform |
 | [mattermost-thread](integrations/df-mattermost-thread/SKILL.md) | carrying a Mattermost request through asynchronous replies, retries or handoffs | chief-of-staff, product-engineer |
 | [hermes](integrations/df-hermes/SKILL.md) | adding a Hermes profile, changing tool permissions or mounting a selected skill | platform, chief-of-staff |

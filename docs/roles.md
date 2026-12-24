@@ -3,10 +3,10 @@
 This is the target policy for a host adapter. The presence field in [personas.json](../personas.json) distinguishes existing Hermes profiles from proposed roles. The operating mode below describes the intended experience after integration. No new identity is provisioned by this repository.
 
 - **front-door** — addressable primary intake. Handle an explicit owner request, deduplicate and answer or hand off once.
-- **expert-bot** — addressable on a direct owner question or a scoped assignment. Never listen to all traffic. A scheduled job is separate authority.
+- **expert-bot** — addressable by the owner or another authorized teammate, including through a threaded reply. Never listen to all traffic. A scheduled job is separate authority.
 - **case-bot** — optional addressable identity behind a single-account access check. Default off until account isolation works. Each request requires a fresh binding.
 - **incident-bridge** — machine-triggered incident updates. Operator questions require an independently authorized route.
-- **case-worker**, **advisor** and **worker** — no independent chat listener. Case workers require account scope. Advisors reason on demand. Workers run bounded jobs. Return evidence to the caller.
+- **case-worker**, **advisor** and **worker** — no independent chat listener. Case workers require account scope. Advisors reason on demand. Workers run bounded jobs. Return substantive findings in the caller’s thread via an attributed relay, within the same permitted audience.
 
 A boundary denotes a maximum purpose, never a grant. Keep the originating audience or narrow it. Use evidence references when a role needs less data. A change of audience requires separate authorization. Missing role, scope or tools means blocked with the next human decision. Never expand the incumbent bot's access to fill a vacancy.
 
