@@ -5,7 +5,7 @@ description: Use when editing GitHub Agentic Workflows for implementation, revie
 
 # Gh Aw
 
-Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 16067ce. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
+Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 71e87cb. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
 
 ## Start here
 
@@ -21,6 +21,8 @@ Work on the requested integration only. Read the target repository instructions 
 2. Trace dispatch. Re-read owner, approval timestamp and edits, open PR association, prior runs and budget before effect. Treat API failure as unknown. Reconcile an ambiguous retry before issuing another run.
 3. Preserve the exact Acceptance criteria evidence table, one row per numbered criterion in order. For a fix require failing-before evidence. Check test assertions independently on the current head. A complete table can still be wrong.
 4. Trace review_outcome. Separate unavailable review, insufficient evidence, revoked scope and actual defects. A new head invalidates prior review. Require authoritative merge evidence before saying merged.
+
+Keep Engineer concurrency grouped by issue without cancelling an active run. Reviewer concurrency is per PR and a newer review may replace an older one for that PR. Verify another issue or PR is unaffected.
 
 ## Prove the change
 

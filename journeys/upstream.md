@@ -12,9 +12,9 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `assess` | `upstream-maintainer` | I mapped the requested correction to the current fork patch. The unrelated feature request remains out of scope. | `existing-patch` | `review` |
-| `review` | `fork-review` | Independent checks passed for the exact corrected fork head. | `verified` | `submit` |
-| `submit` | `owner-publication` | The owner has not submitted the new patch. The response is draft-only. | `withheld` | `!draft-only` |
+| `assess` | `upstream-maintainer` | I matched the requested correction to our latest patch. The extra feature is a separate request. | `existing-patch` | `review` |
+| `review` | `fork-review` | Independent checks passed on this revision of the patch. | `verified` | `submit` |
+| `submit` | `owner-publication` | The owner hasn’t sent the patch. The reply is still a draft. | `withheld` | `!draft-only` |
 
 ## Change the evidence
 

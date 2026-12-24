@@ -12,9 +12,9 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `route` | `chief-of-staff` | @marketing Draft an announcement using the published version and verified change list. | `release` | `announce` |
-| `announce` | `marketing` | The full draft covers the migration, opt-out and remaining limitations. It is ready for review. | `drafted` | `owner` |
-| `owner` | `owner-publication` | Owner withheld external publication. The draft remains available privately. | `withheld` | `!draft-only` |
+| `route` | `chief-of-staff` | @marketing Please draft release notes using the published version and confirmed changes. | `release` | `announce` |
+| `announce` | `marketing` | I’ve drafted the upgrade steps, how to opt out and what still doesn’t work. The draft is ready for review. | `drafted` | `owner` |
+| `owner` | `owner-publication` | The owner chose to keep the draft private. Nothing was published. | `withheld` | `!draft-only` |
 
 ## Change the evidence
 

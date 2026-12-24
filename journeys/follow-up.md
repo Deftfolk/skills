@@ -12,7 +12,7 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `status` | `chief-of-staff` | The retry already produced one candidate. Review is complete. Only the merge decision remains. Here is the current head and evidence. | `decision` | `!needs-owner` |
+| `status` | `chief-of-staff` | The board still says review is pending. I checked GitHub and the latest change passed review. Here’s the pull request for your merge decision. | `decision` | `!needs-owner` |
 
 ## Change the evidence
 

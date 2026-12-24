@@ -12,8 +12,8 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `qualify` | `sales` | @solutions-engineer Please test a clean installation with no external network. I have not promised a date. | `evaluate` | `demo` |
-| `demo` | `solutions-engineer` | The warm demo works. Cold start fails on an asset download. I recommend a sanitized product investigation. | `gap` | `!route-discovery` |
+| `qualify` | `sales` | @solutions-engineer Could you test a fresh installation without internet access? I haven’t promised a date. | `evaluate` | `demo` |
+| `demo` | `solutions-engineer` | The demo worked with files already on disk. A fresh install tried to download a file and stopped. I recommend sharing a customer-free example with Product. | `gap` | `!route-discovery` |
 
 ## Change the evidence
 

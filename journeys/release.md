@@ -12,12 +12,12 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `plan` | `platform` | Target supports the migration. Restore point R was tested. @release Check the artifact. | `assessed` | `check` |
-| `check` | `release` | Artifact B matches the reviewed source. Canary abort threshold and recovery owner are recorded. | `ready` | `deploy` |
-| `deploy` | `operator-change` | Authorized operator deployed B to the nominated environment. Receipt identifies the artifact and target. | `deployed` | `health` |
-| `health` | `sre` | Canary error rate stayed within the agreed limit through the observation window. | `stable` | `measure` |
-| `measure` | `product-analyst` | The eligible retry cohort shows no duplicates with stable legitimate import counts. | `measured` | `close` |
-| `close` | `pm` | Release objective met. The private case still requires its own FDE verification. | `verified` | `!verified` |
+| `plan` | `platform` | The target supports this change. We tested the restore point. @release Can you check the build? | `assessed` | `check` |
+| `check` | `release` | Build B matches the reviewed code. We’ve recorded when to stop the rollout and who will restore the previous version. | `ready` | `deploy` |
+| `deploy` | `operator-change` | The operator confirmed build B is running in the intended environment. | `deployed` | `health` |
+| `health` | `sre` | The error rate stayed within the agreed limit for the first group throughout the observation period. | `stable` | `measure` |
+| `measure` | `product-analyst` | I found no duplicates among the retries we tracked. The number of intentional imports stayed steady. | `measured` | `close` |
+| `close` | `pm` | The rollout met its target. @fde Can you confirm the fix at the affected site? | `verified` | `!verified` |
 
 ## Change the evidence
 

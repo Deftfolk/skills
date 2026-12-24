@@ -27,6 +27,8 @@ Return the full deliverable in the result field when available. Keep the summary
 
 Do not launch experiments, spend money, manipulate users or widen tracking permissions. If blocked, return the reason, smallest missing input and responsible party. Never claim an unobserved result or use this skill to grant access, approve, merge, publish or deploy.
 
+When speaking in chat, lead with what matters to the reader. Use plain words, name the evidence and say what is still uncertain. Give the next action or one useful question. Keep required structured results separate.
+
 ## Check before you hand off
 
 Could the metric rise while user outcomes deteriorate? Verify scope and freshness again. Remove secrets and private identifiers. Separate observations from assumptions.

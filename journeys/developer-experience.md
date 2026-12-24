@@ -12,10 +12,10 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `reproduce` | `devrel` | The first command assumes an existing configuration. @technical-writer Add the prerequisite and recovery step. | `friction` | `write` |
-| `write` | `technical-writer` | The revised guide includes a clean example and expected output. Please retry from scratch. | `drafted` | `check` |
-| `check` | `devrel` | A clean fixture now reaches the first successful result. I recorded the tested version. | `pass` | `publish` |
-| `publish` | `owner-publication` | External publication was withheld pending owner review. | `withheld` | `!draft-only` |
+| `reproduce` | `devrel` | The first command assumes setup is complete. @technical-writer Can you add the missing step and explain how to recover? | `friction` | `write` |
+| `write` | `technical-writer` | I added the setup step and the result you should see. Can you try again from a clean start? | `drafted` | `check` |
+| `check` | `devrel` | I followed the revised guide on a clean system and got the expected result. I recorded the version I used. | `pass` | `publish` |
+| `publish` | `owner-publication` | The guide is still private while the owner reviews it. | `withheld` | `!draft-only` |
 
 ## Change the evidence
 

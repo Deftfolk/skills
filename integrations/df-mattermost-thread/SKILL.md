@@ -5,7 +5,7 @@ description: Use when carrying a Mattermost request through asynchronous replies
 
 # Mattermost Thread
 
-Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 16067ce. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
+Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 71e87cb. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
 
 ## Start here
 
@@ -20,6 +20,10 @@ Work on the requested integration only. Read the target repository instructions 
 2. For a new threaded path capture authorized project, channel, request revision and root_id or initial post id at ingress. Persist across the handoff, recheck audience before posting and leave legacy notifications unchanged. If a private root is missing or access changes, hold the result. No broader fallback.
 3. Use POST /api/v4/posts with channel_id, message and root_id for a reply. Keep a stable event key bound to the destination and revision. Extend the existing scheduled-time lookup, author and props checks for that destination. Reconcile a lost response before retry. A pending_post_id alone is insufficient.
 4. Deliver authorized peer questions and replies through df-peer-dialogue. Bind each to a verified turn, preserve attribution and deduplicate per recipient. A workflow input or command change also needs the Temporal compatibility review.
+
+Check the rendered text after escaping and shortening. At this baseline posts.field folds whitespace and cuts by character count. Ordinary fields get 40 characters and selected reasons get 120. Keep uncertainty and required actions visible even if the last word is cut.
+
+Use everyday words. Say what changed, what you checked and what remains unknown. Ask the next person one specific question if needed. Keep the real speaker, audience and evidence intact. Never repeat control codes as conversation.
 
 ## Prove the change
 

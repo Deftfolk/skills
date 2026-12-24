@@ -5,7 +5,7 @@ description: Use when changing Temporal workflow history, retry semantics or dur
 
 # Temporal
 
-Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 16067ce. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
+Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 71e87cb. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
 
 ## Start here
 
@@ -21,6 +21,8 @@ Work on the requested integration only. Read the target repository instructions 
 2. Before changing workflow commands capture histories from the previous release using tests/record_histories.py with the old crew path and a fresh tests/histories subdirectory. Gate incompatible command changes with workflow.patched or apply only to new runs. Preserve continue-as-new state and old inputs.
 3. Carry stable request and attempt correlation. Before retried effects check prior receipts, stop state, fresh authorization and budgets. Do not replay external calls inside workflow logic. Never assume durable scheduling gives exactly-once delivery.
 4. Preserve registration in worker.py. Test restart between effect and receipt, a superseded request, and a failed downstream read. Keep uncertain reads distinct from absent work.
+
+D-151 records Situation changes on the Deliver card, capped at 48 per UTC day. Keep the d151-situation-on-the-card replay guard. Repeated failures should not spam the board. Test that closing the issue archives the tracking card and ends the workflow.
 
 ## Prove the change
 

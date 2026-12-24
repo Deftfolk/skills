@@ -8,6 +8,7 @@ For the first end-to-end slice, follow [the annotated timeline](walkthrough.md) 
 
 | Journey | Verified entry | Visible to | Example result |
 |---|---|---|---|
+| [Build a field solution with practitioners](field-engagement.md) | `field.engagement-authorized` | private account thread | `!verified` |
 | [A reconnect duplicates an import](field.md) | `support.case-accepted` | private case thread | `!verified` |
 | [Independent review sends a fix back](delivery.md) | `spec.approval-observed` | private engineering thread | `!merged` |
 | [A rollout reaches the right environment](release.md) | `change.release-nominated` | private release thread | `!verified` |
@@ -29,6 +30,8 @@ For the first end-to-end slice, follow [the annotated timeline](walkthrough.md) 
 | [A new developer gets stuck in setup](developer-experience.md) | `quickstart.check` | private product thread | `!draft-only` |
 | [An upstream maintainer requests a revision](upstream.md) | `upstream.request` | private engineering thread | `!draft-only` |
 | [The owner returns after a worker restart](follow-up.md) | `request.stalled` | private owner thread | `!needs-owner` |
+
+For ambiguous practitioner problems, see [field engineering](../docs/field-engineering.md). Evaluate all visible messages against [the voice guide](../docs/voice.md).
 
 ## How to test
 

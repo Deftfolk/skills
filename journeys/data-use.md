@@ -12,9 +12,9 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `map` | `privacy` | I mapped the authorized purpose and proposed retention period. @security Verify access separation. | `reviewed` | `control` |
-| `control` | `security` | The approved aggregate view restricts access. The control evidence applies to revision A. | `reviewed` | `human` |
-| `human` | `qualified-review` | The reviewer received revision B with a different retention period. Reopen the assessment. | `changed` | `!reopen` |
+| `map` | `privacy` | I checked why the data was collected and how long we plan to keep it. @security Who can see it? | `reviewed` | `control` |
+| `control` | `security` | The summary view limits access as intended. I checked version A only. | `reviewed` | `human` |
+| `human` | `qualified-review` | Version B changes how long we keep the data. We need a fresh review before using it. | `changed` | `!reopen` |
 
 ## Change the evidence
 

@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "lead": "fde",
+  "trigger": "A practitioner and the owner authorize work on a difficult real-world task.",
+  "start": "learn",
+  "stages": {
+    "learn": {
+      "requires": [
+        "authorized-scope",
+        "observations",
+        "practitioner-goal"
+      ],
+      "on": {
+        "agreed": "trial",
+        "unclear": "!needs-input",
+        "existing": "!route-adoption"
+      },
+      "persona": "fde",
+      "skill": "df-learn-field-work"
+    },
+    "trial": {
+      "requires": [
+        "approved-trial",
+        "baseline",
+        "held-out-cases",
+        "agreed-success-measure"
+      ],
+      "on": {
+        "ready": "deploy",
+        "model-gap": "evaluate",
+        "product-gap": "!route-discovery",
+        "unsafe": "!blocked"
+      },
+      "persona": "fde",
+      "skill": "df-build-field-trial"
+    },
+    "evaluate": {
+      "requires": [
+        "sanitized-failure",
+        "expected-behavior",
+        "versions"
+      ],
+      "on": {
+        "confirmed": "!needs-evidence",
+        "resolved": "retest",
+        "uncertain": "!needs-evidence"
+      },
+      "persona": "ai-evaluator",
+      "skill": "df-evaluate-agent"
+    },
+    "retest": {
+      "requires": [
+        "approved-trial",
+        "updated-candidate",
+        "held-out-cases"
+      ],
+      "on": {
+        "ready": "deploy",
+        "unsafe": "!blocked",
+        "unresolved": "!needs-evidence"
+      },
+      "persona": "fde",
+      "skill": "df-build-field-trial"
+    },
+    "deploy": {
+      "requires": [
+        "approved-release",
+        "environment",
+        "rollback"
+      ],
+      "on": {
+        "applied": "verify",
+        "denied": "!deferred"
+      },
+      "gate": "operator-change"
+    },
+    "verify": {
+      "requires": [
+        "installed-version",
+        "consent",
+        "control-case"
+      ],
+      "on": {
+        "passed": "transfer",
+        "failed": "!reopen",
+        "missing": "!pending-observation"
+      },
+      "persona": "fde",
+      "skill": "df-verify-field-rollout"
+    },
+    "transfer": {
+      "requires": [
+        "baseline",
+        "usage",
+        "practitioner-review"
+      ],
+      "on": {
+        "repeated": "!verified",
+        "local-only": "!pending-replication",
+        "missed": "!reopen"
+      },
+      "persona": "fde",
+      "skill": "df-transfer-field-learning"
+    }
+  }
+}

@@ -12,12 +12,12 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `fit` | `cro` | The response-time guarantee requires coverage outside current hours. @cfo What is the downside? | `review` | `cost` |
-| `cost` | `cfo` | The cost is bounded only with a defined incident cap. I attached the scenarios. | `bounded` | `terms` |
-| `terms` | `legal` | The proposed terms also require exporting diagnostic data. @privacy Check the permitted purpose. | `data` | `privacy` |
-| `privacy` | `privacy` | Only anonymized diagnostics fit the stated purpose. I recorded the required change. | `reviewed` | `human` |
-| `human` | `qualified-review` | Qualified human reviewers clear the revised document, including the data restriction. | `cleared` | `decision` |
-| `decision` | `owner-commercial` | Authorized owner records a negotiating position for this exact revision. Nothing has been sent or signed. | `accepted` | `!internal-position-only` |
+| `fit` | `cro` | Meeting that response time would require support outside our usual hours. @cfo How much could that cost? | `review` | `cost` |
+| `cost` | `cfo` | The estimate depends on a limit on incidents. I attached the costs at several volumes. | `bounded` | `terms` |
+| `terms` | `legal` | The agreement would also send diagnostic data outside the company. @privacy Is that use covered? | `data` | `privacy` |
+| `privacy` | `privacy` | Only anonymized diagnostics are covered. I’ve flagged the wording that needs to change. | `reviewed` | `human` |
+| `human` | `qualified-review` | The required reviewers cleared the revised wording, including the data restriction. | `cleared` | `decision` |
+| `decision` | `owner-commercial` | The owner agreed on what we can discuss. Nothing has been sent or signed. | `accepted` | `!internal-position-only` |
 
 ## Change the evidence
 

@@ -12,13 +12,13 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `frame` | `pm` | @researcher What exactly works without a network on a clean install? | `external` | `research` |
-| `research` | `researcher` | The public guide supports a local model. I found no evidence of offline asset installation. | `answered` | `reconsider` |
-| `reconsider` | `pm` | @product-engineer Can we test the cold-start assumption with an empty cache? | `viable` | `design` |
-| `design` | `product-engineer` | The first boot fetches assets. @architect Can we package and verify them locally? | `structural` | `architecture` |
-| `architecture` | `architect` | A versioned local bundle is feasible. The tradeoff is maintaining an update path. | `assessed` | `decision` |
-| `decision` | `owner-design` | Owner accepts the specific design revision. Implementation remains unapproved. | `accepted` | `spec` |
-| `spec` | `pm` | I drafted testable criteria for cold start and updates. The spec is waiting for separate implementation approval. | `scoped` | `!awaiting-implementation-approval` |
+| `frame` | `pm` | @researcher What does the guide say about installing without a connection? | `external` | `research` |
+| `research` | `researcher` | It says the model can run locally. I couldn’t find instructions for installing the required files offline. | `answered` | `reconsider` |
+| `reconsider` | `pm` | @product-engineer What happens if you start with no downloaded files? | `viable` | `design` |
+| `design` | `product-engineer` | The first startup downloads files. @architect Could we include those files in the installation package? | `structural` | `architecture` |
+| `architecture` | `architect` | Yes, if we track their versions. We would also need a way to deliver updates. | `assessed` | `decision` |
+| `decision` | `owner-design` | The owner accepted the design. Approval to build it is still pending. | `accepted` | `spec` |
+| `spec` | `pm` | I drafted tests for a fresh install and for updates. The owner can now review the proposed work. | `scoped` | `!awaiting-implementation-approval` |
 
 ## Change the evidence
 

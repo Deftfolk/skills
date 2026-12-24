@@ -2,11 +2,13 @@
 
 ## What exists and what needs integration
 
-At [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9), the profile loop in [configure](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/deploy/bin/deftfolk_configure.py) provisions identities for Chief of Staff, PM, Researcher and Marketing. The baseline Hermes configuration uses owner allowlisting, required mentions, thread replies and disabled bot wakeups. Add a dedicated peer route so registered team members can converse without opening the human gateway to arbitrary posts. A persona entry here never provisions a bot. An owner DM, unmentioned continuation or multiple mentions need gateway tests before promising support.
+At [Deftfolk 71e87cb](https://github.com/Deftfolk/deftfolk/tree/71e87cb7844ea19055a35364d7ce43d80d59320c), the profile loop in [configure](https://github.com/Deftfolk/deftfolk/blob/71e87cb7844ea19055a35364d7ce43d80d59320c/deploy/bin/deftfolk_configure.py) provisions identities for Chief of Staff, PM, Researcher and Marketing. The baseline Hermes configuration uses owner allowlisting, required mentions, thread replies and disabled bot wakeups. Add a dedicated peer route so registered team members can converse without opening the human gateway to arbitrary posts. A persona entry here never provisions a bot. An owner DM, unmentioned continuation or multiple mentions need gateway tests before promising support.
 
-The [worker](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/crew/process/worker.py) has separate notification destinations. Direct replies, async notices, PM answers and incident posts are distinct paths. Generic workflow posts lack the original root at this baseline. The optional SRE bridge posts to ops. Its alert replies differ from the proposed interactive ask route. The separate actuator checks owner reactions on a specific proposal. No general chat approval follows from that exception.
+The [worker](https://github.com/Deftfolk/deftfolk/blob/71e87cb7844ea19055a35364d7ce43d80d59320c/crew/process/worker.py) has separate notification destinations. Direct replies, async notices, PM answers and incident posts are distinct paths. Generic workflow posts lack the original root at this baseline. The optional SRE bridge posts to ops. Its alert replies differ from the proposed interactive ask route. The separate actuator checks owner reactions on a specific proposal. No general chat approval follows from that exception.
 
 Everything below describes the target adapter.
+
+Use [the team voice guide](voice.md) for every persona. The native Chief of Staff answers chat requests to stop by explaining how to run `deftfolk stop` on the Mac. Only report a stopped crew when the operator state confirms it. D-150 sets home channels for all four profiles. These are defaults, never permission to move a private conversation.
 
 ## Visible by default
 

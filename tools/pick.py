@@ -70,7 +70,14 @@ def main():
         if key not in FILES:
             parser.error(f"unknown key {key!r}, see --list")
     if args.repo:
-        changes = list(drift(args.repo, args.keys))
+        if not args.repo.is_dir():
+            parser.error("--repo must point to a readable Deftfolk checkout directory")
+        if not any(key in MAP["routes"] for key in args.keys):
+            print("Persona skills have no mapped source files. No source check performed.", file=sys.stderr)
+        try:
+            changes = list(drift(args.repo, args.keys))
+        except OSError as exc:
+            parser.error(f"cannot inspect mapped sources ({type(exc).__name__})")
         if changes:
             print("Review against " + MAP["baseline"] + " before using these assumptions.", file=sys.stderr)
             print(*changes, sep="\n", file=sys.stderr)

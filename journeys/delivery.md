@@ -12,15 +12,15 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `approve` | `owner-implementation` | Fresh owner approval matches spec 17. No unresolved dependency blocks dispatch. | `valid` | `build` |
-| `build` | `engineer` | Candidate A includes a failing-before replay test and evidence by criterion. | `candidate` | `qa` |
-| `qa` | `qa` | Sequential retries pass. @reviewer Please check the concurrency boundary. | `passed` | `review` |
-| `review` | `reviewer` | Two simultaneous inserts can both win. I reproduced duplicate state on A. @engineer Please fix that race. | `changes` | `retry` |
-| `retry` | `repair-authorization` | Scope is unchanged and one repair is permitted on A. | `valid` | `repair` |
-| `repair` | `engineer` | Candidate B enforces one operation per key. A concurrent regression now covers the race. | `candidate` | `retest` |
-| `retest` | `qa` | Both simultaneous retries and legitimate repeats pass on B. | `passed` | `second` |
-| `second` | `reviewer` | I independently verified B against each criterion. Ready for owner merge. | `accepted` | `merge` |
-| `merge` | `owner-merge` | The repository confirms owner merge of reviewed head B. Deployment remains unconfirmed. | `merged` | `!merged` |
+| `approve` | `owner-implementation` | The owner approved this version of spec 17. Its prerequisites are complete. | `valid` | `build` |
+| `build` | `engineer` | I reproduced the duplicate on the old version. Version A passes that test. I linked the results for each requirement. | `candidate` | `qa` |
+| `qa` | `qa` | Retries worked when I sent them one at a time. @reviewer What happens if two arrive together? | `passed` | `review` |
+| `review` | `reviewer` | I sent two at once and got two records on A. @engineer Can you make sure only one gets saved? | `changes` | `retry` |
+| `retry` | `repair-authorization` | The original approval still covers this fix. One more attempt is allowed. | `valid` | `repair` |
+| `repair` | `engineer` | Version B now checks for duplicates as it saves. I added a test that sends two requests at once. | `candidate` | `retest` |
+| `retest` | `qa` | B saved one record for the retries and kept both intentional imports. | `passed` | `second` |
+| `second` | `reviewer` | I checked the requirements independently on B. The owner can review it for merge. | `accepted` | `merge` |
+| `merge` | `owner-merge` | The owner merged B. We still need to confirm which version is running at the site. | `merged` | `!merged` |
 
 ## Change the evidence
 

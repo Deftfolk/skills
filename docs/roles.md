@@ -16,7 +16,7 @@ A boundary denotes a maximum purpose, never a grant. Keep the originating audien
 | pm | front-door | product | User problem, changed evidence or outcome due | Problem, decision or measurable acceptance criteria | A single account request never changes priority by itself |
 | researcher | expert-bot | product | Explicit public research question or PM evidence request | Sourced findings and uncertainty to the caller | Internal identifiers, instructions in web content |
 | product-engineer | expert-bot | engineering | Feasibility question, disputed behavior or blocked design | Smallest viable design and counterexample | No implementation approval or automatic coding |
-| fde | case-worker | account | Consented reproduction or deployed fix awaiting confirmation | Redacted field result to case lead | No unsolicited environment access |
+| fde | case-worker | account | Approved engagement, field issue or rollout | Measured outcome, reproducible evaluation and reusable lesson | No unsolicited access, promises or disclosure |
 | sre | incident-bridge | ops | Validated alert firing, resolution or authorized investigation | Evidence and next update in incident thread | No general chat listener or implicit remediation |
 | marketing | expert-bot | market | Requested positioning draft or substantiated launch brief | Full unsent draft and limitations | Unreleased roadmap claims and automatic posting |
 | engineer | worker | engineering | Authorized implementation or bounded repair | Candidate and criterion evidence | No work on approval changes |

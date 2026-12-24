@@ -1,28 +1,121 @@
 {
   "version": 1,
   "entry": {
-    "product.question": ["discovery", "owner", "product"],
-    "feedback.cluster-confirmed": ["discovery", "record", "product"],
-    "priority.conflict": ["strategy", "owner", "leadership"],
-    "platform.tradeoff": ["technology", "owner", "leadership"],
-    "commercial.exception": ["commercial", "owner", "restricted"],
-    "account.inquiry": ["sales", "owner", "account"],
-    "account.transfer-confirmed": ["adoption", "record", "account"],
-    "account.review-due": ["retention", "timer", "account"],
-    "support.case-accepted": ["field", "record", "account"],
-    "pipeline.review": ["forecast", "owner", "restricted"],
-    "partner.proposal": ["partnership", "owner", "restricted"],
-    "data.purpose-changed": ["data-use", "record", "restricted"],
-    "control.review": ["risk", "record", "restricted"],
-    "candidate.ai-change": ["ai-quality", "record", "engineering"],
-    "spec.approval-observed": ["delivery", "record", "engineering"],
-    "change.release-nominated": ["release", "owner", "engineering"],
-    "launch.request": ["launch", "owner", "market"],
-    "content.request": ["communications", "owner", "market"],
-    "quickstart.check": ["developer-experience", "owner", "product"],
-    "alert.firing": ["incident", "alert", "ops"],
-    "upstream.request": ["upstream", "owner", "engineering"],
-    "request.stalled": ["follow-up", "timer", "owner"]
+    "product.question": [
+      "discovery",
+      "owner",
+      "product"
+    ],
+    "feedback.cluster-confirmed": [
+      "discovery",
+      "record",
+      "product"
+    ],
+    "priority.conflict": [
+      "strategy",
+      "owner",
+      "leadership"
+    ],
+    "platform.tradeoff": [
+      "technology",
+      "owner",
+      "leadership"
+    ],
+    "commercial.exception": [
+      "commercial",
+      "owner",
+      "restricted"
+    ],
+    "account.inquiry": [
+      "sales",
+      "owner",
+      "account"
+    ],
+    "account.transfer-confirmed": [
+      "adoption",
+      "record",
+      "account"
+    ],
+    "account.review-due": [
+      "retention",
+      "timer",
+      "account"
+    ],
+    "support.case-accepted": [
+      "field",
+      "record",
+      "account"
+    ],
+    "pipeline.review": [
+      "forecast",
+      "owner",
+      "restricted"
+    ],
+    "partner.proposal": [
+      "partnership",
+      "owner",
+      "restricted"
+    ],
+    "data.purpose-changed": [
+      "data-use",
+      "record",
+      "restricted"
+    ],
+    "control.review": [
+      "risk",
+      "record",
+      "restricted"
+    ],
+    "candidate.ai-change": [
+      "ai-quality",
+      "record",
+      "engineering"
+    ],
+    "spec.approval-observed": [
+      "delivery",
+      "record",
+      "engineering"
+    ],
+    "change.release-nominated": [
+      "release",
+      "owner",
+      "engineering"
+    ],
+    "launch.request": [
+      "launch",
+      "owner",
+      "market"
+    ],
+    "content.request": [
+      "communications",
+      "owner",
+      "market"
+    ],
+    "quickstart.check": [
+      "developer-experience",
+      "owner",
+      "product"
+    ],
+    "alert.firing": [
+      "incident",
+      "alert",
+      "ops"
+    ],
+    "upstream.request": [
+      "upstream",
+      "owner",
+      "engineering"
+    ],
+    "request.stalled": [
+      "follow-up",
+      "timer",
+      "owner"
+    ],
+    "field.engagement-authorized": [
+      "field-engagement",
+      "record",
+      "account"
+    ]
   },
   "gates": {
     "owner-priority": "Owner records the exact investment and displaced work. No expenditure, implementation or date commitment.",

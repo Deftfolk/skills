@@ -12,11 +12,11 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `plan` | `customer-success` | Installation finished, but the first import failed. @fde Check the environment. | `field` | `diagnose` |
-| `diagnose` | `fde` | I reproduced an incorrect proxy setting. The product version works under the supported configuration. | `drift` | `operator` |
-| `operator` | `operator-change` | An authorized operator applied the scoped setting and recorded the prior value. | `applied` | `confirm` |
-| `confirm` | `fde` | A new import and its retry now produce one result in the target environment. | `passed` | `verify` |
-| `verify` | `customer-success` | The user completed the task independently. First value is verified. | `achieved` | `!verified` |
+| `plan` | `customer-success` | Setup finished but the first import failed. @fde Could you check the connection settings? | `field` | `diagnose` |
+| `diagnose` | `fde` | I reproduced the failure with the same proxy setting. The import worked when I used the supported setting. | `drift` | `operator` |
+| `operator` | `operator-change` | The operator recorded the old setting and applied the approved change. | `applied` | `confirm` |
+| `confirm` | `fde` | I tried the import again at the site. Retrying it left just one record. | `passed` | `verify` |
+| `verify` | `customer-success` | The user completed the import without help. That was the first task we agreed to verify. | `achieved` | `!verified` |
 
 ## Change the evidence
 

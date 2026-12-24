@@ -65,17 +65,20 @@
   "fde": {
     "title": "Forward Deployed Engineer",
     "presence": "on-demand",
-    "suggested_host": "Project-scoped field worker",
+    "suggested_host": "Account-scoped field engineer with isolated evaluation workspace",
     "skills": [
       "df-isolate-field-issue",
-      "df-verify-field-rollout"
+      "df-verify-field-rollout",
+      "df-learn-field-work",
+      "df-build-field-trial",
+      "df-transfer-field-learning"
     ],
     "operation": {
       "mode": "case-worker",
       "boundary": "account",
-      "activate": "Consented reproduction or deployed fix awaiting confirmation",
-      "deliver": "Redacted field result to case lead",
-      "suppress": "No unsolicited environment access"
+      "activate": "Approved field engagement, observed friction or deployment verification",
+      "deliver": "Measured outcome, reproducible evaluation and a safe path to reuse",
+      "suppress": "No unapproved customer access, promises or disclosure"
     }
   },
   "sre": {

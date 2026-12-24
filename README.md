@@ -1,18 +1,22 @@
 # Deftfolk Skills
 
+**Start here** — [Claude Code assignment](docs/CLAUDE-CODE.md) · [Adversarial readiness audit](docs/readiness.md) · [First end-to-end journey](journeys/walkthrough.md)
+
 **Give a coding agent one integration task without making it rediscover the whole stack.** Pick a guide for the code being changed, a persona skill for a judgment call, or a playbook for a team handoff.
 
 | Choose | Use it for | Example |
 |---|---|---|
 | [22 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
-| [49 skills across 40 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
-| [21 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
+| [52 skills across 40 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
+| [22 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
 
-The guides reference [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9). These instructions do not install bots, change permissions or start workflows.
+The guides reference [Deftfolk 71e87cb](https://github.com/Deftfolk/deftfolk/tree/71e87cb7844ea19055a35364d7ce43d80d59320c). These instructions do not install bots, change permissions or start workflows.
 
 ## Start with a user journey
 
-Read [one request across field, engineering and release](journeys/walkthrough.md) or [choose one of 21 scenarios](journeys/README.md). Every workflow has a synthetic opening, visible thread turns, stage transitions, evidence gates, a changed-evidence case and acceptance criteria. These are test fixtures for the implementer. They do not represent live runs.
+Read [one request across field, engineering and release](journeys/walkthrough.md) or [choose one of 22 scenarios](journeys/README.md). Every workflow has a synthetic opening, visible thread turns, stage transitions, evidence gates, a changed-evidence case and acceptance criteria. These are test fixtures for the implementer. They do not represent live runs.
+
+See [how the FDE works with practitioners](docs/field-engineering.md), [the field engagement example](journeys/field-engagement.md) and [how teammates should sound in Mattermost](docs/voice.md).
 
 ## Visible peer conversations
 
@@ -59,14 +63,10 @@ cd deftfolk
 python3 ../skills/tools/pick.py --list
 ```
 
-**Already in a Claude Code session?** Paste this from the Deftfolk repository, replacing the example task as needed.
+**Already in Claude Code in the runtime checkout?** Point the session at the assignment explicitly. This works with the sibling layout above. The local plugin only packages selected skills.
 
 ```text
-Follow this checkout's AGENTS.md. Run python3 ../skills/tools/pick.py mattermost-thread --repo .
-Use that one guide and inspect the named code paths. Trace a delayed reply
-back to its original thread. Find where the root ID is lost and propose the
-smallest compatible fix and a regression test for a lost post response.
-Report current behavior separately from proposed behavior. No live calls.
+Read ../skills/docs/CLAUDE-CODE.md and follow it for the first offline integration slice. Follow this repository's AGENTS.md. Do not deploy.
 ```
 
 **Starting a fresh session?** Create a temporary local plugin containing only the guides you select. This example covers an owner asking HolmesGPT a question in Mattermost.
@@ -83,7 +83,7 @@ The plugin is a temporary snapshot. It contains a manifest and selected Markdown
 ## Keep context small
 
 - Run `python3 ../skills/tools/pick.py holmesgpt --repo .` for one guide or add a specific persona name such as `df-triage-impact`. Plain output works with any harness. The selector never calls a model.
-- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 150,191 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
+- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 173,643 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
 - With `--repo`, the selector compares only mapped integration source and test files against [the reviewed hashes](routes.json). A missing or changed file stops export and lists the affected paths. Compare those files with the baseline before relying on the recipe. A match cannot verify live configuration, transitive dependencies or model behavior.
 - For a full compatibility check run `python3 ../skills/tools/pick.py --check-all --repo .`. For focused work start with a single guide. Never send credentials, full logs or unrelated repositories into context.
 
@@ -149,7 +149,7 @@ Inspect the staged files before mounting them read-only in an isolated test prof
 | Product Manager | existing-profile | Hermes | [frame-outcome](skills/pm/df-frame-outcome/SKILL.md), [scope-change](skills/pm/df-scope-change/SKILL.md), [close-outcome](skills/pm/df-close-outcome/SKILL.md) |
 | Researcher | existing-profile | Hermes restricted research | [weigh-sources](skills/researcher/df-weigh-sources/SKILL.md) |
 | Product Engineer | proposed-bot | Read-only Hermes or scoped advisory worker | [design-behavior](skills/product-engineer/df-design-behavior/SKILL.md) |
-| Forward Deployed Engineer | on-demand | Project-scoped field worker | [isolate-field-issue](skills/fde/df-isolate-field-issue/SKILL.md), [verify-field-rollout](skills/fde/df-verify-field-rollout/SKILL.md) |
+| Forward Deployed Engineer | case-worker | Account-scoped field engineer | [isolate-field-issue](skills/fde/df-isolate-field-issue/SKILL.md), [verify-field-rollout](skills/fde/df-verify-field-rollout/SKILL.md), [learn-field-work](skills/fde/df-learn-field-work/SKILL.md), [build-field-trial](skills/fde/df-build-field-trial/SKILL.md), [transfer-field-learning](skills/fde/df-transfer-field-learning/SKILL.md) |
 | Site Reliability Engineer | optional-bridge | HolmesGPT or read-only incident worker | [triage-impact](skills/sre/df-triage-impact/SKILL.md), [confirm-recovery](skills/sre/df-confirm-recovery/SKILL.md) |
 | Marketing and Communications | existing-profile | Hermes draft-only | [position-value](skills/marketing/df-position-value/SKILL.md), [draft-release](skills/marketing/df-draft-release/SKILL.md) |
 | Software Engineer | worker | Isolated implementation runner | [implement-scope](skills/engineer/df-implement-scope/SKILL.md), [repair-findings](skills/engineer/df-repair-findings/SKILL.md) |
@@ -200,6 +200,7 @@ Read the [coordination contract](docs/team.md) before implementing an adapter. T
 | [delivery](workflows/delivery.json) | product-engineer | An approved-scope candidate needs implementation and independent verification. |
 | [developer-experience](workflows/developer-experience.json) | devrel | A released integration requires a reproducible quickstart. |
 | [discovery](workflows/discovery.json) | pm | A proposal needs evidence before committing to a change. |
+| [field-engagement](workflows/field-engagement.json) | fde | A practitioner and owner authorize work on a difficult real-world task. |
 | [field](workflows/field.json) | fde | A user reports environment-specific behavior. |
 | [follow-up](workflows/follow-up.json) | chief-of-staff | A request is overdue or an owner wants a status digest. |
 | [forecast](workflows/forecast.json) | revops | Owner requests an internal commercial pipeline review. |

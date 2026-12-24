@@ -12,9 +12,9 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `prioritize` | `cpo` | @cto Can we deliver a reversible evaluation without dropping the reliability milestone? | `structural` | `tech` |
-| `tech` | `cto` | Yes for a synthetic prototype. Production support would require an ongoing update owner. @engineering-manager Check capacity. | `viable` | `capacity` |
-| `capacity` | `engineering-manager` | Both paths depend on the same reviewer this month. The prototype would displace recovery testing. I need a priority decision. | `conflict` | `!needs-owner` |
+| `prioritize` | `cpo` | @cto Can we try this without delaying the recovery tests? | `structural` | `tech` |
+| `tech` | `cto` | We can build a small prototype with sample data. We’d need someone to maintain updates before a rollout. @engineering-manager Do we have time for both? | `viable` | `capacity` |
+| `capacity` | `engineering-manager` | Both need the same reviewer this month. I recommend keeping the recovery tests on schedule. Should we move the prototype to next month? | `conflict` | `!needs-owner` |
 
 ## Change the evidence
 

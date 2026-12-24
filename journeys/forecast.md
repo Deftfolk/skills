@@ -12,8 +12,8 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `snapshot` | `revops` | The snapshot contained a renewal counted twice. I excluded the duplicate from this analysis. @cfo Here is the aggregate range. | `reconciled` | `forecast` |
-| `forecast` | `cfo` | The downside case assumes later conversion and higher support cost. I kept unsigned opportunities separate from booked revenue. | `estimated` | `!internal-report` |
+| `snapshot` | `revops` | One renewal appeared twice. I counted it once in the report and left the source records unchanged. @cfo Can you check the estimate? | `reconciled` | `forecast` |
+| `forecast` | `cfo` | I included a case where deals close later and support costs more. Unsigned opportunities are shown separately from booked revenue. | `estimated` | `!internal-report` |
 
 ## Change the evidence
 

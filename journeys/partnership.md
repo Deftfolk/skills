@@ -12,9 +12,9 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `assess` | `partnerships` | @solutions-engineer Can we demonstrate interoperability using synthetic input? | `explore` | `fit` |
-| `fit` | `solutions-engineer` | The demonstration passes. @privacy The proposed live version also sends diagnostics to the partner. | `fit` | `privacy` |
-| `privacy` | `privacy` | That recipient is outside the approved purpose. I am blocking the data-sharing proposal. | `blocked` | `!blocked` |
+| `assess` | `partnerships` | @solutions-engineer Can we show the two systems working together using sample data? | `explore` | `fit` |
+| `fit` | `solutions-engineer` | The demo worked. @privacy The proposed live setup would also send diagnostics to the partner. Is that covered? | `fit` | `privacy` |
+| `privacy` | `privacy` | The existing permission doesn’t cover that partner. Keep the demo on sample data and pause the proposed transfer. | `blocked` | `!blocked` |
 
 ## Change the evidence
 

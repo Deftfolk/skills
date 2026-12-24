@@ -12,8 +12,8 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `data` | `data-ai` | The evaluation snapshot is versioned and held out. @ai-evaluator Compare against the current baseline. | `safe` | `evaluate` |
-| `evaluate` | `ai-evaluator` | The cheaper model asserted a source that the fixture never supplied. The reliability guardrail failed. | `regression` | `!reopen` |
+| `data` | `data-ai` | I set aside cases the candidate hasn’t seen. @ai-evaluator Please compare it with the current model on those cases. | `safe` | `evaluate` |
+| `evaluate` | `ai-evaluator` | The cheaper model cited a source that wasn’t in the test material. It failed our source check. I recommend keeping the current model. | `regression` | `!reopen` |
 
 ## Change the evidence
 

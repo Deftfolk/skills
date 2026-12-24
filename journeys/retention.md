@@ -12,7 +12,7 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `quality` | `product-analyst` | Usage appears to have dropped, but the collector stopped reporting. The comparison window is incomplete. | `insufficient` | `!needs-evidence` |
+| `quality` | `product-analyst` | The usage report is incomplete. Monitoring stopped sending records, so I can’t tell whether people used the product less. We need to restore reporting before we compare. | `insufficient` | `!needs-evidence` |
 
 ## Change the evidence
 

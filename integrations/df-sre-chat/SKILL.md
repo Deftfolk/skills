@@ -5,7 +5,7 @@ description: Use when designing a read-only Mattermost to HolmesGPT question pat
 
 # Sre Chat
 
-Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 16067ce. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
+Work on the requested integration only. Read the target repository instructions first. Baseline Deftfolk 71e87cb. Recheck changed contracts before editing. Use synthetic inputs and fake transports. Never load real credentials, deploy or send live messages from this recipe.
 
 ## Start here
 
@@ -20,6 +20,8 @@ Work on the requested integration only. Read the target repository instructions 
 2. Accept owner questions and authorized peer requests in the configured ops channel. Verify event authenticity, current membership, sender ID and thread ownership from the trusted adapter. Drop unknown senders, edits, wrong-channel and replay events before any model call. Keep DMs out of scope.
 3. Correlate channel, root or post ID, event ID and request revision. Queue one bounded read-only question. Check both stops, quota and expiry at intake and dequeue. Pass sanitized text through chat_prompt to an investigation-only adapter. Never use investigate with proposal tools, a shell command, or the actuator for chat questions.
 4. Require relevant observations. For an empty result say what telemetry is missing. Return a redacted answer only to the validated original root. Hold on chat outage, revalidate visibility on retry and reconcile lost responses. Keep incident and actuator approvals independent.
+
+Use everyday words. Say what changed, what you checked and what remains unknown. Ask the next person one specific question if needed. Keep the real speaker, audience and evidence intact. Never repeat control codes as conversation.
 
 ## Prove the change
 

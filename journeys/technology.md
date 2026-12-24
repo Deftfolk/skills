@@ -12,8 +12,8 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `options` | `architect` | The replacement simplifies configuration but changes failure recovery. @cto Is the exit path sufficient? | `prepared` | `challenge` |
-| `challenge` | `cto` | We lack measured failover behavior. Run a bounded comparison before recommending migration. | `experiment` | `!needs-evidence` |
+| `options` | `architect` | The replacement is easier to set up, but recovery works differently. @cto Can we safely switch back if it fails? | `prepared` | `challenge` |
+| `challenge` | `cto` | We haven’t timed recovery yet. I’d test both options under the same outage before making a change. | `experiment` | `!needs-evidence` |
 
 ## Change the evidence
 

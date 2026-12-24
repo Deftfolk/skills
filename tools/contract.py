@@ -6,6 +6,10 @@ Pin the stage map in durable workflow inputs. Do not do filesystem I/O on replay
 from dataclasses import dataclass, replace
 
 
+def present(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 @dataclass(frozen=True)
 class Scope:
     project: str
@@ -16,6 +20,11 @@ class Scope:
     graph_digest: str
     purpose: str
     account: str | None = None
+
+    def valid(self):
+        required = (self.project, self.request, self.audience, self.root, self.graph_digest, self.purpose)
+        return (all(map(present, required)) and type(self.revision) is int and self.revision > 0
+                and (present(self.account) or (self.account is None and self.purpose != "account")))
 
 
 @dataclass(frozen=True)
@@ -44,17 +53,17 @@ def accept(run, receipt, stages, *, now, verified_inputs, verified_outcome,
            audience_ok, stopped, policy_ok):
     """Preview one evidence-backed transition. Return unchanged state on refusal."""
     scope = run.scope
-    if not all((scope.project, scope.request, scope.audience, scope.root, scope.graph_digest, scope.purpose)):
+    if not scope.valid() or not receipt.scope.valid():
         return run, "missing-binding"
-    if scope.revision < 1 or run.attempt < 1:
+    if type(run.attempt) is not int or run.attempt < 1 or type(receipt.attempt) is not int:
         return run, "missing-binding"
     if receipt.scope != run.scope:
         return run, "scope-mismatch"
-    if not receipt.event:
+    if not present(receipt.event):
         return run, "missing-event"
     if receipt.event in run.consumed:
         return run, "duplicate"
-    if run.status != "active" or stopped:
+    if run.status != "active" or stopped is not False:
         return run, "inactive"
     if now >= run.deadline or run.turns <= 0:
         return run, "escalate"
@@ -67,9 +76,14 @@ def accept(run, receipt, stages, *, now, verified_inputs, verified_outcome,
     expected = ("gate", node["gate"]) if "gate" in node else ("assignment", node["persona"])
     if (receipt.source, receipt.actor) != expected:
         return run, "wrong-source"
-    if not (audience_ok and policy_ok and verified_outcome):
+    if any(flag is not True for flag in (audience_ok, policy_ok, verified_outcome)):
         return run, "unverified"
-    if not set(node["requires"]).issubset(verified_inputs):
+    # Accept already verified names, or a name-to-opaque-reference mapping.
+    if isinstance(verified_inputs, dict):
+        verified_inputs = {k for k, ref in verified_inputs.items() if present(ref)}
+    if (not isinstance(verified_inputs, (list, tuple, set, frozenset))
+            or not all(map(present, verified_inputs))
+            or not set(node["requires"]).issubset(verified_inputs)):
         return run, "missing-input"
     target = node["on"].get(receipt.outcome)
     if target is None:

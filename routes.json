@@ -1,5 +1,5 @@
 {
-  "baseline": "16067ce0c238ba912c52fb5dbdac6f53971fb7f9",
+  "baseline": "71e87cb7844ea19055a35364d7ce43d80d59320c",
   "routes": {
     "mattermost": {
       "summary": "configuring Mattermost bot identities, owner mentions or silent replies",
@@ -62,7 +62,10 @@
         "crew/skills/chief-of-staff/conversation/SKILL.md",
         "crew/skills/pm/research/SKILL.md",
         "crew/process/activities.py",
-        "crew/process/delivery.py"
+        "crew/process/delivery.py",
+        "crew/skills/pm/design-discovery/SKILL.md",
+        "crew/scripts/pm/feedback_state.py",
+        "crew/scripts/pm/upstream_facts.py"
       ],
       "tests": [
         "tests/test_crew.py",
@@ -81,7 +84,8 @@
         "crew/scripts/common/draft_path.py",
         "crew/scripts/pm/answers.py",
         "crew/process/activities.py",
-        "crew/actions/propose-draft.yml"
+        "crew/actions/propose-draft.yml",
+        "crew/skills/pm/repo-practices/SKILL.md"
       ],
       "tests": [
         "tests/test_outbox.py",
@@ -275,7 +279,9 @@
         "deploy/ansible/roles/inputs/tasks/main.yml",
         "deploy/config.example.env",
         "deploy/bin/deftfolk_doctor.py",
-        "deploy/sre/render.py"
+        "deploy/sre/render.py",
+        "deploy/bin/deftfolk",
+        "docs/threat-model.md"
       ],
       "tests": [
         "tests/test_ansible.py",
@@ -311,7 +317,8 @@
         "crew/skills/chief-of-staff/conversation/SKILL.md",
         "crew/skills/pm/write-spec/SKILL.md",
         "crew/skills/pm/research/SKILL.md",
-        "deploy/kube/deftfolk.yaml"
+        "deploy/kube/deftfolk.yaml",
+        "crew/skills/pm/design-discovery/SKILL.md"
       ],
       "tests": [
         "tests/test_crew.py",
@@ -398,35 +405,35 @@
     }
   },
   "sha256": {
-    "crew/actions/propose-draft.yml": "84cf5bf0fea2a6f1989054c2bfbc34f672b2a44705eeec4234a40512a220de9e",
+    "crew/actions/propose-draft.yml": "3c9ddf2cefd0fa788ac0351a5a6bb446316390e5d41bca5c75feee5046558353",
     "crew/apps.json": "f8aba4010b019b3e187a32869982471fad1b83d8e00735f80de5687508581ccb",
-    "crew/hermes/profiles.json": "0b675638940f97431ec312e17fb5905d5c6a83e7691d4b470ed0d7623586b746",
+    "crew/hermes/profiles.json": "417041f29fda7f71dd31c2b2ab1a89bbc17075a8cb0b19847689ca5caeeaeb23",
     "crew/models.example.json": "5a51ddb69821e1671e347efdf515da52258a8ac1bbe390056df7f19006e1d139",
-    "crew/personas/pm/SOUL.md": "7b4baf1a66efa01629dc409c7fa67e0a45312413138c894334cfaff235922fdb",
-    "crew/process/activities.py": "ef532be342d17be56983a7dc1ea857245327dad12b61f8b11248aae6803a2880",
-    "crew/process/delivery.py": "850dc2dfb335bdc1e3db9f6de01d00fa5bcd44bd131148bc03b1cc9d89c00f74",
-    "crew/process/posts.py": "9ecab55645d8c96b2955a574c072a9bfb830b8ebf50b4e55eea62374947d142f",
+    "crew/personas/pm/SOUL.md": "eec1f96f98bd409af8208d15d44885c633c3d5051c4d19d53a756bb760d06b52",
+    "crew/process/activities.py": "60f7940155d8acfcf57922598e7585343a0fb6948a1dc12b4fbb39b3f3556175",
+    "crew/process/delivery.py": "65ab270f24a5328c85a5acb522ec107d9723470555ae95123d4f137ef1024c8e",
+    "crew/process/posts.py": "20d2e37678b363a79a3c47a4b8d695d48ec14bb85e4b43d8074868808b6abcdc",
     "crew/process/rules.py": "eb761e178d9c6f3a5dd8c1540a8a2a97ce6614ecee1bfc5d1080649435dbb00c",
     "crew/process/worker.py": "6eef2f76b8af298d3972d211c91a294169f6b36bc19cdab5d8cdd10ef9e5f1f7",
     "crew/scripts/chief-of-staff/delivery_state.py": "5f7117439dcb9bffd12731973bac56e2eb0b7d80bfe2f859ba9b345394482e38",
-    "crew/scripts/common/draft_path.py": "6317027b3f25dd4295c80ffe3b09fab9ca5b359afccef14aea336cb0de08bfaa",
+    "crew/scripts/common/draft_path.py": "fd830776d7505bc5533d7c74fd1057f2b44a152669ce8261e49d1f5857bf63eb",
     "crew/scripts/common/spend.py": "c1363a8728f7439c04b7de56bef445ea46d3843c483f5e97de244c99af9e5255",
     "crew/scripts/pm/answers.py": "088b3c47f9b7751103e654cc09820beb5c50bd09aa6f04308be592c18076a151",
-    "crew/skills/chief-of-staff/conversation/SKILL.md": "d241a78d49aea3fc9323b48b5028dbce3768ca174828d39eb0b5a56cc6fb90c8",
+    "crew/skills/chief-of-staff/conversation/SKILL.md": "6155ac5e2ed7552438016fd2c03275b93dd3a634cb02e46116761d4ad6e57240",
     "crew/skills/pm/research/SKILL.md": "aa7f56d8edd0facf4a6657a939f96798a4fb714e8184042867caad4f2fcebc83",
-    "crew/skills/pm/write-spec/SKILL.md": "2d4ab4376399ae75688f6a0885f47765e445dd2900ed152ae125a8faeba504ac",
+    "crew/skills/pm/write-spec/SKILL.md": "92e7c0d7c645aad68444c40e5a516212a2f9719f73f7337ca24f62ed9f0818cb",
     "crew/skills/researcher/deep-research/SKILL.md": "ee1d44668d67840793b92112e4b835065542d74ec5faf2caf11bd1d2c49b735b",
     "crew/spend.example.json": "337b5b7c6529bdc3e42b1501909c3ff1acc1973c0a6f55bcfe35f332b25260ca",
-    "crew/workflows/engineer.md": "dbabe50154b971ba013ff29a4197de0fd17b923f7ea33d501bcc875631ea7f1d",
-    "crew/workflows/reviewer.md": "7ee01ab23992acd0651288c0af8efaf162bd652dd2f5b4183d1d0bb67679d86d",
+    "crew/workflows/engineer.md": "842633c8b3da8d39dd94bcfba5cde744f0faeeb7277571a912927c99a637324c",
+    "crew/workflows/reviewer.md": "4923421ccbb421e965c9d30ceca94d2ab09a63c1151a2ee284bfceb596538d85",
     "deploy/ansible/roles/inputs/tasks/main.yml": "66a542bb63cada148ff935ff7bcd3f979a2a219e434440a9867d589ca0135ef3",
-    "deploy/bin/deftfolk_configure.py": "687f7ddf93cc216b97c0236f05506c7e71c5d54ec9d7d0415c08a64359859216",
+    "deploy/bin/deftfolk_configure.py": "90d2ec650faae72b5ad9bb3b4123ebd622b77730217ab4b1c9d32d5c8536d0ef",
     "deploy/bin/deftfolk_connect.py": "af39ff07d8ea498542aa7019c38bbbb7d14d5713d54a4317fbbfed8728effa75",
     "deploy/bin/deftfolk_doctor.py": "15e0021111f65afc898071594b441041690a0feacc2c8c7c047980c4fd43b759",
     "deploy/bin/deftfolk_openshell.py": "7021c8b799e237166255e6512f20a57e3d1a8140066ea1cfbf4e9e041e2123f0",
     "deploy/bin/deftfolk_sre.py": "01270242c5ff6b1249c93163098f508402ead3891f990fd13bdce04d185d9fb3",
     "deploy/config.example.env": "22be13c6aa6c166ee95b51d4d5867a822aff356350941e377f9a64fc318884e0",
-    "deploy/kube/deftfolk.yaml": "eb750a1973bda429e1e3306b059c7bbecb1db307d44d6306528abe98fd91fb4d",
+    "deploy/kube/deftfolk.yaml": "d08a5d7e4f96c337a69ae25513aff035ada43a94a1ddb25b101d9e027d55a5f6",
     "deploy/openshell/openshell.json": "707cd1fb65b59cbc68ab563287f82053e5dcc19d02df971be437a6d46bd2cd42",
     "deploy/openshell/policies/hermes.yaml": "15cf2d5bfd175845100340314440863026e7b938fe9c02f4aebf92e2d7361e01",
     "deploy/openshell/policies/holmes.yaml": "8bf5985c200f2345120d5bf3cb5b2eaa79a549203a977dbd25f9457d983d63f5",
@@ -447,23 +454,29 @@
     "deploy/sre/rules_test.yml": "2f0c2f000fe471ff129dcb4002a19e6b9bc8f580e94b773cff09c505255683b4",
     "deploy/sre/skills/mattermost-down/SKILL.md": "11047e06ff145ab00444578940e07d7779d74c845ce6cb0df84c4a45f9f431a7",
     "docs/SRE-CONTRACT.md": "c95a54411a78534cbde566d02cf67e700a6b50a02c059e82128998a6d51df5a3",
-    "tests/record_histories.py": "d38d9ce00943ed0a3503c66d92ad8caaaf6fd97e4303ff797aaf0b516b148bd0",
+    "tests/record_histories.py": "22c3b837dafe17af181f5695bf77f44924cd6ab251b23c538f7460fdf39075ae",
     "tests/test_ansible.py": "e67a0f13822f78b094edb197c1ae1f078e35f107aac0053f7351fc3e100c0c04",
-    "tests/test_answers.py": "e60fc313aae537db7efa790c1dec2e64ffc9c25775b03bc4fecdc12b2e49caad",
+    "tests/test_answers.py": "8d614163b951a1a07953ee061137355efae4db2ee569885ed39613a272456756",
     "tests/test_connect.py": "98680b8c2566154c92002c7136c6fa59e51b162b58187c4f565fa22c69c09394",
-    "tests/test_crew.py": "fd11e6860a15e0ea5d8b95be07480f25112c3d610442e580398f30102d907cbf",
-    "tests/test_doctor.py": "296b76d80064a822c5d30d00363d8d5e51d52444c6d48c7285dfa034fd8bd7df",
-    "tests/test_hardening.py": "6a7cab8e2f439a4ffff08f0e6f3531783853dda70d5159719f1a82e3e8ad4bfc",
-    "tests/test_jobs.py": "a54eee15910db0de0610d3479d64d38585ae78ed6b8235fb67efb9b33789458b",
+    "tests/test_crew.py": "a588571b1b31d01e62ccff4c4b35702784f517b33b5ad5410137aa3adab549bf",
+    "tests/test_doctor.py": "86af8251b05a2d48452dc433b98471099183765f05997eb82214cfb8872ee903",
+    "tests/test_hardening.py": "1383f795e295d2aca2b64c45d1db92c184bb72ab6d5090a60f8ffdb4af84ffdf",
+    "tests/test_jobs.py": "018477607a0633566da5bc0a0bbacb06be690fadc53872ac189b17bdd34ca50c",
     "tests/test_openshell.py": "8dd3814ed79876ea2748e92135b7ce20d890a5f2ef8201ead4f8ea0df2ee3e55",
     "tests/test_ordering.py": "bc5863c71651926240743bb0bace0a9684d3d7e07b1d887ab93a1fb4192e1032",
-    "tests/test_outbox.py": "ab7b7d0d43a1431a3d4b5b30827a4fcf21df6e3b505af1944941b776262587e1",
-    "tests/test_process.py": "053de0a84e1a5f8ad7b0771867ab8373947ca9e775d7dfeefc84f1b380388af8",
-    "tests/test_spend.py": "7ae633c8e96b2a842db3996d5664c3a2124db8432580f9fa5df73041327cbbcf",
+    "tests/test_outbox.py": "c1fb6435bda84a9fc6b43148d085bda0a5fa9a341f3cbce1148a8a7903c556e0",
+    "tests/test_process.py": "0acebc5677134acd5dabe06a030e7db7e81457f0a51b15102f0e80eb2b4adfb6",
+    "tests/test_spend.py": "3bd3ac428c0ae3cc66c6a2572501b627521621072904ea79c6945df137d3828c",
     "tests/test_sre.py": "094d09ad283ed937ff9de884c5a3da820c0b064cb77244a1ae768a36e56dab20",
     "tests/test_sre_actions.py": "d344819e61a3edfd334825a40fb46bb4129c55fea964b4cc6dae060883694052",
     "tests/test_sre_contract.py": "f4d29bc53555fe105e213fcf7faf7dff513225b757f539db7532c34765ea6b28",
-    "tests/test_upgrade.py": "da9c71d7cc228ce7428865503f8daf74a6c17476b5a0b436a44d3c586e99f650",
-    "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b"
+    "tests/test_upgrade.py": "0adf0e179f060d0891ad949d02a52df69d55e38c353eaf6469c78f7dcc705f77",
+    "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b",
+    "crew/skills/pm/design-discovery/SKILL.md": "1324c4a582db2eb056d42f0c79d241781b3879d87d53344a44e4058ef0e00fee",
+    "crew/skills/pm/repo-practices/SKILL.md": "26022e5372080a2fca01ff12befe5757e4997cb3208d1216abf965ff236f1399",
+    "deploy/bin/deftfolk": "5d8677ec73281672d0ef964159d497fd3e37e1ddcd92f4b40f3e0a7f0c57130b",
+    "docs/threat-model.md": "fa5abcaa3746f367b8873d4fb81f1d4bddd3a5972a1184c274f069fb9bded22a",
+    "crew/scripts/pm/feedback_state.py": "d97d2a5aa61cfa13fca6606529ea24e375f341e6fa1da97c4ec7162aa95581ef",
+    "crew/scripts/pm/upstream_facts.py": "74e467bc87de60283a9b88a31729ee2ae369d4f599763283647b9af9061aa0ec"
   }
 }

@@ -12,10 +12,10 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `triage` | `sre` | Database health checks failed before chat became unavailable. Proposed mitigation and rollback are recorded. | `mitigation` | `authorize` |
-| `authorize` | `operator-change` | An authorized operator executed the approved recovery step. An offline queue entry alone would not prove this. | `applied` | `observe` |
-| `observe` | `sre` | Fresh checks show chat and the database recovered across the full window. @pm The queue needs a recovery test. | `stable` | `prevention` |
-| `prevention` | `pm` | I recommend a separate prevention task for replay after a messaging outage. | `needed` | `!route-discovery` |
+| `triage` | `sre` | Database checks failed just before chat went down. That timing alone doesn’t prove the cause. I’ve recorded a recovery plan and how to undo it. | `mitigation` | `authorize` |
+| `authorize` | `operator-change` | The operator confirmed the approved recovery step ran. We still need to check the service. | `applied` | `observe` |
+| `observe` | `sre` | Chat and database checks passed throughout the recovery window. @pm Can we test what happens to messages queued during an outage? | `stable` | `prevention` |
+| `prevention` | `pm` | I’ll propose a test that checks for missing or repeated messages when chat comes back. | `needed` | `!route-discovery` |
 
 ## Change the evidence
 

@@ -12,13 +12,13 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `intake` | `support` | @fde Can you reproduce this without customer data? | `unclear` | `reproduce` |
-| `reproduce` | `fde` | One operation ID produced two records. Two intentional imports can have identical contents. @product-engineer What should define a retry? | `defect` | `technical` |
-| `technical` | `product-engineer` | I ruled out a content hash. Deduplicate on operation identity. @pm Include both cases. | `proposed` | `scope` |
-| `scope` | `pm` | Spec 17 covers replay and intentional repeats. I will keep this case open through deployment. | `scoped` | `delivery` |
-| `delivery` | `delivery-evidence` | The separately approved delivery and rollout returned a deployment receipt for the affected environment and exact build. | `deployed` | `confirm` |
-| `confirm` | `fde` | Replay produced one record. Two new operation IDs produced two records. Both tests passed on the installed build. | `passed` | `close` |
-| `close` | `pm` | The original user journey now passes. Here is the redacted field report. | `verified` | `!verified` |
+| `intake` | `support` | @fde Can you reproduce the duplicate without using customer data? | `unclear` | `reproduce` |
+| `reproduce` | `fde` | I got two records for one request. People can also import the same file twice on purpose. @product-engineer How can we tell those apart? | `defect` | `technical` |
+| `technical` | `product-engineer` | Comparing file contents would drop a valid import. Let’s check the request ID instead. @pm Can you cover both cases? | `proposed` | `scope` |
+| `scope` | `pm` | Spec 17 covers both. I’ll keep the case open until we’ve checked the fix at the site. | `scoped` | `delivery` |
+| `delivery` | `delivery-evidence` | The operator confirmed which build is running at the affected site. | `deployed` | `confirm` |
+| `confirm` | `fde` | I tried both cases there. A retry saved one record. Two separate imports of the same file saved two. | `passed` | `close` |
+| `close` | `pm` | The fix worked at the affected site. Here’s the report with customer details removed. | `verified` | `!verified` |
 
 ## Change the evidence
 

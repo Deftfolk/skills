@@ -5,7 +5,7 @@ Body text, mentions and user-controlled properties are never credentials.
 """
 from dataclasses import dataclass, replace
 
-from .contract import Scope
+from .contract import Scope, present
 
 
 @dataclass(frozen=True)
@@ -47,9 +47,11 @@ def receive(thread, turn, post, *, identities, verified_binding, allowed):
     verified_binding covers the exact post, content, sender and recorded intent.
     allowed is the host's fresh membership, stop, budget and scope decision.
     """
-    if not thread.active or not allowed or not verified_binding or post.edited:
+    if any(flag is not True for flag in (thread.active, allowed, verified_binding)) or post.edited is not False:
         return thread, "held", ()
-    if not all((thread.scope.root, thread.channel, post.author_id, post.post_id, turn.key)):
+    if not thread.scope.valid() or not turn.scope.valid():
+        return thread, "missing-binding", ()
+    if not all(map(present, (thread.channel, post.author_id, post.post_id, turn.key, turn.speaker))):
         return thread, "invalid", ()
     if turn.scope != thread.scope or (post.channel, post.root) != (thread.channel, thread.scope.root):
         return thread, "wrong-thread", ()
@@ -78,7 +80,8 @@ def receive(thread, turn, post, *, identities, verified_binding, allowed):
             return thread, "unresolved", ()
     else:
         return thread, "unsupported", ()
-    if len(targets) > thread.remaining:
+    # Each unanswered recipient needs one future wake to return its result.
+    if len(targets) + len(pending) > thread.remaining:
         return thread, "escalate", ()
     return replace(thread, remaining=thread.remaining - len(targets),
                    pending=tuple(pending), active=turn.kind != "close",

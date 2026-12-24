@@ -12,8 +12,8 @@ Keep these turns in the originating thread. Use the actual speaker or an attribu
 
 | Stage | Speaker or gate | Thread message or verified receipt | Outcome | Next |
 |---|---|---|---|---|
-| `audience` | `cmo` | @product-marketing Can we prove that claim for a fresh installation on the released version? | `plan` | `proof` |
-| `proof` | `product-marketing` | No. The demo reused cached files. I can substantiate local inference only. Hold the offline claim. | `unsupported` | `!needs-evidence` |
+| `audience` | `cmo` | @product-marketing Can we show that a fresh install of the released version works offline? | `plan` | `proof` |
+| `proof` | `product-marketing` | We can’t claim that yet. The demo reused downloaded files. We can say the model runs locally, but we still need to test a fresh install. | `unsupported` | `!needs-evidence` |
 
 ## Change the evidence
 
