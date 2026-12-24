@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "lead": "sre",
+  "trigger": "An alert or report indicates active service impact.",
+  "start": "triage",
+  "stages": {
+    "triage": {
+      "requires": [
+        "signal",
+        "scope",
+        "telemetry"
+      ],
+      "on": {
+        "mitigation": "authorize",
+        "recovered": "observe",
+        "inconclusive": "!escalate"
+      },
+      "persona": "sre",
+      "skill": "df-triage-impact"
+    },
+    "authorize": {
+      "requires": [
+        "proposal",
+        "guardrails",
+        "rollback"
+      ],
+      "on": {
+        "applied": "observe",
+        "denied": "!escalate"
+      },
+      "gate": "operator-change"
+    },
+    "observe": {
+      "requires": [
+        "timeline",
+        "health-window"
+      ],
+      "on": {
+        "stable": "prevention",
+        "unstable": "!escalate"
+      },
+      "persona": "sre",
+      "skill": "df-confirm-recovery"
+    },
+    "prevention": {
+      "requires": [
+        "timeline",
+        "gaps"
+      ],
+      "on": {
+        "needed": "!route-discovery",
+        "unnecessary": "!recovered"
+      },
+      "persona": "pm",
+      "skill": "df-frame-outcome"
+    }
+  }
+}

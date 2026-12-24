@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "lead": "release",
+  "trigger": "A merged revision is considered for rollout.",
+  "start": "plan",
+  "stages": {
+    "plan": {
+      "requires": [
+        "target",
+        "desired-state",
+        "restore-point"
+      ],
+      "on": {
+        "assessed": "check"
+      },
+      "persona": "platform",
+      "skill": "df-plan-environment"
+    },
+    "check": {
+      "requires": [
+        "artifact",
+        "provenance",
+        "required-checks"
+      ],
+      "on": {
+        "ready": "deploy",
+        "unsafe": "!blocked"
+      },
+      "persona": "release",
+      "skill": "df-check-release"
+    },
+    "deploy": {
+      "requires": [
+        "artifact",
+        "scope",
+        "rollback"
+      ],
+      "on": {
+        "deployed": "health",
+        "declined": "!deferred"
+      },
+      "gate": "operator-change"
+    },
+    "health": {
+      "requires": [
+        "baseline",
+        "health-window"
+      ],
+      "on": {
+        "stable": "measure",
+        "impact": "!route-incident"
+      },
+      "persona": "sre",
+      "skill": "df-confirm-recovery"
+    },
+    "measure": {
+      "requires": [
+        "cohort",
+        "window",
+        "target"
+      ],
+      "on": {
+        "measured": "close"
+      },
+      "persona": "product-analyst",
+      "skill": "df-measure-outcome"
+    },
+    "close": {
+      "requires": [
+        "deployment",
+        "metrics"
+      ],
+      "on": {
+        "verified": "!verified",
+        "regression": "!reopen",
+        "uncertain": "!pending-observation"
+      },
+      "persona": "pm",
+      "skill": "df-close-outcome"
+    }
+  }
+}

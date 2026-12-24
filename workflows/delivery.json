@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "lead": "product-engineer",
+  "trigger": "An approved-scope candidate needs implementation and independent verification.",
+  "start": "approve",
+  "stages": {
+    "approve": {
+      "requires": [
+        "spec-revision",
+        "project"
+      ],
+      "on": {
+        "valid": "build",
+        "revoked": "!cancelled"
+      },
+      "gate": "owner-implementation"
+    },
+    "build": {
+      "requires": [
+        "authorization",
+        "base",
+        "criteria"
+      ],
+      "on": {
+        "candidate": "qa"
+      },
+      "persona": "engineer",
+      "skill": "df-implement-scope"
+    },
+    "qa": {
+      "requires": [
+        "candidate",
+        "criteria"
+      ],
+      "on": {
+        "passed": "review",
+        "failed": "retry"
+      },
+      "persona": "qa",
+      "skill": "df-challenge-behavior"
+    },
+    "review": {
+      "requires": [
+        "authorization",
+        "head",
+        "evidence"
+      ],
+      "on": {
+        "accepted": "merge",
+        "changes": "retry",
+        "unavailable": "!pending-review",
+        "incomplete": "!pending-evidence"
+      },
+      "persona": "reviewer",
+      "skill": "df-verify-candidate"
+    },
+    "retry": {
+      "requires": [
+        "current-spec",
+        "current-head",
+        "remaining-attempts"
+      ],
+      "on": {
+        "valid": "repair",
+        "exhausted": "!escalate"
+      },
+      "gate": "repair-authorization"
+    },
+    "repair": {
+      "requires": [
+        "authorization",
+        "findings",
+        "head"
+      ],
+      "on": {
+        "candidate": "retest"
+      },
+      "persona": "engineer",
+      "skill": "df-repair-findings"
+    },
+    "retest": {
+      "requires": [
+        "new-head",
+        "criteria"
+      ],
+      "on": {
+        "passed": "second",
+        "failed": "!escalate"
+      },
+      "persona": "qa",
+      "skill": "df-challenge-behavior"
+    },
+    "second": {
+      "requires": [
+        "authorization",
+        "new-head",
+        "fresh-evidence"
+      ],
+      "on": {
+        "accepted": "merge",
+        "changes": "!escalate",
+        "incomplete": "!pending-evidence",
+        "unavailable": "!pending-review"
+      },
+      "persona": "reviewer",
+      "skill": "df-verify-candidate"
+    },
+    "merge": {
+      "requires": [
+        "reviewed-head",
+        "required-checks"
+      ],
+      "on": {
+        "merged": "!merged",
+        "stale": "!reopen",
+        "declined": "!declined"
+      },
+      "gate": "owner-merge"
+    }
+  }
+}

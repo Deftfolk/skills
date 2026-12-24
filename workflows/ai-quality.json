@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "lead": "ai-evaluator",
+  "trigger": "A proposed model or pipeline change needs a matched comparison.",
+  "start": "data",
+  "stages": {
+    "data": {
+      "requires": [
+        "dataset",
+        "versions",
+        "policy"
+      ],
+      "on": {
+        "safe": "evaluate",
+        "unsafe": "!blocked"
+      },
+      "persona": "data-ai",
+      "skill": "df-validate-data-change"
+    },
+    "evaluate": {
+      "requires": [
+        "held-out-tasks",
+        "baseline",
+        "candidate"
+      ],
+      "on": {
+        "passed": "load",
+        "regression": "!reopen"
+      },
+      "persona": "ai-evaluator",
+      "skill": "df-evaluate-agent"
+    },
+    "load": {
+      "requires": [
+        "workload",
+        "limits",
+        "versions"
+      ],
+      "on": {
+        "measured": "cost"
+      },
+      "persona": "performance",
+      "skill": "df-compare-load"
+    },
+    "cost": {
+      "requires": [
+        "rates",
+        "usage",
+        "outcomes"
+      ],
+      "on": {
+        "calculated": "decision"
+      },
+      "persona": "finops",
+      "skill": "df-account-usage"
+    },
+    "decision": {
+      "requires": [
+        "comparison",
+        "guardrails"
+      ],
+      "on": {
+        "proceed": "!route-discovery",
+        "decline": "!deferred"
+      },
+      "persona": "pm",
+      "skill": "df-frame-outcome"
+    }
+  }
+}

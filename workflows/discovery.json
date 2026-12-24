@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "lead": "pm",
+  "trigger": "A proposal needs evidence before committing to a change.",
+  "start": "frame",
+  "stages": {
+    "frame": {
+      "requires": [
+        "intent",
+        "goals"
+      ],
+      "on": {
+        "external": "research",
+        "users": "feedback",
+        "technical": "design",
+        "simple": "spec",
+        "defer": "!deferred"
+      },
+      "persona": "pm",
+      "skill": "df-frame-outcome"
+    },
+    "research": {
+      "requires": [
+        "public-question",
+        "version"
+      ],
+      "on": {
+        "answered": "reconsider"
+      },
+      "persona": "researcher",
+      "skill": "df-weigh-sources"
+    },
+    "feedback": {
+      "requires": [
+        "consented-observations"
+      ],
+      "on": {
+        "summarized": "reconsider"
+      },
+      "persona": "user-researcher",
+      "skill": "df-synthesize-feedback"
+    },
+    "reconsider": {
+      "requires": [
+        "brief",
+        "new-evidence"
+      ],
+      "on": {
+        "viable": "design",
+        "decline": "!declined"
+      },
+      "persona": "pm",
+      "skill": "df-frame-outcome"
+    },
+    "design": {
+      "requires": [
+        "user-journey",
+        "interfaces"
+      ],
+      "on": {
+        "ux": "ux",
+        "structural": "architecture",
+        "ready": "decision"
+      },
+      "persona": "product-engineer",
+      "skill": "df-design-behavior"
+    },
+    "ux": {
+      "requires": [
+        "interaction",
+        "users"
+      ],
+      "on": {
+        "assessed": "decision"
+      },
+      "persona": "ux-designer",
+      "skill": "df-test-journey"
+    },
+    "architecture": {
+      "requires": [
+        "boundaries",
+        "constraints"
+      ],
+      "on": {
+        "assessed": "decision"
+      },
+      "persona": "architect",
+      "skill": "df-record-decision"
+    },
+    "decision": {
+      "requires": [
+        "design-revision",
+        "tradeoffs"
+      ],
+      "on": {
+        "accepted": "spec",
+        "rejected": "!declined"
+      },
+      "gate": "owner-design"
+    },
+    "spec": {
+      "requires": [
+        "problem",
+        "expected-behavior"
+      ],
+      "on": {
+        "scoped": "!awaiting-implementation-approval"
+      },
+      "persona": "pm",
+      "skill": "df-scope-change"
+    }
+  }
+}

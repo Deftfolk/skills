@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "lead": "chief-of-staff",
+  "trigger": "A request is overdue or an owner wants a status digest.",
+  "start": "status",
+  "stages": {
+    "status": {
+      "requires": [
+        "request-state",
+        "last-events"
+      ],
+      "on": {
+        "clear": "!no-action",
+        "decision": "!needs-owner",
+        "retry": "!needs-coordinator"
+      },
+      "persona": "chief-of-staff",
+      "skill": "df-unblock-portfolio"
+    }
+  }
+}

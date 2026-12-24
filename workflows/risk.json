@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "lead": "security",
+  "trigger": "A planned change touches permissions, personal data or shared infrastructure.",
+  "start": "review",
+  "stages": {
+    "review": {
+      "requires": [
+        "policy",
+        "scope",
+        "diff"
+      ],
+      "on": {
+        "clear": "!assessed",
+        "gap": "!blocked",
+        "infrastructure": "platform"
+      },
+      "persona": "security",
+      "skill": "df-assess-boundaries"
+    },
+    "platform": {
+      "requires": [
+        "target",
+        "restore-point"
+      ],
+      "on": {
+        "ready": "verify",
+        "unsafe": "!blocked"
+      },
+      "persona": "platform",
+      "skill": "df-plan-environment"
+    },
+    "verify": {
+      "requires": [
+        "plan",
+        "policy",
+        "controls"
+      ],
+      "on": {
+        "clear": "!assessed",
+        "gap": "!blocked"
+      },
+      "persona": "security",
+      "skill": "df-assess-boundaries"
+    }
+  }
+}

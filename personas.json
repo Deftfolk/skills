@@ -1,0 +1,201 @@
+{
+  "chief-of-staff": {
+    "title": "Chief of Staff",
+    "presence": "existing-profile",
+    "suggested_host": "Hermes",
+    "skills": [
+      "df-route-intent",
+      "df-unblock-portfolio"
+    ]
+  },
+  "pm": {
+    "title": "Product Manager",
+    "presence": "existing-profile",
+    "suggested_host": "Hermes",
+    "skills": [
+      "df-frame-outcome",
+      "df-scope-change",
+      "df-close-outcome"
+    ]
+  },
+  "researcher": {
+    "title": "Researcher",
+    "presence": "existing-profile",
+    "suggested_host": "Hermes restricted research",
+    "skills": [
+      "df-weigh-sources"
+    ]
+  },
+  "product-engineer": {
+    "title": "Product Engineer",
+    "presence": "proposed-bot",
+    "suggested_host": "Read-only Hermes or scoped advisory worker",
+    "skills": [
+      "df-design-behavior"
+    ]
+  },
+  "fde": {
+    "title": "Forward Deployed Engineer",
+    "presence": "on-demand",
+    "suggested_host": "Project-scoped field worker",
+    "skills": [
+      "df-isolate-field-issue",
+      "df-verify-field-rollout"
+    ]
+  },
+  "sre": {
+    "title": "Site Reliability Engineer",
+    "presence": "optional-bridge",
+    "suggested_host": "HolmesGPT or read-only incident worker",
+    "skills": [
+      "df-triage-impact",
+      "df-confirm-recovery"
+    ]
+  },
+  "marketing": {
+    "title": "Marketing and Communications",
+    "presence": "existing-profile",
+    "suggested_host": "Hermes draft-only",
+    "skills": [
+      "df-position-value",
+      "df-draft-release"
+    ]
+  },
+  "engineer": {
+    "title": "Software Engineer",
+    "presence": "worker",
+    "suggested_host": "Isolated implementation runner",
+    "skills": [
+      "df-implement-scope",
+      "df-repair-findings"
+    ]
+  },
+  "reviewer": {
+    "title": "Independent Code Reviewer",
+    "presence": "worker",
+    "suggested_host": "Separate read-only review runner",
+    "skills": [
+      "df-verify-candidate"
+    ]
+  },
+  "architect": {
+    "title": "Solution Architect",
+    "presence": "on-demand",
+    "suggested_host": "Read-only technical worker",
+    "skills": [
+      "df-record-decision"
+    ]
+  },
+  "ux-designer": {
+    "title": "UX Designer",
+    "presence": "on-demand",
+    "suggested_host": "Design critique worker",
+    "skills": [
+      "df-test-journey"
+    ]
+  },
+  "user-researcher": {
+    "title": "User Researcher",
+    "presence": "on-demand",
+    "suggested_host": "Restricted qualitative analysis",
+    "skills": [
+      "df-synthesize-feedback"
+    ]
+  },
+  "qa": {
+    "title": "QA Engineer",
+    "presence": "worker",
+    "suggested_host": "Isolated test runner",
+    "skills": [
+      "df-challenge-behavior"
+    ]
+  },
+  "security": {
+    "title": "Security Engineer",
+    "presence": "on-demand",
+    "suggested_host": "Independent defensive policy review",
+    "skills": [
+      "df-assess-boundaries"
+    ]
+  },
+  "platform": {
+    "title": "Platform Engineer",
+    "presence": "on-demand",
+    "suggested_host": "Scoped infrastructure planner",
+    "skills": [
+      "df-plan-environment"
+    ]
+  },
+  "performance": {
+    "title": "Performance Engineer",
+    "presence": "worker",
+    "suggested_host": "Bounded benchmark runner",
+    "skills": [
+      "df-compare-load"
+    ]
+  },
+  "data-ai": {
+    "title": "Data and AI Engineer",
+    "presence": "on-demand",
+    "suggested_host": "Isolated data worker",
+    "skills": [
+      "df-validate-data-change"
+    ]
+  },
+  "ai-evaluator": {
+    "title": "AI Evaluation Engineer",
+    "presence": "worker",
+    "suggested_host": "Independent evaluation runner",
+    "skills": [
+      "df-evaluate-agent"
+    ]
+  },
+  "release": {
+    "title": "Release Engineer",
+    "presence": "worker",
+    "suggested_host": "Deterministic release checks",
+    "skills": [
+      "df-check-release"
+    ]
+  },
+  "technical-writer": {
+    "title": "Technical Writer",
+    "presence": "on-demand",
+    "suggested_host": "Documentation worker",
+    "skills": [
+      "df-document-task"
+    ]
+  },
+  "product-analyst": {
+    "title": "Product Analyst",
+    "presence": "on-demand",
+    "suggested_host": "Read-only metrics worker",
+    "skills": [
+      "df-measure-outcome"
+    ]
+  },
+  "support": {
+    "title": "Support Engineer",
+    "presence": "on-demand",
+    "suggested_host": "Restricted support worker",
+    "skills": [
+      "df-classify-case"
+    ]
+  },
+  "finops": {
+    "title": "FinOps Analyst",
+    "presence": "on-demand",
+    "suggested_host": "Deterministic usage accounting",
+    "skills": [
+      "df-account-usage"
+    ]
+  },
+  "upstream-maintainer": {
+    "title": "Open-source Maintainer",
+    "presence": "on-demand",
+    "suggested_host": "Scoped contribution worker",
+    "skills": [
+      "df-prepare-upstream"
+    ]
+  }
+}

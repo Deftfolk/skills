@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "lead": "marketing",
+  "trigger": "An owner requests documentation or a release message.",
+  "start": "route",
+  "stages": {
+    "route": {
+      "requires": [
+        "audience",
+        "intent"
+      ],
+      "on": {
+        "guide": "docs",
+        "positioning": "position",
+        "release": "announce"
+      },
+      "persona": "chief-of-staff",
+      "skill": "df-route-intent"
+    },
+    "docs": {
+      "requires": [
+        "version",
+        "verified-behavior"
+      ],
+      "on": {
+        "drafted": "owner"
+      },
+      "persona": "technical-writer",
+      "skill": "df-document-task"
+    },
+    "position": {
+      "requires": [
+        "audience",
+        "proof"
+      ],
+      "on": {
+        "drafted": "owner"
+      },
+      "persona": "marketing",
+      "skill": "df-position-value"
+    },
+    "announce": {
+      "requires": [
+        "release",
+        "changes"
+      ],
+      "on": {
+        "drafted": "owner"
+      },
+      "persona": "marketing",
+      "skill": "df-draft-release"
+    },
+    "owner": {
+      "requires": [
+        "draft-revision",
+        "visibility"
+      ],
+      "on": {
+        "published": "!published",
+        "withheld": "!draft-only"
+      },
+      "gate": "owner-publication"
+    }
+  }
+}
