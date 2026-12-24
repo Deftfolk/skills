@@ -33,6 +33,8 @@ For the first end-to-end slice, follow [the annotated timeline](walkthrough.md) 
 
 For ambiguous practitioner problems, see [field engineering](../docs/field-engineering.md). Evaluate all visible messages against [the voice guide](../docs/voice.md).
 
+For what the Deftfolk runtime does today, stage by stage, see [deftfolk.json](../deftfolk.json). It covers delivery, release and upstream, and lists deferred stages and known gaps.
+
 ## How to test
 
 1. Set up fake transports, a private root, scoped case and pinned revision. Supply only the opening request and relevant synthetic observations to the workers.

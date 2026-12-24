@@ -25,3 +25,5 @@ Change the head or scope after review. Withhold submission until independent evi
 No public comment, issue or PR is created by the preview. Show what remains with the owner.
 
 Load [the workflow](../workflows/upstream.json) and [the focused integration guide](../integrations/df-github-apps/SKILL.md). Use `python3 tools/plan.py upstream assess --body` from the skills checkout. Keep the fixture out of worker prompts.
+
+**In Deftfolk today** — See [the runtime binding](../deftfolk.json). Product does `assess` and `spec`, the normal delivery runs in the crew's fork for `review`, and only the owner submits, with `deftfolk contribute`.

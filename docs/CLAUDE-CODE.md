@@ -20,7 +20,7 @@ python3 ../skills/tools/pick.py peer-dialogue --repo .
 python3 ../skills/tools/plan.py field technical --body
 ```
 
-Read the target's AGENTS.md and required references. Run its required baseline checks, including make check where required. Inspect only the relevant code paths. Record which behavior exists, which is missing and which requires live verification. If the selector reports changed files, compare those contracts first. Never update hashes to hide drift. The guides were reviewed against Deftfolk 71e87cb. A role in a graph does not establish a deployed account, a tool grant or an available model.
+Read the target's AGENTS.md and required references. Run its required baseline checks, including make check where required. Inspect only the relevant code paths. Record which behavior exists, which is missing and which requires live verification. If the selector reports changed files, compare those contracts first. Never update hashes to hide drift. The guides were reviewed against Deftfolk 71e87cb. A role in a graph does not establish a deployed account, a tool grant or an available model. [deftfolk.json](../deftfolk.json) records which actor fulfils each stage in Deftfolk today, which stages wait for later and the known gaps. Build against it, and change it in the same pull request as the behaviour.
 
 For user-facing output apply [the voice guide](voice.md) and inspect the rendered message. For an open-ended field engagement use [the FDE scope](field-engineering.md) and [the engagement journey](../journeys/field-engagement.md). An existing incident or reproduced defect still uses its shorter path. Preserve D-149 design routing and D-150 credential boundaries. Never claim the current crew stops from chat.
 

@@ -10,7 +10,7 @@
 | [52 skills across 40 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
 | [22 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
 
-The guides reference [Deftfolk 71e87cb](https://github.com/Deftfolk/deftfolk/tree/71e87cb7844ea19055a35364d7ce43d80d59320c). These instructions do not install bots, change permissions or start workflows.
+The guides reference [Deftfolk 71e87cb](https://github.com/Deftfolk/deftfolk/tree/71e87cb7844ea19055a35364d7ce43d80d59320c). These instructions do not install bots, change permissions or start workflows. [deftfolk.json](deftfolk.json) binds the delivery, release and upstream workflows to the actors Deftfolk has today.
 
 ## Start with a user journey
 

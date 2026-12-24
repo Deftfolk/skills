@@ -1,0 +1,113 @@
+{
+  "runtime": "Deftfolk/deftfolk",
+  "reviewed_against": "71e87cb7844ea19055a35364d7ce43d80d59320c",
+  "purpose": "How the Deftfolk runtime fulfils each stage of the workflows it implements today. The workflows describe the full team; this file says which actor does each stage in Deftfolk, which stages wait for later, and the known gaps. It grants no authority.",
+  "actors": {
+    "owner": "The human owner, acting in GitHub (labels, merges, publishing) or with the owner's own command-line credentials. Never an agent.",
+    "chief-of-staff": "Hermes profile. Routes requests and answers status. Does no persona's work.",
+    "pm": "Hermes profile (Product). Specs, research questions, design discovery, upstream assessment.",
+    "engineer": "gh-aw worker on its own GitHub App. Implements and repairs one approved issue as a pull request with tests and per-criterion evidence.",
+    "reviewer": "gh-aw worker on another vendor's model and its own GitHub App. Reviews the exact head against the approved spec. Cannot approve or merge.",
+    "release": "gh-aw worker. Drafts a GitHub release and an announcement pull request from merged pull requests. Never publishes.",
+    "ci": "The repository's required `test` check on GitHub Actions.",
+    "delivery-workflow": "Deterministic Temporal workflow and rules in the worker. No model. Decides the next step from GitHub facts."
+  },
+  "workflows": {
+    "delivery": {
+      "entry": "approve",
+      "stages": {
+        "approve": {
+          "by": ["owner", "delivery-workflow"],
+          "how": "The owner's agent:ready label on an issue nobody else edited after it. The approval is read again at every dispatch. Removing the label pauses the delivery rather than cancelling it.",
+          "source": ["crew/process/rules.py:decide", "crew/process/activities.py:Activities.dispatch"]
+        },
+        "build": {
+          "by": ["engineer"],
+          "how": "One pull request with tests that maps each acceptance criterion to its evidence (D-148).",
+          "source": ["crew/workflows/engineer.md", "crew/process/delivery.py:DeliveryWorkflow.dispatch"]
+        },
+        "qa": {
+          "by": ["ci", "engineer"],
+          "how": "No QA persona. The required test check and the Engineer's evidence contract cover routine checks; a failing check sends a fix to the Engineer. Adversarial and concurrent checks belong to the reviewer stage.",
+          "source": ["crew/process/rules.py:decide"]
+        },
+        "review": {
+          "by": ["reviewer"],
+          "how": "Changes requested, passed, insufficient evidence (incomplete) and review unavailable are separate outcomes, and a verdict counts only for the head it reviewed (D-137).",
+          "source": ["crew/process/rules.py:review_outcome", "crew/scripts/chief-of-staff/delivery_state.py"]
+        },
+        "retry": {
+          "by": ["delivery-workflow"],
+          "how": "The original approval covers repairs. At most three fix or supersede runs per pull request, and a fix that leaves the head unchanged escalates to the owner with options. The reviewer judges each head against the approved spec text, which rejects added scope.",
+          "source": ["crew/process/rules.py:decide"]
+        },
+        "repair": {
+          "by": ["engineer"],
+          "how": "Fix mode on the same pull request, or supersede mode for a merge conflict.",
+          "source": ["crew/process/delivery.py:DeliveryWorkflow.dispatch"]
+        },
+        "retest": {
+          "by": ["ci"],
+          "how": "The required test check on the new head.",
+          "source": ["crew/process/rules.py:decide"]
+        },
+        "second": {
+          "by": ["reviewer"],
+          "how": "A fresh review of the new head. Verdicts on older heads do not count.",
+          "source": ["crew/scripts/chief-of-staff/delivery_state.py"]
+        },
+        "merge": {
+          "by": ["owner"],
+          "how": "Ready to merge is posted once per head in the decisions channel. Only the owner merges; the merge completes the delivery (D-135).",
+          "source": ["crew/process/rules.py:decide", "crew/process/posts.py"]
+        }
+      },
+      "gaps": [
+        "merge/stale: when a reviewed head is replaced, readiness is withdrawn, but the owner is not told that the earlier Ready to merge post no longer applies."
+      ]
+    },
+    "release": {
+      "entry": "check",
+      "stages": {
+        "plan": {"later": "Deftfolk deploys nothing (D-141), so there is no target environment to assess."},
+        "check": {
+          "by": ["release"],
+          "how": "The owner asks for a release. The worker drafts a GitHub release whose notes come from the pull requests merged since the last release, plus an announcement pull request. With nothing merged it creates nothing.",
+          "source": ["crew/workflows/release-growth.md"]
+        },
+        "deploy": {"later": "The owner publishes the draft release. Deployment is the owner's own process; no Deftfolk actor deploys."},
+        "health": {"later": "Depends on the proposed SRE agent (D-134, D-144)."},
+        "measure": {"later": "No product analytics role in Deftfolk."},
+        "close": {"later": "Site verification needs deployment receipts Deftfolk does not have."}
+      },
+      "stops": {"deploy": "!draft-only"},
+      "gaps": []
+    },
+    "upstream": {
+      "entry": "assess",
+      "stages": {
+        "assess": {
+          "by": ["pm"],
+          "how": "Product assesses the project and, for maintainer feedback, matches it to the latest patch on a Review round card that quotes the feedback as untrusted data.",
+          "source": ["crew/process/rules.py:round_card", "crew/process/delivery.py:ContributionWorkflow"]
+        },
+        "spec": {
+          "by": ["pm"],
+          "how": "A spec in the crew's own fork, approved by the owner like any other.",
+          "source": ["crew/process/rules.py:round_card"]
+        },
+        "review": {
+          "by": ["engineer", "reviewer", "delivery-workflow"],
+          "how": "The normal delivery runs in the fork. Product explains the reviewed change before the owner is told the command to propose it. Publishing refuses a head without a current review pass.",
+          "source": ["crew/process/rules.py:decide", "deploy/bin/deftfolk_contribute.py:review_passed"]
+        },
+        "submit": {
+          "by": ["owner"],
+          "how": "Only the owner proposes, pushes or replies upstream, with deftfolk contribute and the owner's own credentials. The crew writes nothing upstream.",
+          "source": ["deploy/bin/deftfolk_contribute.py:publish"]
+        }
+      },
+      "gaps": []
+    }
+  }
+}

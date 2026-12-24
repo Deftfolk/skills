@@ -28,3 +28,5 @@ If errors cross the threshold, emit impact and !route-incident. A missing public
 Show the current stage when the owner returns. Return the deployment proof to the field lead through an authorized reference. Do not claim site-level success from aggregate health.
 
 Load [the workflow](../workflows/release.json) and [the focused integration guide](../integrations/df-temporal/SKILL.md). Use `python3 tools/plan.py release plan --body` from the skills checkout. Keep the fixture out of worker prompts.
+
+**In Deftfolk today** — See [the runtime binding](../deftfolk.json). Deftfolk deploys nothing (D-141). Release enters at `check`, drafts the release and an announcement from merged pull requests, and stops at `!draft-only` until the owner publishes. `plan`, `deploy`, `health`, `measure` and `close` wait for later.

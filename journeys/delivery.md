@@ -31,3 +31,5 @@ Replace B after review. The merge outcome must be stale and !reopen. If the revi
 Exactly one repair is dispatched, the old verdict is discarded and the owner sees a merge decision with evidence. A worker restart after dispatch must not produce a second PR.
 
 Load [the workflow](../workflows/delivery.json) and [the focused integration guide](../integrations/df-gh-aw/SKILL.md). Use `python3 tools/plan.py delivery approve --body` from the skills checkout. Keep the fixture out of worker prompts.
+
+**In Deftfolk today** — See [the runtime binding](../deftfolk.json). There is no QA or Product Engineer persona: the required test check and the Engineer's evidence contract cover `qa` and `retest`, the Reviewer runs the adversarial checks, and the engineering conversation is the GitHub pull request. Known gap: a replaced head does not yet tell the owner that the earlier merge decision is stale.
