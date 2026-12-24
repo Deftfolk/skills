@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "entry": {
+    "product.question": ["discovery", "owner", "product"],
+    "feedback.cluster-confirmed": ["discovery", "record", "product"],
+    "priority.conflict": ["strategy", "owner", "leadership"],
+    "platform.tradeoff": ["technology", "owner", "leadership"],
+    "commercial.exception": ["commercial", "owner", "restricted"],
+    "account.inquiry": ["sales", "owner", "account"],
+    "account.transfer-confirmed": ["adoption", "record", "account"],
+    "account.review-due": ["retention", "timer", "account"],
+    "support.case-accepted": ["field", "record", "account"],
+    "pipeline.review": ["forecast", "owner", "restricted"],
+    "partner.proposal": ["partnership", "owner", "restricted"],
+    "data.purpose-changed": ["data-use", "record", "restricted"],
+    "control.review": ["risk", "record", "restricted"],
+    "candidate.ai-change": ["ai-quality", "record", "engineering"],
+    "spec.approval-observed": ["delivery", "record", "engineering"],
+    "change.release-nominated": ["release", "owner", "engineering"],
+    "launch.request": ["launch", "owner", "market"],
+    "content.request": ["communications", "owner", "market"],
+    "quickstart.check": ["developer-experience", "owner", "product"],
+    "alert.firing": ["incident", "alert", "ops"],
+    "upstream.request": ["upstream", "owner", "engineering"],
+    "request.stalled": ["follow-up", "timer", "owner"]
+  },
+  "gates": {
+    "owner-priority": "Owner records the exact investment and displaced work. No expenditure, implementation or date commitment.",
+    "owner-commercial": "Human with delegated authority records a bounded internal position on this revision. No contract, disclosure or communication follows automatically.",
+    "accepted-scope": "Human validates an effective agreement, counterparty, version and operational scope against the authoritative record.",
+    "qualified-review": "All required qualified humans record decisions on the exact evidence and revision. A role's output cannot satisfy this gate.",
+    "owner-implementation": "Fresh owner approval of the applicable issue and latest spec. Recheck labels, edits and dependency holds immediately before dispatch.",
+    "owner-design": "Authoritative acceptance of this design revision. No build authority.",
+    "repair-authorization": "Current approval, candidate, allowed scope, remaining attempts and a fresh read of the stop state.",
+    "owner-merge": "Verified owner merge of the reviewed revision after the required checks.",
+    "operator-change": "Approved operation plus execution receipt for the exact target. Recheck policy immediately before any side effect.",
+    "owner-publication": "Confirm actual owner publication of the exact content to the authorized audience.",
+    "delivery-evidence": "Confirm deployment of this artifact in the relevant environment. Merge alone is insufficient.",
+    "fork-review": "Independent passing verification and required checks for this fork revision."
+  },
+  "returns": {
+    "!route-commercial": "commercial",
+    "!route-adoption": "adoption",
+    "!route-discovery": "discovery",
+    "!route-incident": "incident",
+    "!route-field": "field"
+  }
+}

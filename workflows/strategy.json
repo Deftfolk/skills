@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "lead": "cpo",
+  "trigger": "Owner asks which investment to displace or fund.",
+  "start": "prioritize",
+  "stages": {
+    "prioritize": {
+      "requires": [
+        "goals",
+        "outcome-evidence",
+        "capacity"
+      ],
+      "on": {
+        "defer": "!deferred",
+        "feasible": "capacity",
+        "structural": "tech"
+      },
+      "persona": "cpo",
+      "skill": "df-allocate-portfolio"
+    },
+    "tech": {
+      "requires": [
+        "alternatives",
+        "load-range",
+        "recovery-owner"
+      ],
+      "on": {
+        "viable": "capacity",
+        "unknown": "!needs-evidence",
+        "reject": "!declined"
+      },
+      "persona": "cto",
+      "skill": "df-decide-technology"
+    },
+    "capacity": {
+      "requires": [
+        "dependencies",
+        "capacity",
+        "reviewers"
+      ],
+      "on": {
+        "fits": "finance",
+        "conflict": "!needs-owner"
+      },
+      "persona": "engineering-manager",
+      "skill": "df-sequence-capacity"
+    },
+    "finance": {
+      "requires": [
+        "cost-range",
+        "budget"
+      ],
+      "on": {
+        "bounded": "decision",
+        "unknown": "!needs-evidence"
+      },
+      "persona": "cfo",
+      "skill": "df-compare-economics"
+    },
+    "decision": {
+      "requires": [
+        "ranked-options",
+        "displaced-work",
+        "revision"
+      ],
+      "on": {
+        "accepted": "!route-discovery",
+        "rejected": "!declined"
+      },
+      "gate": "owner-priority"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "lead": "sales",
+  "trigger": "Owner requests qualification of one permitted account inquiry.",
+  "start": "qualify",
+  "stages": {
+    "qualify": {
+      "requires": [
+        "account-scope",
+        "inquiry",
+        "contact-policy"
+      ],
+      "on": {
+        "missing": "!needs-input",
+        "no-fit": "!declined",
+        "evaluate": "demo",
+        "standard": "agreement",
+        "exception": "!route-commercial"
+      },
+      "persona": "sales",
+      "skill": "df-qualify-opportunity"
+    },
+    "demo": {
+      "requires": [
+        "evaluation-scope",
+        "synthetic-data",
+        "acceptance"
+      ],
+      "on": {
+        "fit": "agreement",
+        "gap": "!route-discovery",
+        "uncertain": "!needs-evidence",
+        "exception": "!route-commercial"
+      },
+      "persona": "solutions-engineer",
+      "skill": "df-prove-fit"
+    },
+    "agreement": {
+      "requires": [
+        "agreement-reference",
+        "revision",
+        "authorized-parties"
+      ],
+      "on": {
+        "confirmed": "transfer",
+        "pending": "!awaiting-agreement",
+        "refused": "!declined"
+      },
+      "gate": "accepted-scope"
+    },
+    "transfer": {
+      "requires": [
+        "accepted-scope",
+        "obligations",
+        "exclusions"
+      ],
+      "on": {
+        "ready": "ack",
+        "discrepancy": "!needs-owner"
+      },
+      "persona": "sales",
+      "skill": "df-prepare-account-transfer"
+    },
+    "ack": {
+      "requires": [
+        "accepted-scope",
+        "success-metric",
+        "consent"
+      ],
+      "on": {
+        "accepted": "!route-adoption",
+        "disputed": "!needs-owner"
+      },
+      "persona": "customer-success",
+      "skill": "df-plan-adoption"
+    }
+  }
+}

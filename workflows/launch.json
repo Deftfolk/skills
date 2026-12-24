@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "lead": "cmo",
+  "trigger": "A verified release needs a targeted market launch.",
+  "start": "audience",
+  "stages": {
+    "audience": {
+      "requires": [
+        "audience",
+        "release",
+        "capacity"
+      ],
+      "on": {
+        "plan": "proof",
+        "quiet": "!deferred"
+      },
+      "persona": "cmo",
+      "skill": "df-set-market-strategy"
+    },
+    "proof": {
+      "requires": [
+        "claims",
+        "version",
+        "evidence"
+      ],
+      "on": {
+        "supported": "plan",
+        "unsupported": "!needs-evidence"
+      },
+      "persona": "product-marketing",
+      "skill": "df-substantiate-claims"
+    },
+    "plan": {
+      "requires": [
+        "baseline",
+        "guardrails",
+        "measurement-window"
+      ],
+      "on": {
+        "ready": "draft",
+        "blocked": "!blocked"
+      },
+      "persona": "growth",
+      "skill": "df-design-growth-test"
+    },
+    "draft": {
+      "requires": [
+        "release",
+        "validated-claims",
+        "audience"
+      ],
+      "on": {
+        "ready": "publish"
+      },
+      "persona": "marketing",
+      "skill": "df-draft-release"
+    },
+    "publish": {
+      "requires": [
+        "draft-revision",
+        "visibility",
+        "release-proof"
+      ],
+      "on": {
+        "published": "measure",
+        "withheld": "!draft-only"
+      },
+      "gate": "owner-publication"
+    },
+    "measure": {
+      "requires": [
+        "cohort",
+        "window",
+        "metrics"
+      ],
+      "on": {
+        "measured": "learn",
+        "insufficient": "!pending-observation"
+      },
+      "persona": "product-analyst",
+      "skill": "df-measure-outcome"
+    },
+    "learn": {
+      "requires": [
+        "measured-results",
+        "guardrails",
+        "baseline"
+      ],
+      "on": {
+        "continue": "!recommend-continue",
+        "stop": "!recommend-stop",
+        "inconclusive": "!pending-observation"
+      },
+      "persona": "growth",
+      "skill": "df-design-growth-test"
+    }
+  }
+}

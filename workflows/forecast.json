@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "lead": "revops",
+  "trigger": "Owner requests an internal commercial pipeline review.",
+  "start": "snapshot",
+  "stages": {
+    "snapshot": {
+      "requires": [
+        "approved-snapshot",
+        "stage-rules",
+        "period"
+      ],
+      "on": {
+        "reconciled": "forecast",
+        "conflict": "!needs-input"
+      },
+      "persona": "revops",
+      "skill": "df-reconcile-pipeline"
+    },
+    "forecast": {
+      "requires": [
+        "aggregate-scenarios",
+        "costs",
+        "currency"
+      ],
+      "on": {
+        "estimated": "!internal-report",
+        "insufficient": "!needs-evidence"
+      },
+      "persona": "cfo",
+      "skill": "df-compare-economics"
+    }
+  }
+}

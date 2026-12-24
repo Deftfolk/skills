@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ROLES = json.loads((ROOT / "personas.json").read_text())
 FLOWS = {p.stem: json.loads(p.read_text()) for p in (ROOT / "workflows").glob("*.json")}
 GATES = {"owner-design", "owner-implementation", "repair-authorization", "owner-merge",
-         "operator-change", "owner-publication", "delivery-evidence", "fork-review"}
+         "operator-change", "owner-publication", "delivery-evidence", "fork-review",
+         "owner-priority", "owner-commercial", "accepted-scope", "qualified-review"}
 
 
 def trace(flow, events):

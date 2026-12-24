@@ -1,0 +1,63 @@
+# Mattermost team experience
+
+## What exists and what needs integration
+
+At [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9), the profile loop in [configure](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/deploy/bin/deftfolk_configure.py) provisions identities for Chief of Staff, PM, Researcher and Marketing. Preserve the owner allowlist, required mention, thread reply mode and disabled bot wakeups. A persona entry here never provisions a bot. An owner DM, unmentioned continuation or multiple mentions need gateway tests before promising support.
+
+The [worker](https://github.com/Deftfolk/deftfolk/blob/16067ce0c238ba912c52fb5dbdac6f53971fb7f9/crew/process/worker.py) has separate notification destinations. Direct replies, async notices, PM answers and incident posts are distinct paths. Generic workflow posts lack the original root at this baseline. The optional SRE bridge posts to ops. Its alert replies differ from the proposed interactive ask route. The separate actuator checks owner reactions on a specific proposal. No general chat approval follows from that exception.
+
+Everything below describes the target adapter.
+
+## Deploy fewer identities than roles
+
+| Surface | Recommended behavior | Keep out |
+|---|---|---|
+| Private owner conversation | Ask one teammate for advice. No board card unless the owner delegates or an existing authorized rule requires one. | External contact, ambient listeners |
+| Original project thread | Show the current lead, evidence, changed recommendations and blockers. Use a single summary on routine success. | Internal reasoning, raw logs, empty acknowledgements |
+| Existing private crew channel | Short sanitized activity when permitted. Keep routine progress muted. | Account identities, financials, restricted links or revealing titles |
+| Existing private decisions channel | Owner actions and requested answers. Show options, recommendation, consequence, deadline and authoritative decision link when audience permits. | Secrets, restricted discussions, repeated nudges |
+| Optional private ops channel | One root per alert firing, observed impact and recovery updates. Keep signed actuator decisions distinct. | Unscoped remediation requests |
+| Proposed restricted account thread | One account, one project and one authorized audience. Sales and success participate only after isolation tests. | Other accounts, shared memory, raw contracts or external participants by default |
+
+Start with existing identities. Add Product Engineer for frequent technical discovery. Offer CTO and CMO as optional mention-only identities after repeated demand. They can work as advisors first. Only enable Sales and Customer Success identities where per-account access, retention and revocation work. CPO, CRO, CFO, Legal and Privacy remain scoped advisors. The developer is the human executive owner. Human incident command, legal review, security exceptions and financial delegation remain explicit human duties. A title grants no authority.
+
+## Incoming message algorithm
+
+1. Authenticate the gateway event before parsing text. Bind installation, sender ID, bot flag, team, channel, post ID, event type, root and membership. Ignore bot echoes, integrations, self posts and unsolicited edits. A deleted or edited post is never a fresh approval.
+2. Reject non-owner input in the current single-owner deployment. Resolve project and any account from an authorized binding. Never infer the account from display name, free text or the previous case. Use a private clarification when scope is ambiguous.
+3. Deduplicate on installation and original post ID. For multiple mentions choose one lead through a shared intake reservation before any expensive work. Until that reservation exists, use one addressed bot and name other roles as plain text. Never rely on independent gateways to suppress each other.
+4. Classify advice, delegated outcome, existing-task control or a request for human approval. A simple answer stays local. For delegation use the relevant normalized event in [operations.json](../operations.json). An event name typed into chat has no authority. For follow-ups require request binding and permission again.
+5. Pass minimum evidence by reference. Use the [role directory](roles.md) to check role eligibility. If a specialist is unavailable, show the missing capability and safe next step. Never impersonate the specialist. A coordinator may publish a labeled summary of a verified result.
+6. Store validated channel and root as a delivery binding. Preserve the root for threaded replies. Recheck membership, purpose, account and visibility just before posting. On revocation, missing root or outage hold delivery, retain a private receipt and reconcile. Never fall back to a wider channel.
+7. A reply cannot wake another agent. A trusted assignment record can. A natural-language approval cannot replace an owner action in the authoritative system. Require a fresh decision when the artifact changes.
+
+## Controls and noise limits
+
+These are proposed intents. They are not installed slash commands.
+
+| Owner intent | Effect |
+|---|---|
+| Status | Read durable state, last evidence, blocker, next actor and next check. No new worker. |
+| Ask a specialist | Create one bounded question with minimum context and a return address. Answer inline if no task is required. |
+| Challenge | Preserve the original and contrary evidence. Allow one response, then escalate material disagreement with alternatives. |
+| Pause | Block new effects and attempts. Identify work still running and reconcile it before resumption. |
+| Change scope | Create a new revision, cancel obsolete attempts, invalidate approvals and recheck evidence. |
+| Resume | Authenticate, check scope and gates, reconcile receipts and resume the first unmet stage. |
+| Cancel | Stop dispatch, request cancellation, record effects already completed and report unresolved compensation. |
+| Retry | Reconcile a prior attempt first. Retry only an eligible transient failure under the same effect key. |
+
+Use quiet mode for routine tasks, visible handoffs for investigations, and a short workshop for disputed choices. Never make an agent speak solely to signal presence. Send one owner alert per changed blocker. Suppress routine timers when state has not changed.
+
+## Proposed private thread
+
+**Owner to Sales** — A prospect needs a private installation and a delivery date. Can we commit?
+
+**Sales** — I can verify fit. There is no approved delivery date. I need the supported environment and the acceptance test.
+
+**Solutions Engineer, summarized by Sales** — The standard demo passes with outbound access. It does not establish offline operation. I have a reproducible network dependency.
+
+**CTO, scoped technical finding** — We can test a local substitute with a synthetic fixture. Supporting it permanently would add an upgrade obligation. I recommend a bounded test before discussing a date.
+
+**Sales** — The opportunity remains unconfirmed. The response draft describes the verified configuration and asks whether offline operation is mandatory. No message has been sent.
+
+The CTO receives a separate sanitized technical question with an authorized scope. Only the permitted conclusion returns to the private thread. No sales notes travel to a public issue. No role promises delivery. If the buyer requires custom terms, start commercial review under a new authorized request. If an agreement becomes effective, transfer only accepted obligations and wait for Customer Success acknowledgement.

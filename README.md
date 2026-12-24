@@ -4,11 +4,39 @@
 
 | Choose | Use it for | Example |
 |---|---|---|
-| [19 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
-| [31 skills across 24 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
-| [10 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
+| [21 integration guides](#integration-guides) | Implementing and debugging Deftfolk | [Keep async Mattermost replies in one thread](integrations/df-mattermost-thread/SKILL.md) |
+| [49 skills across 40 personas](#persona-directory) | Giving a worker a bounded task | [Reproduce a field issue](skills/fde/df-isolate-field-issue/SKILL.md) |
+| [21 team playbooks](#team-playbooks) | Deciding who takes the next step | [Field investigation through verification](workflows/field.json) |
 
 The guides reference [Deftfolk 16067ce](https://github.com/Deftfolk/deftfolk/tree/16067ce0c238ba912c52fb5dbdac6f53971fb7f9). These instructions do not install bots, change permissions or start workflows.
+
+## Who should answer?
+
+Use [the role matrix](docs/roles.md) for all 40 roles, their triggers, outputs and when to stay silent. Use [Mattermost](docs/mattermost.md) for user interactions and [Temporal](docs/temporal.md) for handoff and recovery design. [operations.json](operations.json) maps trusted events to entry points and evidence gates.
+
+| Decision | Lead | Pull in only when needed |
+|---|---|---|
+| What should we stop to make room? | Chief Product Officer | PM, engineering manager, CTO, CFO and human owner |
+| Should we adopt a shared platform? | CTO | Architect, SRE, security, finance |
+| Who is this release for? | CMO | Product marketing verifies claims, marketing drafts, growth measures adoption |
+| Can we meet this account's requirements? | Sales | Solutions engineer tests fit. CRO handles exceptions. Humans own commitments. |
+| Is the customer getting the intended result? | Customer success | Support triages, FDE validates the environment, PM follows recurring gaps |
+| What happens during an outage? | SRE | Human incident commander owns high-impact choices. The actuator remains separate. |
+
+The owner retains CEO decisions. Existing Deftfolk bot profiles remain unchanged. New CTO, CMO and Product Engineer identities are optional. Sales and Customer Success need tested account isolation before activation. Start other roles as bounded workers or advisors.
+
+### Read only the next handoff
+
+From this repository run the following offline previews.
+
+```sh
+python3 tools/plan.py sales
+python3 tools/plan.py sales qualify --outcome evaluate --body
+python3 tools/plan.py sales agreement
+python3 tools/plan.py launch proof --outcome unsupported
+```
+
+The second command selects the solutions engineer. The third shows an external evidence gate without a worker prompt. The fourth stops the launch for missing evidence. These previews perform no actions. The [offline transition example](tools/contract.py) shows how to reject stale, duplicate or mismatched receipts with host-supplied verification.
 
 ## Start in Claude Code
 
@@ -45,7 +73,7 @@ The plugin is a temporary snapshot. It contains a manifest and selected Markdown
 ## Keep context small
 
 - Run `python3 ../skills/tools/pick.py holmesgpt --repo .` for one guide or add a specific persona name such as `df-triage-impact`. Plain output works with any harness. The selector never calls a model.
-- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 104,994 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
+- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 147,251 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
 - With `--repo`, the selector compares only mapped integration source and test files against [the reviewed hashes](routes.json). A missing or changed file stops export and lists the affected paths. Compare those files with the baseline before relying on the recipe. A match cannot verify live configuration, transitive dependencies or model behavior.
 - For a full compatibility check run `python3 ../skills/tools/pick.py --check-all --repo .`. For focused work start with a single guide. Never send credentials, full logs or unrelated repositories into context.
 
@@ -74,6 +102,8 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 | [sre-chat](integrations/df-sre-chat/SKILL.md) | designing a read-only Mattermost to HolmesGPT question path for ops | sre, security |
 | [persona-import](integrations/df-persona-import/SKILL.md) | bringing one portable persona skill into the native Deftfolk crew | chief-of-staff, platform |
 | [ordering](integrations/df-ordering/SKILL.md) | adding dependency-aware specs or debugging held engineering work | pm, engineer, chief-of-staff |
+| [team-intake](integrations/df-team-intake/SKILL.md) | implementing multi-persona Mattermost intake and safe delegation | chief-of-staff, pm, sales |
+| [team-transitions](integrations/df-team-transitions/SKILL.md) | mapping a product team playbook to versioned Temporal transitions | platform, chief-of-staff, engineering-manager |
 
 ### Which path should I change?
 
@@ -128,22 +158,49 @@ Inspect the staged files before mounting them read-only in an isolated test prof
 | Support Engineer | on-demand | Restricted support worker | [classify-case](skills/support/df-classify-case/SKILL.md) |
 | FinOps Analyst | on-demand | Deterministic usage accounting | [account-usage](skills/finops/df-account-usage/SKILL.md) |
 | Open-source Maintainer | on-demand | Scoped contribution worker | [prepare-upstream](skills/upstream-maintainer/df-prepare-upstream/SKILL.md) |
+| Chief Technology Officer | proposed-bot | Read-only executive advisor | [decide-technology](skills/cto/df-decide-technology/SKILL.md) |
+| Chief Product Officer | on-demand | Scoped advisory worker | [allocate-portfolio](skills/cpo/df-allocate-portfolio/SKILL.md) |
+| Chief Marketing Officer | proposed-bot | Read-only market strategy advisor | [set-market-strategy](skills/cmo/df-set-market-strategy/SKILL.md) |
+| Chief Revenue Officer | on-demand | Scoped advisory worker | [assess-commercial-fit](skills/cro/df-assess-commercial-fit/SKILL.md) |
+| Chief Financial Officer | on-demand | Restricted financial planning worker | [compare-economics](skills/cfo/df-compare-economics/SKILL.md) |
+| Engineering Manager | on-demand | Delivery planning worker | [sequence-capacity](skills/engineering-manager/df-sequence-capacity/SKILL.md) |
+| Product Marketing Manager | on-demand | Evidence and positioning worker | [substantiate-claims](skills/product-marketing/df-substantiate-claims/SKILL.md) |
+| Sales Lead | proposed-bot | Private account-scoped advisor | [qualify-opportunity](skills/sales/df-qualify-opportunity/SKILL.md), [prepare-account-transfer](skills/sales/df-prepare-account-transfer/SKILL.md) |
+| Solutions Engineer | on-demand | Isolated demonstration worker | [prove-fit](skills/solutions-engineer/df-prove-fit/SKILL.md) |
+| Customer Success Lead | proposed-bot | Private account-scoped advisor | [plan-adoption](skills/customer-success/df-plan-adoption/SKILL.md), [review-retention](skills/customer-success/df-review-retention/SKILL.md) |
+| Revenue Operations Analyst | on-demand | Restricted commercial records analyst | [reconcile-pipeline](skills/revops/df-reconcile-pipeline/SKILL.md) |
+| Growth Analyst | on-demand | Controlled experiment planner | [design-growth-test](skills/growth/df-design-growth-test/SKILL.md) |
+| Partnerships Lead | on-demand | Scoped advisory worker | [screen-partner](skills/partnerships/df-screen-partner/SKILL.md) |
+| Legal Operations Specialist | on-demand | Restricted issue spotting worker | [flag-obligations](skills/legal/df-flag-obligations/SKILL.md) |
+| Privacy Specialist | on-demand | Restricted data-flow analyst | [review-data-use](skills/privacy/df-review-data-use/SKILL.md) |
+| Developer Relations Specialist | on-demand | Isolated developer experience worker | [test-developer-onboarding](skills/devrel/df-test-developer-onboarding/SKILL.md) |
 
 ## Team playbooks
 
-Read the [coordination contract and evaluation scenarios](docs/team.md) before implementing an adapter. The graphs are declarative examples. They do not start processes, connect accounts or provide workflow durability.
+Read the [coordination contract](docs/team.md) before implementing an adapter. The playbooks define decisions and outcomes. They do not provision accounts or run Temporal. A suggested follow-up requires new authorization and an appropriate visibility check.
 
 | Playbook | Lead | Trigger |
 |---|---|---|
+| [adoption](workflows/adoption.json) | customer-success | Authorized onboarding or an adoption check needs field evidence. |
 | [ai-quality](workflows/ai-quality.json) | ai-evaluator | A proposed model or pipeline change needs a matched comparison. |
+| [commercial](workflows/commercial.json) | cro | A nonstandard price, promise, service level or contract is requested. |
 | [communications](workflows/communications.json) | marketing | An owner requests documentation or a release message. |
+| [data-use](workflows/data-use.json) | privacy | A proposed data use changes purpose, destination or retention. |
 | [delivery](workflows/delivery.json) | product-engineer | An approved-scope candidate needs implementation and independent verification. |
+| [developer-experience](workflows/developer-experience.json) | devrel | A released integration requires a reproducible quickstart. |
 | [discovery](workflows/discovery.json) | pm | A proposal needs evidence before committing to a change. |
 | [field](workflows/field.json) | fde | A user reports environment-specific behavior. |
 | [follow-up](workflows/follow-up.json) | chief-of-staff | A request is overdue or an owner wants a status digest. |
+| [forecast](workflows/forecast.json) | revops | Owner requests an internal commercial pipeline review. |
 | [incident](workflows/incident.json) | sre | An alert or report indicates active service impact. |
+| [launch](workflows/launch.json) | cmo | A verified release needs a targeted market launch. |
+| [partnership](workflows/partnership.json) | partnerships | A proposed partnership has technical or data-sharing implications. |
 | [release](workflows/release.json) | release | A merged revision is considered for rollout. |
+| [retention](workflows/retention.json) | customer-success | A permitted usage change or account review needs triage. |
 | [risk](workflows/risk.json) | security | A planned change touches permissions, personal data or shared infrastructure. |
+| [sales](workflows/sales.json) | sales | Owner requests qualification of one permitted account inquiry. |
+| [strategy](workflows/strategy.json) | cpo | Owner asks which investment to displace or fund. |
+| [technology](workflows/technology.json) | cto | A shared platform choice affects multiple products or recovery. |
 | [upstream](workflows/upstream.json) | upstream-maintainer | An owner nominates an upstream project or maintainer request. |
 
 ## Validate and extend

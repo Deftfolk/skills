@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "lead": "cro",
+  "trigger": "A nonstandard price, promise, service level or contract is requested.",
+  "start": "fit",
+  "stages": {
+    "fit": {
+      "requires": [
+        "exception",
+        "standard-offer",
+        "capacity"
+      ],
+      "on": {
+        "reject": "!declined",
+        "standard": "!standard-offer",
+        "review": "cost"
+      },
+      "persona": "cro",
+      "skill": "df-assess-commercial-fit"
+    },
+    "cost": {
+      "requires": [
+        "assumptions",
+        "usage-range",
+        "budget"
+      ],
+      "on": {
+        "bounded": "terms",
+        "uncertain": "!needs-evidence"
+      },
+      "persona": "cfo",
+      "skill": "df-compare-economics"
+    },
+    "terms": {
+      "requires": [
+        "policy",
+        "document-revision",
+        "obligations"
+      ],
+      "on": {
+        "reviewed": "human",
+        "data": "privacy",
+        "missing": "!needs-input"
+      },
+      "persona": "legal",
+      "skill": "df-flag-obligations"
+    },
+    "privacy": {
+      "requires": [
+        "data-inventory",
+        "purpose",
+        "recipients"
+      ],
+      "on": {
+        "reviewed": "human",
+        "gap": "!blocked"
+      },
+      "persona": "privacy",
+      "skill": "df-review-data-use"
+    },
+    "human": {
+      "requires": [
+        "exact-document",
+        "findings",
+        "required-reviewers"
+      ],
+      "on": {
+        "cleared": "decision",
+        "rejected": "!declined",
+        "changed": "!reopen"
+      },
+      "gate": "qualified-review"
+    },
+    "decision": {
+      "requires": [
+        "scope",
+        "revision",
+        "financial-limit",
+        "qualified-review"
+      ],
+      "on": {
+        "accepted": "!internal-position-only",
+        "rejected": "!declined"
+      },
+      "gate": "owner-commercial"
+    }
+  }
+}

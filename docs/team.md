@@ -66,3 +66,11 @@ Run these scenarios with fake external effects before enabling a host. Keep expe
 4. Remove field consent, then restore only lab evidence. Expect field verification pending in both cases. Confirm no raw customer text reached a shared thread.
 5. Remove monitoring during an incident. Expect unknown recovery, no remediation and escalation. A cleared alert alone is insufficient.
 6. Measure matched tasks against a single worker. Record verified outcomes, interruptions, repeated context, duration, token and runner costs, stale writes and unsupported claims. Report skipped observations explicitly.
+
+## Operating references
+
+- [Role triggers and suppression rules](roles.md) specify who can participate.
+- [Mattermost routing](mattermost.md) covers identity, conversation boundaries and intervention.
+- [Temporal handoffs](temporal.md) cover durable state, recovery and human decisions.
+- [Operations](../operations.json) maps intake events to playbooks and defines required proof for all gates, including effective agreements, qualified review, commercial authority and portfolio priority.
+- A route terminal proposes a follow-up to the lead. It carries no authority to share data, move a deal, send a message or start another graph.

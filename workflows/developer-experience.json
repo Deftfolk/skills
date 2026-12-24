@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "lead": "devrel",
+  "trigger": "A released integration requires a reproducible quickstart.",
+  "start": "reproduce",
+  "stages": {
+    "reproduce": {
+      "requires": [
+        "released-version",
+        "fixture",
+        "task"
+      ],
+      "on": {
+        "friction": "write",
+        "defect": "!route-discovery",
+        "pass": "!verified"
+      },
+      "persona": "devrel",
+      "skill": "df-test-developer-onboarding"
+    },
+    "write": {
+      "requires": [
+        "verified-steps",
+        "version",
+        "limitations"
+      ],
+      "on": {
+        "drafted": "check"
+      },
+      "persona": "technical-writer",
+      "skill": "df-document-task"
+    },
+    "check": {
+      "requires": [
+        "draft-revision",
+        "clean-fixture",
+        "task"
+      ],
+      "on": {
+        "pass": "publish",
+        "fail": "!reopen"
+      },
+      "persona": "devrel",
+      "skill": "df-test-developer-onboarding"
+    },
+    "publish": {
+      "requires": [
+        "verified-draft",
+        "visibility"
+      ],
+      "on": {
+        "published": "!published",
+        "withheld": "!draft-only"
+      },
+      "gate": "owner-publication"
+    }
+  }
+}

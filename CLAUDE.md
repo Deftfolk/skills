@@ -5,3 +5,5 @@ For integration work run `python3 tools/pick.py --list` only if the topic is unc
 Avoid bulk-reading catalogs, logs and skill trees. Use fixtures, keep production credentials out of context and report skipped checks. This pack grants no execution authority.
 
 For edits here keep Markdown canonical, update the README and routing metadata, and run `python3 -B -m unittest discover -s tests -v`. Only refresh mapped hashes after reviewing the source change.
+
+For team decisions start with `python3 tools/plan.py WORKFLOW STAGE --body` here. For example, `python3 tools/plan.py sales qualify --outcome evaluate --body` shows only the receiving specialist's task. A gate preview requires independently verified evidence. Never treat the preview as permission. For adapter development choose `team-intake` or `team-transitions` with the source check above.

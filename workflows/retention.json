@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "lead": "customer-success",
+  "trigger": "A permitted usage change or account review needs triage.",
+  "start": "quality",
+  "stages": {
+    "quality": {
+      "requires": [
+        "eligible-cohort",
+        "coverage",
+        "window"
+      ],
+      "on": {
+        "comparable": "assess",
+        "insufficient": "!needs-evidence"
+      },
+      "persona": "product-analyst",
+      "skill": "df-measure-outcome"
+    },
+    "assess": {
+      "requires": [
+        "authorized-account",
+        "aggregate-trend",
+        "support-history"
+      ],
+      "on": {
+        "stable": "!no-action",
+        "adoption": "!route-adoption",
+        "reliability": "!route-incident",
+        "contract": "!needs-owner"
+      },
+      "persona": "customer-success",
+      "skill": "df-review-retention"
+    }
+  }
+}

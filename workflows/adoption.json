@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "lead": "customer-success",
+  "trigger": "Authorized onboarding or an adoption check needs field evidence.",
+  "start": "plan",
+  "stages": {
+    "plan": {
+      "requires": [
+        "accepted-scope",
+        "milestone",
+        "consent"
+      ],
+      "on": {
+        "incident": "!route-incident",
+        "field": "diagnose",
+        "support": "help",
+        "observed": "verify",
+        "pending": "!pending-observation"
+      },
+      "persona": "customer-success",
+      "skill": "df-plan-adoption"
+    },
+    "help": {
+      "requires": [
+        "private-report",
+        "version"
+      ],
+      "on": {
+        "guided": "verify",
+        "field": "diagnose",
+        "incident": "!route-incident"
+      },
+      "persona": "support",
+      "skill": "df-classify-case"
+    },
+    "diagnose": {
+      "requires": [
+        "consent",
+        "fixture",
+        "version"
+      ],
+      "on": {
+        "drift": "operator",
+        "defect": "!route-field",
+        "incident": "!route-incident",
+        "unknown": "!needs-evidence"
+      },
+      "persona": "fde",
+      "skill": "df-isolate-field-issue"
+    },
+    "operator": {
+      "requires": [
+        "approved-guidance",
+        "scope"
+      ],
+      "on": {
+        "applied": "confirm",
+        "declined": "!deferred"
+      },
+      "gate": "operator-change"
+    },
+    "confirm": {
+      "requires": [
+        "consent",
+        "environment-version",
+        "control-case"
+      ],
+      "on": {
+        "passed": "verify",
+        "failed": "!reopen"
+      },
+      "persona": "fde",
+      "skill": "df-verify-field-rollout"
+    },
+    "verify": {
+      "requires": [
+        "agreed-outcome",
+        "observations",
+        "window"
+      ],
+      "on": {
+        "achieved": "!verified",
+        "pending": "!pending-observation",
+        "missed": "!reopen"
+      },
+      "persona": "customer-success",
+      "skill": "df-plan-adoption"
+    }
+  }
+}

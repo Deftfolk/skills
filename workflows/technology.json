@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "lead": "cto",
+  "trigger": "A shared platform choice affects multiple products or recovery.",
+  "start": "options",
+  "stages": {
+    "options": {
+      "requires": [
+        "constraints",
+        "boundaries",
+        "alternatives"
+      ],
+      "on": {
+        "prepared": "challenge",
+        "uncertain": "!needs-evidence"
+      },
+      "persona": "architect",
+      "skill": "df-record-decision"
+    },
+    "challenge": {
+      "requires": [
+        "decision-record",
+        "exit-test",
+        "operating-cost"
+      ],
+      "on": {
+        "viable": "decision",
+        "experiment": "!needs-evidence",
+        "decline": "!declined"
+      },
+      "persona": "cto",
+      "skill": "df-decide-technology"
+    },
+    "decision": {
+      "requires": [
+        "proposal",
+        "revision"
+      ],
+      "on": {
+        "accepted": "!route-discovery",
+        "rejected": "!declined"
+      },
+      "gate": "owner-design"
+    }
+  }
+}

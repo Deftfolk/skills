@@ -337,6 +337,44 @@
         "tests/test_process.py",
         "tests/test_crew.py"
       ]
+    },
+    "team-intake": {
+      "summary": "implementing multi-persona Mattermost intake and safe delegation",
+      "roles": [
+        "chief-of-staff",
+        "pm",
+        "sales"
+      ],
+      "sources": [
+        "deploy/bin/deftfolk_configure.py",
+        "crew/hermes/profiles.json",
+        "crew/skills/chief-of-staff/conversation/SKILL.md",
+        "crew/process/activities.py",
+        "crew/process/worker.py"
+      ],
+      "tests": [
+        "tests/test_crew.py",
+        "tests/test_process.py"
+      ]
+    },
+    "team-transitions": {
+      "summary": "mapping a product team playbook to versioned Temporal transitions",
+      "roles": [
+        "platform",
+        "chief-of-staff",
+        "engineering-manager"
+      ],
+      "sources": [
+        "crew/process/delivery.py",
+        "crew/process/activities.py",
+        "crew/process/worker.py",
+        "crew/process/rules.py",
+        "tests/record_histories.py"
+      ],
+      "tests": [
+        "tests/test_process.py",
+        "tests/test_ordering.py"
+      ]
     }
   },
   "sha256": {

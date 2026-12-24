@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "lead": "partnerships",
+  "trigger": "A proposed partnership has technical or data-sharing implications.",
+  "start": "assess",
+  "stages": {
+    "assess": {
+      "requires": [
+        "public-evidence",
+        "scope",
+        "alternatives"
+      ],
+      "on": {
+        "decline": "!declined",
+        "explore": "fit"
+      },
+      "persona": "partnerships",
+      "skill": "df-screen-partner"
+    },
+    "fit": {
+      "requires": [
+        "evaluation-scope",
+        "fixture",
+        "success-criteria"
+      ],
+      "on": {
+        "fit": "privacy",
+        "gap": "!deferred"
+      },
+      "persona": "solutions-engineer",
+      "skill": "df-prove-fit"
+    },
+    "privacy": {
+      "requires": [
+        "inventory",
+        "policy",
+        "purpose"
+      ],
+      "on": {
+        "reviewed": "terms",
+        "blocked": "!blocked"
+      },
+      "persona": "privacy",
+      "skill": "df-review-data-use"
+    },
+    "terms": {
+      "requires": [
+        "proposed-terms",
+        "policy",
+        "scope"
+      ],
+      "on": {
+        "reviewed": "human",
+        "missing": "!needs-input"
+      },
+      "persona": "legal",
+      "skill": "df-flag-obligations"
+    },
+    "human": {
+      "requires": [
+        "findings",
+        "revision",
+        "required-reviewers"
+      ],
+      "on": {
+        "cleared": "decision",
+        "rejected": "!declined"
+      },
+      "gate": "qualified-review"
+    },
+    "decision": {
+      "requires": [
+        "proposal",
+        "scope",
+        "revision",
+        "qualified-review"
+      ],
+      "on": {
+        "accepted": "!internal-position-only",
+        "rejected": "!declined"
+      },
+      "gate": "owner-commercial"
+    }
+  }
+}

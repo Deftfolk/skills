@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "lead": "privacy",
+  "trigger": "A proposed data use changes purpose, destination or retention.",
+  "start": "map",
+  "stages": {
+    "map": {
+      "requires": [
+        "data-inventory",
+        "policy",
+        "consent"
+      ],
+      "on": {
+        "reviewed": "control",
+        "gap": "!blocked"
+      },
+      "persona": "privacy",
+      "skill": "df-review-data-use"
+    },
+    "control": {
+      "requires": [
+        "data-flows",
+        "scope",
+        "policy"
+      ],
+      "on": {
+        "reviewed": "human",
+        "gap": "!blocked"
+      },
+      "persona": "security",
+      "skill": "df-assess-boundaries"
+    },
+    "human": {
+      "requires": [
+        "required-reviewers",
+        "findings",
+        "revision"
+      ],
+      "on": {
+        "cleared": "!assessed",
+        "changed": "!reopen",
+        "denied": "!blocked"
+      },
+      "gate": "qualified-review"
+    }
+  }
+}
