@@ -32,6 +32,8 @@ These are illustrative messages. In operation every statement must come from the
 
 Deftfolk implements this thread-first (D-158, 2026-12-24): an owner request made in a #crew thread keeps that thread as its home. The Chief of staff assigns by mention there, teammates consult each other there, Product's result and the delivery updates are replied there, and #decisions keeps one copy of each decision.
 
+Deftfolk's channels (D-159, 2026-12-25): #team for asking and team threads, a muted #activity for the automatic feed, #decisions, #cases and #ops. Mattermost's own AI plugin is disabled so the Hermes crew is the only assistant. A DM to the Chief of staff or the PM that needs teammates opens a #team thread posted by that persona and links it back; the thread binds only after the origin DM is verified against Mattermost. Profile settings are rendered on the host and mounted read-only (D-160).
+
 ### Peer routing contract
 
 - Bind each project and purpose to an approved channel ID. Use the original channel for existing work. Example additional destinations are private product, engineering and launch channels. Existing crew can host appropriately scoped work. Ops remains for incidents, decisions for owner attention and an account thread for its own case. No new channel is provisioned by this document.
