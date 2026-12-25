@@ -27,7 +27,8 @@
         "crew/process/activities.py",
         "crew/process/worker.py",
         "crew/process/posts.py",
-        "deploy/sre/bridge/sre_bridge.py"
+        "deploy/sre/bridge/sre_bridge.py",
+        "crew/process/cases.py"
       ],
       "tests": [
         "tests/test_process.py",
@@ -396,11 +397,13 @@
         "crew/hermes/profiles.json",
         "crew/process/activities.py",
         "crew/process/worker.py",
-        "crew/process/delivery.py"
+        "crew/process/delivery.py",
+        "crew/process/cases.py"
       ],
       "tests": [
         "tests/test_crew.py",
-        "tests/test_process.py"
+        "tests/test_process.py",
+        "tests/test_cases.py"
       ]
     }
   },
@@ -410,16 +413,21 @@
     "crew/hermes/profiles.json": "417041f29fda7f71dd31c2b2ab1a89bbc17075a8cb0b19847689ca5caeeaeb23",
     "crew/models.example.json": "5a51ddb69821e1671e347efdf515da52258a8ac1bbe390056df7f19006e1d139",
     "crew/personas/pm/SOUL.md": "eec1f96f98bd409af8208d15d44885c633c3d5051c4d19d53a756bb760d06b52",
-    "crew/process/activities.py": "60f7940155d8acfcf57922598e7585343a0fb6948a1dc12b4fbb39b3f3556175",
-    "crew/process/delivery.py": "65ab270f24a5328c85a5acb522ec107d9723470555ae95123d4f137ef1024c8e",
+    "crew/process/activities.py": "c322bb4b7dceec96e19cd732543432e6ad433bf3a88c3bacefd6420eaf1287ff",
+    "crew/process/cases.py": "9013bcc17f90eb8edcb25b77bc7755a30ee00f38cc50509e19596621469bceae",
+    "crew/process/delivery.py": "48ede288c140a3f37ff327ad5112bddb93dd2e8ff6c576c48c7e76d5b8445ad8",
     "crew/process/posts.py": "20d2e37678b363a79a3c47a4b8d695d48ec14bb85e4b43d8074868808b6abcdc",
     "crew/process/rules.py": "eb761e178d9c6f3a5dd8c1540a8a2a97ce6614ecee1bfc5d1080649435dbb00c",
-    "crew/process/worker.py": "6eef2f76b8af298d3972d211c91a294169f6b36bc19cdab5d8cdd10ef9e5f1f7",
+    "crew/process/worker.py": "ff9152b2874f4d95f26daa9269fdd880c859ce7d050e31e3c98902ca1c68bb69",
     "crew/scripts/chief-of-staff/delivery_state.py": "5f7117439dcb9bffd12731973bac56e2eb0b7d80bfe2f859ba9b345394482e38",
     "crew/scripts/common/draft_path.py": "fd830776d7505bc5533d7c74fd1057f2b44a152669ce8261e49d1f5857bf63eb",
     "crew/scripts/common/spend.py": "c1363a8728f7439c04b7de56bef445ea46d3843c483f5e97de244c99af9e5255",
     "crew/scripts/pm/answers.py": "088b3c47f9b7751103e654cc09820beb5c50bd09aa6f04308be592c18076a151",
+    "crew/scripts/pm/feedback_state.py": "d97d2a5aa61cfa13fca6606529ea24e375f341e6fa1da97c4ec7162aa95581ef",
+    "crew/scripts/pm/upstream_facts.py": "74e467bc87de60283a9b88a31729ee2ae369d4f599763283647b9af9061aa0ec",
     "crew/skills/chief-of-staff/conversation/SKILL.md": "6155ac5e2ed7552438016fd2c03275b93dd3a634cb02e46116761d4ad6e57240",
+    "crew/skills/pm/design-discovery/SKILL.md": "1324c4a582db2eb056d42f0c79d241781b3879d87d53344a44e4058ef0e00fee",
+    "crew/skills/pm/repo-practices/SKILL.md": "26022e5372080a2fca01ff12befe5757e4997cb3208d1216abf965ff236f1399",
     "crew/skills/pm/research/SKILL.md": "aa7f56d8edd0facf4a6657a939f96798a4fb714e8184042867caad4f2fcebc83",
     "crew/skills/pm/write-spec/SKILL.md": "92e7c0d7c645aad68444c40e5a516212a2f9719f73f7337ca24f62ed9f0818cb",
     "crew/skills/researcher/deep-research/SKILL.md": "ee1d44668d67840793b92112e4b835065542d74ec5faf2caf11bd1d2c49b735b",
@@ -427,6 +435,7 @@
     "crew/workflows/engineer.md": "842633c8b3da8d39dd94bcfba5cde744f0faeeb7277571a912927c99a637324c",
     "crew/workflows/reviewer.md": "4923421ccbb421e965c9d30ceca94d2ab09a63c1151a2ee284bfceb596538d85",
     "deploy/ansible/roles/inputs/tasks/main.yml": "66a542bb63cada148ff935ff7bcd3f979a2a219e434440a9867d589ca0135ef3",
+    "deploy/bin/deftfolk": "5d8677ec73281672d0ef964159d497fd3e37e1ddcd92f4b40f3e0a7f0c57130b",
     "deploy/bin/deftfolk_configure.py": "90d2ec650faae72b5ad9bb3b4123ebd622b77730217ab4b1c9d32d5c8536d0ef",
     "deploy/bin/deftfolk_connect.py": "af39ff07d8ea498542aa7019c38bbbb7d14d5713d54a4317fbbfed8728effa75",
     "deploy/bin/deftfolk_doctor.py": "15e0021111f65afc898071594b441041690a0feacc2c8c7c047980c4fd43b759",
@@ -454,9 +463,11 @@
     "deploy/sre/rules_test.yml": "2f0c2f000fe471ff129dcb4002a19e6b9bc8f580e94b773cff09c505255683b4",
     "deploy/sre/skills/mattermost-down/SKILL.md": "11047e06ff145ab00444578940e07d7779d74c845ce6cb0df84c4a45f9f431a7",
     "docs/SRE-CONTRACT.md": "c95a54411a78534cbde566d02cf67e700a6b50a02c059e82128998a6d51df5a3",
+    "docs/threat-model.md": "fa5abcaa3746f367b8873d4fb81f1d4bddd3a5972a1184c274f069fb9bded22a",
     "tests/record_histories.py": "22c3b837dafe17af181f5695bf77f44924cd6ab251b23c538f7460fdf39075ae",
     "tests/test_ansible.py": "e67a0f13822f78b094edb197c1ae1f078e35f107aac0053f7351fc3e100c0c04",
     "tests/test_answers.py": "8d614163b951a1a07953ee061137355efae4db2ee569885ed39613a272456756",
+    "tests/test_cases.py": "437b697edf36b3b71a7d3319effabfd0cdded236dfa13a04ab22c0716ee64cd2",
     "tests/test_connect.py": "98680b8c2566154c92002c7136c6fa59e51b162b58187c4f565fa22c69c09394",
     "tests/test_crew.py": "a588571b1b31d01e62ccff4c4b35702784f517b33b5ad5410137aa3adab549bf",
     "tests/test_doctor.py": "86af8251b05a2d48452dc433b98471099183765f05997eb82214cfb8872ee903",
@@ -465,18 +476,12 @@
     "tests/test_openshell.py": "8dd3814ed79876ea2748e92135b7ce20d890a5f2ef8201ead4f8ea0df2ee3e55",
     "tests/test_ordering.py": "bc5863c71651926240743bb0bace0a9684d3d7e07b1d887ab93a1fb4192e1032",
     "tests/test_outbox.py": "c1fb6435bda84a9fc6b43148d085bda0a5fa9a341f3cbce1148a8a7903c556e0",
-    "tests/test_process.py": "0acebc5677134acd5dabe06a030e7db7e81457f0a51b15102f0e80eb2b4adfb6",
+    "tests/test_process.py": "283f915374059509a63c8f06ab4ce97ceffe92918b28ef326b01765e01d285a3",
     "tests/test_spend.py": "3bd3ac428c0ae3cc66c6a2572501b627521621072904ea79c6945df137d3828c",
     "tests/test_sre.py": "094d09ad283ed937ff9de884c5a3da820c0b064cb77244a1ae768a36e56dab20",
     "tests/test_sre_actions.py": "d344819e61a3edfd334825a40fb46bb4129c55fea964b4cc6dae060883694052",
     "tests/test_sre_contract.py": "f4d29bc53555fe105e213fcf7faf7dff513225b757f539db7532c34765ea6b28",
     "tests/test_upgrade.py": "0adf0e179f060d0891ad949d02a52df69d55e38c353eaf6469c78f7dcc705f77",
-    "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b",
-    "crew/skills/pm/design-discovery/SKILL.md": "1324c4a582db2eb056d42f0c79d241781b3879d87d53344a44e4058ef0e00fee",
-    "crew/skills/pm/repo-practices/SKILL.md": "26022e5372080a2fca01ff12befe5757e4997cb3208d1216abf965ff236f1399",
-    "deploy/bin/deftfolk": "5d8677ec73281672d0ef964159d497fd3e37e1ddcd92f4b40f3e0a7f0c57130b",
-    "docs/threat-model.md": "fa5abcaa3746f367b8873d4fb81f1d4bddd3a5972a1184c274f069fb9bded22a",
-    "crew/scripts/pm/feedback_state.py": "d97d2a5aa61cfa13fca6606529ea24e375f341e6fa1da97c4ec7162aa95581ef",
-    "crew/scripts/pm/upstream_facts.py": "74e467bc87de60283a9b88a31729ee2ae369d4f599763283647b9af9061aa0ec"
+    "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b"
   }
 }
