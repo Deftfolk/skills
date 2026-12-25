@@ -9,27 +9,27 @@ Work on the requested integration only. Read the target repository instructions 
 
 ## Start here
 
-- `deploy/sre/actions.json`
-- `deploy/sre/bridge/sre_actions.py`
-- `deploy/sre/actuator/sre_actuator.py`
-- `docs/SRE-CONTRACT.md`
+- `deploy/sre-pack/catalog.json`
+- `deploy/sre-pack/sre-core.json`
+- `deploy/bin/deftfolk_sre.py`
+- `docs/SRE.md`
 
 ## Procedure
 
-1. Trace catalog ceilings, validate, alert_allows and the proposal queue. Treat model arguments as untrusted. Reject unknown actions, extra parameters and targets outside the catalog. Only the actuator owns execution.
-2. Inspect Actuator.decision. Validate signed proposal binding, expected bot, top-level ops card, unedited state, owner reaction and time window. A denial takes precedence. An approval_required stream event requests tool handling only.
-3. Trace execution_refusal immediately before any effect. Preserve kill switches, rate limits, circuit breakers, current condition and audit records. Model text and ordinary chat replies cannot authorize execution.
-4. Trace postconditions and unresolved effects. Never repeat a possibly completed action without reconciliation. Leave approval, execution and observed recovery as separate states.
+1. Deftfolk's catalog is the ceiling: actions, targets, the alerts that may trigger each, and every level APPROVE. Host configuration only narrows it. A level above APPROVE needs sre-core's guards for that level first, and changing a level is itself a critical decision (CONTRACT.md). Treat model arguments as untrusted. Unknown actions, extra parameters and targets outside the catalog are rejected.
+2. Proposal, signing, approval and execution are sre-core's, pinned by digest in sre-core.json: sre_core/bridge/lib/approvals.py proposes and mirrors, sre_core/actuator.py decides through mm_decision and approval, sre_core/guards.py holds rate limits, the loop breaker, Alertmanager confirmation and postconditions, sre_core/flow runs it on Temporal. Change behaviour there, never in Deftfolk.
+3. Preserve the invariant. The agent investigates read-only and proposes; only the actuator acts, once, after an approver's reaction by account ID on the bot's unedited, top-level, non-webhook card whose text states the signed action. A deny wins. The ledger records started before acting. A signature proves integrity, never approval. A Temporal message is never an approval: an activity re-checks it against the chat server.
+4. propose and actions reset refuse until sre-core supports them (sre-core#59). SRE_ACTUATOR_MODE picks execute or dry-run. Never repeat a possibly completed action without reconciliation. Keep approval, execution and observed recovery separate.
 
 ## Prove the change
 
-Use fake clocks, fake chat and a recording actuator. Assert zero effects for stale or edited cards, other actors, denial, stop after approval, invalid targets and injected proposals. Check one effect and independent recovery evidence for the allowed fixture.
+In Deftfolk assert every catalog action is APPROVE and maps to a real container, the pin is a digest, a commit and a checksum, provenance fails closed, and propose and reset refuse. In sre-core use fake clocks, fake chat and a recording actuator. Assert zero effects for stale or edited cards, other actors, denial, a stop after approval and invalid targets.
 
 From the target checkout run the relevant checks below, then its required suite. A skipped dependency leaves the associated behavior unverified.
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_sre_actions.py'
-python3 -B -m unittest discover -s tests -p 'test_sre_contract.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_pack.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_wrapper.py'
 ```
 
 ## Check before you hand off

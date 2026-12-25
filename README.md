@@ -76,14 +76,14 @@ plugin_dir="$(python3 ../skills/tools/pick.py sre-chat holmesgpt --repo . --plug
   claude --plugin-dir "$plugin_dir"
 ```
 
-In Claude Code, invoke `/deftfolk:df-sre-chat` and describe the task. For example, ask for an offline demonstration where a repeated mention starts one investigation and an unauthorized mention starts none. The proposed chat path is separate from existing alert posts and CLI questions.
+In Claude Code, invoke `/deftfolk:df-sre-chat` and describe the task. For example, ask for an offline demonstration where a repeated mention starts one investigation and an unauthorized mention starts none. The chat path is sre-core's, pinned by digest; Deftfolk's pack only names its channels and bots. It stays separate from alert posts, CLI questions and the actuator's approval card.
 
 The plugin is a temporary snapshot. It contains a manifest and selected Markdown files only. No hooks, credential setup or changes to your checkout. Restart without the flag to omit it. Regenerate after changing a guide. See [Claude Code local plugins](https://code.claude.com/docs/en/plugins/overview) and the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference). The [short project instructions](CLAUDE.md) apply when working in this repository. A sibling checkout does not automatically load them.
 
 ## Keep context small
 
 - Run `python3 ../skills/tools/pick.py holmesgpt --repo .` for one guide or add a specific persona name such as `df-triage-impact`. Plain output works with any harness. The selector never calls a model.
-- The HolmesGPT guide alone is 2,378 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 173,643 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
+- The HolmesGPT guide alone is 2,913 UTF-8 bytes in this revision. The full set of skill bodies with frontmatter is 177,911 bytes. These are file sizes. Actual token use depends on the model, source reads, history and tool output.
 - With `--repo`, the selector compares only mapped integration source and test files against [the reviewed hashes](routes.json). A missing or changed file stops export and lists the affected paths. Compare those files with the baseline before relying on the recipe. A match cannot verify live configuration, transitive dependencies or model behavior.
 - For a full compatibility check run `python3 ../skills/tools/pick.py --check-all --repo .`. For focused work start with a single guide. Never send credentials, full logs or unrelated repositories into context.
 
@@ -110,7 +110,7 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 | [models](integrations/df-models/SKILL.md) | changing model endpoints, fallback selection, token metering or budget holds | finops, ai-evaluator |
 | [research-web](integrations/df-research-web/SKILL.md) | connecting SearXNG search, extraction backends or restricted research | researcher, pm |
 | [podman](integrations/df-podman/SKILL.md) | changing the Podman stack, Ansible inputs or deployment wiring | platform, sre |
-| [sre-chat](integrations/df-sre-chat/SKILL.md) | designing a read-only Mattermost to HolmesGPT question path for ops | sre, security |
+| [sre-chat](integrations/df-sre-chat/SKILL.md) | changing the read-only Mattermost to HolmesGPT question path for ops | sre, security |
 | [persona-import](integrations/df-persona-import/SKILL.md) | bringing one portable persona skill into the native Deftfolk crew | chief-of-staff, platform |
 | [ordering](integrations/df-ordering/SKILL.md) | adding dependency-aware specs or debugging held engineering work | pm, engineer, chief-of-staff |
 | [team-intake](integrations/df-team-intake/SKILL.md) | implementing multi-persona Mattermost intake and safe delegation | chief-of-staff, pm, sales |
@@ -124,7 +124,7 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 | A direct reply is threaded but the later PR notice is elsewhere | `mattermost-thread` | The gateway and Temporal use different senders. |
 | An alert reaches ops but the diagnosis lacks observations | `holmesgpt` | A tool returning no data cannot establish the cause. |
 | The wrong incident instructions were selected | `holmes-runbook` | Validate the native SRE annotation and folder mapping. |
-| A human wants to ask SRE in chat | `sre-chat` | Proposed read-only route. Preserve separate actuator approval. |
+| A human wants to ask SRE in chat | `sre-chat` | Read-only route in sre-core. Preserve separate actuator approval. |
 | A portable skill duplicates a native one | `persona-import` | Keep one authoritative handler and preserve its native contract. |
 
 ## Hermes and other workers
