@@ -473,7 +473,7 @@
     "tests/test_connect.py": "98680b8c2566154c92002c7136c6fa59e51b162b58187c4f565fa22c69c09394",
     "tests/test_crew.py": "590a7b8e0bc3c71acaa384d096dcc7eaedb40c24841ce0651736000571eed23e",
     "tests/test_doctor.py": "c746933c7d1df0bf9a99d170117cb811ee4a1cce00f38366def03e71cfe1ce09",
-    "tests/test_hardening.py": "4aad5eccfb44146be3b73d0d7f3e8ce668eff70a480817318a62e53aff42efd2",
+    "tests/test_hardening.py": "bfbccc51d94c949077bb3989b64d9459a4a4963c96c6dc5203fc7f9744f263d3",
     "tests/test_jobs.py": "474cc3288681db3dd2438cb5265f254c04d37755815501560cda654e18e0fc1f",
     "tests/test_openshell.py": "8dd3814ed79876ea2748e92135b7ce20d890a5f2ef8201ead4f8ea0df2ee3e55",
     "tests/test_ordering.py": "bc5863c71651926240743bb0bace0a9684d3d7e07b1d887ab93a1fb4192e1032",
