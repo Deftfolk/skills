@@ -52,6 +52,8 @@ These are illustrative messages. In operation every statement must come from the
 | Optional private ops channel | One root per alert firing, observed impact and recovery updates. Keep signed actuator decisions distinct. | Unscoped remediation requests |
 | Proposed restricted account thread | One account, one project and one authorized audience. Sales and success participate only after isolation tests. | Other accounts, shared memory, raw contracts or external participants by default |
 
+Deftfolk's owner chose otherwise (D-157, 2026-12-24): every conversational persona, the advisors and case workers included, has its own mention-only bot in the one Hermes gateway, so the owner can watch teammates talk and address any of them directly. Workers stay GitHub identities, and Sales and Customer Success wait for per-account isolation. The guidance below remains the default for other installations.
+
 Start with existing identities. Add Product Engineer for frequent technical discovery. Offer CTO and CMO as optional mention-only identities after repeated demand. They can work as advisors first. Only enable Sales and Customer Success identities where per-account access, retention and revocation work. CPO, CRO, CFO, Legal and Privacy remain scoped advisors. The developer is the human executive owner. Human incident command, legal review, security exceptions and financial delegation remain explicit human duties. A title grants no authority.
 
 ## Incoming message algorithm
