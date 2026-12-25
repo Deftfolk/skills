@@ -10,6 +10,7 @@ Work on the requested integration only. Read the target repository instructions 
 ## Start here
 
 - `crew/hermes/profiles.json`
+- `crew/hermes/spec_personas.py`
 - `deploy/bin/deftfolk_configure.py`
 - `deploy/kube/deftfolk.yaml`
 - `crew/personas/pm/SOUL.md`
@@ -17,7 +18,7 @@ Work on the requested integration only. Read the target repository instructions 
 ## Procedure
 
 1. Prefer one task folder in an existing authorized profile. Map the skill to crew/skills/<profile>/<name>/SKILL.md through review. Keep the name equal to the directory, description trigger explicit and the handoff check last. Never mount the entire pack.
-2. For a new profile trace its SOUL, manifest, skills volume, identity, jobs and configure_hermes. Provisioning loops over profiles and can create a chat bot. Use a separate worker for a non-chat role.
+2. For a new profile trace its SOUL, manifest, skills volume, identity, jobs and configure_hermes. Personas from personas.json are rendered by spec_personas.py from their mode: expert-bot gets a bot, case-worker and advisor a profile without chat identity. Use a separate worker for a non-chat role.
 3. Compare toolsets, disabled defaults and check_low_trust before and after config rendering. Null GitHub app profiles cannot acquire write authority via a prompt. Keep researcher separate from repository, memory and board access. Preserve read-only marketing tools.
 4. Inspect only sanitized effective configuration and catalog in an isolated profile. Check skill collisions with native routes. Revert the mount and profile mapping together if discovery changes.
 

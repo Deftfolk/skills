@@ -16,7 +16,7 @@ Work on the requested integration only. Read the target repository instructions 
 ## Procedure
 
 1. Trace configure_mattermost for profile loop, private decisions and crew channels, membership and per-bot token reuse. The separate SRE setup owns ops. Verify an existing username is the expected bot before issuing credentials. Add a refusal test for a human name collision.
-2. In configure_hermes inspect the effective environment after profile overrides. Baseline MATTERMOST_ALLOW_BOTS=none filters the human path. Keep owner checks and thread replies. Implement df-peer-dialogue on a distinct authenticated event path so teammates can address each other. Do not enable unrestricted bot broadcasts. Preserve suppression of tool progress and restart noise.
+2. In configure_hermes inspect the effective environment after profile overrides. Keep owner checks and thread replies. For teammate conversation use Hermes's verified bot admission: MATTERMOST_ALLOW_BOTS=mentions, never all, with gateway.bot_loop_guard on. Do not enable unrestricted bot broadcasts. Preserve suppression of tool progress and restart noise.
 3. For a silent bot check identity, membership, enabled platform, home channel, owner ID and explicit mention in that order. Do not assume DM or unmentioned follow-up support from the flags alone. Route asynchronous results through df-mattermost-thread.
 
 D-150 validates home_channel before applying profiles with tokens. Chief uses decisions. PM, Researcher and Marketing use crew. Missing home channel must fail setup. This does not authorize moving a private reply there.
