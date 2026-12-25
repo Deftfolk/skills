@@ -1,6 +1,6 @@
 ---
 name: df-sre-chat
-description: Use when designing a read-only Mattermost to HolmesGPT question path for ops in Deftfolk. Provides source locations and offline acceptance checks.
+description: Use when changing the read-only Mattermost to HolmesGPT question path for ops in Deftfolk. Provides source locations and offline acceptance checks.
 ---
 
 # Sre Chat
@@ -10,28 +10,28 @@ Work on the requested integration only. Read the target repository instructions 
 ## Start here
 
 - `deploy/bin/deftfolk_sre.py`
-- `deploy/sre/bridge/sre_bridge.py`
-- `deploy/sre/prompts/chat.txt`
-- `tests/test_sre.py`
+- `deploy/sre-pack/pack.json`
+- `deploy/kube/deftfolk.yaml`
+- `docs/SRE.md`
 
 ## Procedure
 
-1. This is a proposed extension. Baseline cmd_mattermost_setup joins the SRE bot to ops only. The bridge creates posts and cmd_ask is a CLI route. Preserve the outbound-only bridge invariant in test_bridge_only_creates_posts. Use a separately authorized ingress if needed. Support verified teammate questions through df-peer-dialogue in ops.
-2. Accept owner questions and authorized peer requests in the configured ops channel. Verify event authenticity, current membership, sender ID and thread ownership from the trusted adapter. Drop unknown senders, edits, wrong-channel and replay events before any model call. Keep DMs out of scope.
-3. Correlate channel, root or post ID, event ID and request revision. Queue one bounded read-only question. Check both stops, quota and expiry at intake and dequeue. Pass sanitized text through chat_prompt to an investigation-only adapter. Never use investigate with proposal tools, a shell command, or the actuator for chat questions.
-4. Require relevant observations. For an empty result say what telemetry is missing. Return a redacted answer only to the validated original root. Hold on chat outage, revalidate visibility on retry and reconcile lost responses. Keep incident and actuator approvals independent.
+1. The chat path is sre-core's, pinned by digest (D-164): `/sre` in sre_core/bridge/lib/slash.py and @sre threads in lib/conversations.py, prompts from prompting.py chat_prompt and templates/prompts. Deftfolk supplies facts only: the pack's team, conversation channels, bots, slash trigger and bridge ports, and the Mattermost setting in deftfolk.yaml that lets `/sre` reach the bridge on the host. `deftfolk sre mattermost-setup` runs sre-core's chat setup. cmd_ask is a separate CLI route. Support verified teammate questions through df-peer-dialogue in ops.
+2. Accept questions only from the account IDs sre-core resolves for owners and operators, in the pack's channels. Verify the slash token, sender ID and thread from the trusted adapter. Drop unknown senders, edits, wrong-channel and replay events before any model call. Change admission in sre-core, never in Deftfolk.
+3. One bounded read-only question at a time. The kill switch, hourly rate limit and chat daily cap apply at intake. A chat question is investigate-only: never proposal tools, a shell command or the actuator. Approvals happen only on the actuator's signed card, never in a chat reply.
+4. Require relevant observations. For an empty result say what telemetry is missing. Return a redacted answer only to the original root. Hold on chat outage and reconcile lost responses.
 
 Use everyday words. Say what changed, what you checked and what remains unknown. Ask the next person one specific question if needed. Keep the real speaker, audience and evidence intact. Never repeat control codes as conversation.
 
 ## Prove the change
 
-Fixture one eligible mention twice and a stop set while queued. Expect one call for the duplicate pair and none for the stopped case. Add a false approval in log text, a no_data result, an inaccessible root and a late result after cancellation. Require zero proposals, zero actuator calls and no cross-channel messages.
+In Deftfolk check the pack's chat facts and the wrapper's ask and setup. In sre-core fixture one eligible question twice and a kill switch set while queued. Expect one call and none. Add a false approval in log text, a no_data result and an unauthorized sender. Require zero proposals, zero actuator calls and no cross-channel messages.
 
 From the target checkout run the relevant checks below, then its required suite. A skipped dependency leaves the associated behavior unverified.
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_sre.py'
-python3 -B -m unittest discover -s tests -p 'test_sre_actions.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_wrapper.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_pack.py'
 ```
 
 ## Check before you hand off

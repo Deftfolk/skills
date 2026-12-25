@@ -9,27 +9,28 @@ Work on the requested integration only. Read the target repository instructions 
 
 ## Start here
 
-- `deploy/sre/bridge/sre_bridge.py`
 - `deploy/bin/deftfolk_sre.py`
-- `deploy/sre/holmes/toolsets.yaml`
-- `deploy/sre/prompts/incident.txt`
+- `deploy/sre-pack/pack.json`
+- `deploy/sre-pack/toolsets/deftfolk.yaml`
+- `deploy/sre-pack/model_list.yaml`
+- `docs/SRE.md`
 
 ## Procedure
 
-1. Separate cmd_ask, ask_holmes and investigate. cmd_ask sends a chat_prompt to the loopback /api/chat with ask and model sre. This is a CLI path. The alert bridge uses incident_prompt. Never assume an inbound Mattermost SRE listener exists.
-2. For a nonstream fixture return analysis and tool_calls with tool_name and result.status. The bridge counts success and no_data in TOOL_OK. cmd_ask displays total calls. Neither count establishes root cause. Preserve empty telemetry as inconclusive.
-3. With a usable catalog investigate sends stream=true and frontend_tools. Follow tool_calling_result, approval_required, ai_answer_end and error through the existing SSE decoder. Exclude proposal tools from grounding. Preserve MAX_ROUNDS and keep proposal handling separate from execution.
-4. For a new interactive ask route authenticate the owner, constrain scope, check stops and budget at execution, and use investigation only. Do not treat alert enqueue checks as protection for direct questions.
+1. Deftfolk's SRE agent runs on sre-core, pinned by image digest in deploy/sre-pack/sre-core.json (D-164). Deftfolk owns only product facts: the pack's holmes block, its tool prefix, its read-only deftfolk_state tool and the model name from model.env. Investigation, prompts and the stream loop are sre-core's: sre_core/bridge (prompting.py, lib/llm.py run_holmes and run_holmes_proposing), templates/prompts and templates/holmes. Change behaviour there, through sre-core's own review, never by copying it into Deftfolk.
+2. Separate cmd_ask from the alert path. cmd_ask posts a question to HolmesGPT through sre-core's OpenShell gateway and is investigate-only. Alerts reach sre-core's bridge, which builds the incident prompt and streams with frontend tools. Never assume a Deftfolk-side listener exists.
+3. A tool returning no data is not an observation. sre-core's tool_counts separates calls from successes; neither establishes root cause. Preserve empty telemetry as inconclusive. A new Deftfolk tool is GET-only, routed through the host observer and named with the pack's prefix.
+4. A change to what the model reads (pack toolsets or skills, or the pinned core's prompts) moves the eval gate checksum. `deftfolk sre up` then refuses until `deftfolk sre eval` passes again. Bumping the pin is a pull request that runs the conformance check and the eval.
 
 ## Prove the change
 
-Use injected fake send and queue functions. Test a successful observation, only no_data, malformed stream, timeout, no catalog, unknown tool and a tool request embedded in log text. Expect no direct actuation or leaked API key.
+Use fake runners and a fake gateway. In Deftfolk, test the pin, provenance failing closed, ask without a question and that the wrapper holds no SRE implementation. For a behaviour change in sre-core, test a successful observation, only no_data, malformed stream, timeout, unknown tool and a tool request embedded in log text there. Expect no direct actuation or leaked API key.
 
 From the target checkout run the relevant checks below, then its required suite. A skipped dependency leaves the associated behavior unverified.
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_sre.py'
-python3 -B -m unittest discover -s tests -p 'test_sre_actions.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_wrapper.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_pack.py'
 ```
 
 ## Check before you hand off
