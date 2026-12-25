@@ -11,12 +11,12 @@ Work on the requested integration only. Read the target repository instructions 
 
 - `deploy/openshell/openshell.json`
 - `deploy/openshell/policies/hermes.yaml`
-- `deploy/openshell/policies/holmes.yaml`
 - `deploy/bin/deftfolk_openshell.py`
+- `docs/OPENSHELL.md`
 
 ## Procedure
 
-1. Select the affected workload and inspect its policy, startup wrapper and volume declaration. Separate Hermes from HolmesGPT. Multiple personas sharing a workload do not gain independent kernel isolation from a profile setting.
+1. Deftfolk's OpenShell now serves only the experimental Hermes sandbox. HolmesGPT runs in sre-core's own gateway pod, with sre-core's templates/openshell policy, pinned by digest (D-164). Review that policy in sre-core, not here. Inspect the Hermes policy, startup wrapper and volume declaration. Multiple personas sharing a workload do not gain independent kernel isolation from a profile setting.
 2. List the minimum executable paths, mounts, credential sources and destinations required for that task. Check both positive and denied cases against the effective policy. Avoid broad wildcards and unrelated shared writable directories.
 3. Trace cmd_up, cmd_status and cmd_rollback. Distinguish a rendered policy from an enforced sandbox. Capture the previous version and health expectations. Treat an unexpected unsandboxed fallback as an unresolved incident.
 

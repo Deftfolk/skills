@@ -12,7 +12,7 @@ This is an implementation contract for Deftfolk. The JSON graphs and offline Pyt
 | DeliveryWorkflow | Approved engineering work, dependency holds, evidence, review and merge tracking. Never substitute a commercial signal for spec approval. |
 | SupervisorWorkflow and ReminderWorkflow | Existing stall recovery and nudges. Reuse established retry and notification patterns, subject to the correct audience. |
 | ContributionWorkflow | Upstream work and human publication boundary. |
-| SRE bridge and actuator | Keep time-sensitive alert processing, mitigation authorization and execution on their existing dedicated paths. Correlate follow-up work without adding a second actuator. |
+| SRE bridge and actuator | These are sre-core's, pinned by digest, with its own Temporal flow (`sre_core/flow`) apart from the crew worker. A Temporal message there is never an approval: an activity re-checks it with the chat server. Correlate follow-up work without adding a second actuator. |
 
 Use the existing board for short assignments. Only introduce a durable parent when an outcome must survive a restart, span multiple services, wait for a human or honor a deadline. A direct answer, a metric calculation or a simple draft rarely needs a new workflow type. For an additional parent, first test a single private, synthetic sales evaluation. Keep the existing engineering and SRE paths intact.
 

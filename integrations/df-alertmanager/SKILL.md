@@ -9,27 +9,26 @@ Work on the requested integration only. Read the target repository instructions 
 
 ## Start here
 
-- `deploy/sre/alerts.json`
-- `deploy/sre/rules_test.yml`
-- `deploy/sre/prometheus.yml`
-- `deploy/sre/alertmanager.yml`
-- `deploy/sre/bridge/sre_bridge.py`
+- `deploy/sre-pack/rules/deftfolk.json`
+- `deploy/sre-pack/pack.json`
+- `deploy/sre-pack/owners.json`
+- `deploy/sre-pack/plugins.py`
 
 ## Procedure
 
-1. Trace the metric producer and scrape job through the expression, hold duration, severity, team and skill annotation. Edit the source alert catalog rather than rendered output. Include healthy, absent and sustained-failure samples.
-2. Trace the authenticated POST /alertmanager receiver and handle. Watchdog, severity none and missing fingerprints are skipped. Incident state keys combine fingerprint and startsAt. Repeats should reuse one firing record. Resolution belongs to the original root.
-3. Inspect gate before enqueue and worker before investigation. Preserve both stop switches, severity exclusions, cooldown and daily budget. Test the race where the stop is set after enqueue. Never infer a second check without evidence.
-4. The SRE post helper returns an empty ID on failure. Distinguish state recorded from notification delivered. Preserve evidence for recovery if chat itself is down. Do not post private data to another channel.
+1. Deftfolk supplies facts only: its alert rules, the pack's routing (severities, never_investigate, default owner and team), owners per pod, the critical channel and the gauges plugins.py adds (stop switch, crew release). Prometheus, Alertmanager and their configuration are sre-core's templates/monitoring, rendered and installed from the pinned release (D-164). Edit the pack, never rendered output.
+2. Trace the metric producer and scrape job through the expression, hold duration, severity, team and skill annotation. A metric a rule uses must exist; sre_core.lint checks the rule routes to a real skill. Include healthy, absent and sustained-failure samples.
+3. The incident loop is sre-core's sre_core/bridge/lib/incident.py. It reads Alertmanager, keys incidents by fingerprint, skips never_investigate alerts, relays every critical alert to the critical channel without a model call, and caps runs per tick and per day. Preserve the kill switch (`deftfolk sre disable`): alerts still post, nothing is investigated. Change that behaviour in sre-core, not here.
+4. Distinguish state recorded from notification delivered. Preserve evidence if chat itself is down. Never post private data to another channel. The actuator confirms a trigger in Alertmanager itself before any action (CONTRACT.md guard 1).
 
 ## Prove the change
 
-Simulate wrong bearer, duplicated firing, resolution twice, recurrence with new startsAt, outage and restart. Verify one investigation per eligible firing and inspect lost-root behavior explicitly. Run the repository rule checks where available.
+In Deftfolk check the pack shape and run sre-core's conformance and lint against it at the pinned commit. In sre-core simulate a duplicated firing, resolution twice, recurrence, a critical relay during a model outage and restart. Verify one investigation per eligible firing.
 
 From the target checkout run the relevant checks below, then its required suite. A skipped dependency leaves the associated behavior unverified.
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_sre.py'
+python3 -B -m unittest discover -s tests -p 'test_sre_pack.py'
 ```
 
 ## Check before you hand off
