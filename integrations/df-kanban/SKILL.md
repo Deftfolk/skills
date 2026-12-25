@@ -18,7 +18,6 @@ Work on the requested integration only. Read the target repository instructions 
 
 - `crew/scripts/pm/feedback_state.py`
 
-- `crew/scripts/pm/upstream_facts.py`
 
 ## Procedure
 
@@ -29,7 +28,7 @@ Work on the requested integration only. Read the target repository instructions 
 
 D-149 routes risky requests through design first. Use the exact seven signals in the native conversation skill. With multiple repositories and no named target ask once before making a card. Treat release posts as marketing announcements and ask for a missing tag. Proposed Sales roles here are not native routes.
 
-D-151 uses feedback_state.py and upstream_facts.py as pre-run scripts with backoff. Test that a failed model call does not lose an idea. An idea changed by a non-owner needs owner review. For a request without a goal ask one question and create no card.
+D-151 uses feedback_state.py as a pre-run script with backoff. Test that a failed model call does not lose an idea. An idea changed by a non-owner needs owner review. For a request without a goal ask one question and create no card.
 
 ## Prove the change
 
