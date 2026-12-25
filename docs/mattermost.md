@@ -30,6 +30,8 @@ A teammate can initiate a discussion from an authorized timer, alert, assignment
 
 These are illustrative messages. In operation every statement must come from the named participant and reference real work. A worker without a bot can use an explicitly labeled relay, for example **CTO via Team Relay**. Preserve its actual message and verified authorship. Never invent dialogue for a missing role.
 
+Deftfolk implements this thread-first (D-158, 2026-12-24): an owner request made in a #crew thread keeps that thread as its home. The Chief of staff assigns by mention there, teammates consult each other there, Product's result and the delivery updates are replied there, and #decisions keeps one copy of each decision.
+
 ### Peer routing contract
 
 - Bind each project and purpose to an approved channel ID. Use the original channel for existing work. Example additional destinations are private product, engineering and launch channels. Existing crew can host appropriately scoped work. Ops remains for incidents, decisions for owner attention and an account thread for its own case. No new channel is provisioned by this document.
