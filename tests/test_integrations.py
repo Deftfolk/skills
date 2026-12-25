@@ -56,7 +56,7 @@ class Integration(unittest.TestCase):
             with unittest.mock.patch.dict("os.environ", {"TMPDIR": dest}):
                 r = run_pick("mattermost-thread", "df-triage-impact", "--plugin")
             self.assertEqual(r.returncode, 0, r.stderr)
-            folder = Path(r.stdout.decode().strip())
+            folder = Path(r.stdout.decode().strip()).resolve()
             self.assertTrue(folder.is_relative_to(Path(dest).resolve()))
             self.assertEqual(json.loads((folder / ".claude-plugin/plugin.json").read_text())["name"], "deftfolk")
             selected = {p.parent.name: p.read_bytes() for p in (folder / "skills").glob("*/SKILL.md")}
