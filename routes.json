@@ -468,7 +468,7 @@
     "tests/test_openshell.py": "63f79b7eb36f67555c774850688860e0ff3b13fb75fd9754bd561a648e448502",
     "tests/test_ordering.py": "bc5863c71651926240743bb0bace0a9684d3d7e07b1d887ab93a1fb4192e1032",
     "tests/test_outbox.py": "c1fb6435bda84a9fc6b43148d085bda0a5fa9a341f3cbce1148a8a7903c556e0",
-    "tests/test_process.py": "9a114a840fb188189e032c9e34b8e3d9a022c3b57e6645f921cd38dedc2d1b51",
+    "tests/test_process.py": "36c027eb9357c2f8dc456fa4e6a5ea44dfb22919c1b278e123f48e41d931379d",
     "tests/test_spend.py": "c8b6884e016ee0e8889d9412b09b66690edbe8cc5547fc4f7c537323038cf078",
     "tests/test_sre_pack.py": "4983d0149de722747063cd36011c392ac18a41d2726b23aa7864aa5566dbb5cc",
     "tests/test_sre_wrapper.py": "24bdaf5d5354ba967a6ecd95b643002be33a36381a65ed509ead17e1bd719d9e",
