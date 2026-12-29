@@ -144,13 +144,12 @@
       ]
     },
     "sre-actions": {
-      "summary": "changing guarded SRE proposals, owner reactions or remediation policy",
+      "summary": "changing what the SRE agent may change, write approvals or the pinned sre-core release",
       "roles": [
         "sre",
         "security"
       ],
       "sources": [
-        "deploy/sre-pack/catalog.json",
         "deploy/sre-pack/sre-core.json",
         "deploy/bin/deftfolk_sre.py",
         "docs/SRE.md"
@@ -437,24 +436,23 @@
     "deploy/bin/deftfolk_connect.py": "4c7ccd80299cef1944c26769cf65989c62827b4855253063dadc56a4d9a37535",
     "deploy/bin/deftfolk_doctor.py": "15e0021111f65afc898071594b441041690a0feacc2c8c7c047980c4fd43b759",
     "deploy/bin/deftfolk_openshell.py": "dcbe91d7b9151270a61f740f7832c88f5ec03ab8bcffc464d8a897f42f878262",
-    "deploy/bin/deftfolk_sre.py": "48760bb00570dd94b082077ddef32e43435e8361d59a9e924dda7a96f47564cd",
+    "deploy/bin/deftfolk_sre.py": "b1b7c66b48fb3fc1fb8cd5d73c663cd2b798f886e4f63bf1fe51d4558726a3aa",
     "deploy/config.example.env": "fbb70ae99b8b1f79606fcf58be6494a3bd5a9f878eab2eb519abc3d5cdab1fa1",
     "deploy/kube/deftfolk.yaml": "9677cd45980e33293c48ab3fd98242b82564e504048eae53a6420a1ff946412c",
     "deploy/openshell/openshell.json": "1564749b3f15d14efb883198bcf2e9d940dd532281fad19339e12ac23bf51efb",
     "deploy/openshell/policies/hermes.yaml": "65afd7e8cf60c401825ad1d51181f2882e15f5fa37cfd0bfd75fe7c6402d6225",
     "deploy/searxng/settings.yml": "7f2b21a21bf809bfa88b846116f254d3cae252a1890179654e6d6df27487d47f",
-    "deploy/sre-pack/catalog.json": "073f28dddda97bf7b352acedeb51e63054275b8e664c37adcdb368433f118e48",
-    "deploy/sre-pack/evals/cases/mattermost-down-postgres-oom.json": "251eab50094ed1d0987dd912407cae51ff345263250369c89c6cf037c80dd217",
+    "deploy/sre-pack/evals/cases/mattermost-down-postgres-oom.json": "49ccdcf6d81eb4188d16e3e03b4128ad72ab59e9449894fc7f03a479c6a16783",
     "deploy/sre-pack/model_list.yaml": "12d52be7288fc5b6f5ea2b72ff25fc73247d3c883fdf4402fa4ea15ae2d5eef2",
     "deploy/sre-pack/owners.json": "e794b3dbee45a8cc71464c91456ca97bc462289ddeba52484152b39922349121",
-    "deploy/sre-pack/pack.json": "c8fa5620a228d4d1a398367d48f6ca3d94d37ef124f474a744061ecda0c53da8",
+    "deploy/sre-pack/pack.json": "0e2eeeeb521c2beab98c0bf42132be9bead166396a055e1186604c8f23cc93bc",
     "deploy/sre-pack/plugins.py": "6c64a50dcbf69854609849ff5de0afcb2ee182d49f80f2e637ff1198f328aeaa",
     "deploy/sre-pack/rules/deftfolk.json": "53a8dcf980dac8d149c8b9e4df4648614de02704f8850db4a730396212453717",
     "deploy/sre-pack/skills/mattermost-down/SKILL.md": "11047e06ff145ab00444578940e07d7779d74c845ce6cb0df84c4a45f9f431a7",
-    "deploy/sre-pack/sre-core.json": "0e6cc4801aed18ba99f99c3d801e223335ae258ab38e4a467ca71f56bf51e6ee",
+    "deploy/sre-pack/sre-core.json": "e8573a9761c47b507cf7efba476d0ecdf62bed3833eadf7b64118db0e96835e2",
     "deploy/sre-pack/toolsets/deftfolk.yaml": "05c12c0889b4fe7c014fc1e78da4f0f055c2e15f9134358f9206b2774819599c",
     "docs/OPENSHELL.md": "c7d96bb63699e758381d7359786f70532f6f0b7ab6e182b4b79edb89d22582c3",
-    "docs/SRE.md": "deff07fb7f6a063fdd5c123a9a56fa6410a371d48677fdf503548321da208b1c",
+    "docs/SRE.md": "33099421854e605ddd997725782a1784ccc73d3a8455645241f2652d2b88cd86",
     "docs/threat-model.md": "bca96db73791a26a198e08eabfcadd6d93a417565050771b850085caae4fc890",
     "tests/record_histories.py": "9c0f2bd7aa40b249b7befb5fe5b4e11333442fa6cd5839b5d4612f0ef71633e5",
     "tests/test_ansible.py": "2801a577a7ef7b5106c8d0c524458438a3218fbf2928b03297fbf31646d8b785",
@@ -470,8 +468,8 @@
     "tests/test_outbox.py": "c1fb6435bda84a9fc6b43148d085bda0a5fa9a341f3cbce1148a8a7903c556e0",
     "tests/test_process.py": "36c027eb9357c2f8dc456fa4e6a5ea44dfb22919c1b278e123f48e41d931379d",
     "tests/test_spend.py": "c8b6884e016ee0e8889d9412b09b66690edbe8cc5547fc4f7c537323038cf078",
-    "tests/test_sre_pack.py": "4983d0149de722747063cd36011c392ac18a41d2726b23aa7864aa5566dbb5cc",
-    "tests/test_sre_wrapper.py": "24bdaf5d5354ba967a6ecd95b643002be33a36381a65ed509ead17e1bd719d9e",
+    "tests/test_sre_pack.py": "7dd30db5358b53d7df54bffa7328ea1335d22b4e6b3f312ca466162927d3cd1c",
+    "tests/test_sre_wrapper.py": "09b6171b89b964ac17d082405cc639d94c4479c4e1deb443bf67f95541994ce5",
     "tests/test_upgrade.py": "3f43b1742ab1eed627ae029fae3edb6579eb22e68bb68536fa036c13da0ca840",
     "tests/test_workflow_yaml.py": "a15466d0f419a250d315fe1bb020383a5dff3291d10f42b22c640b77a3fcea4b"
   }
