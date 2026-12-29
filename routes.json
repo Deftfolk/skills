@@ -449,7 +449,7 @@
     "deploy/sre-pack/plugins.py": "6c64a50dcbf69854609849ff5de0afcb2ee182d49f80f2e637ff1198f328aeaa",
     "deploy/sre-pack/rules/deftfolk.json": "53a8dcf980dac8d149c8b9e4df4648614de02704f8850db4a730396212453717",
     "deploy/sre-pack/skills/mattermost-down/SKILL.md": "11047e06ff145ab00444578940e07d7779d74c845ce6cb0df84c4a45f9f431a7",
-    "deploy/sre-pack/sre-core.json": "371b8f9bcbef93ef82021239a73abca1b7d95dc862caa4b260b29dac87d74a81",
+    "deploy/sre-pack/sre-core.json": "c7e2938235fa060af1cd4233fcc1dfe4fe52b7785ee8f79a89dbea4b414c7b29",
     "deploy/sre-pack/toolsets/deftfolk.yaml": "05c12c0889b4fe7c014fc1e78da4f0f055c2e15f9134358f9206b2774819599c",
     "docs/OPENSHELL.md": "c7d96bb63699e758381d7359786f70532f6f0b7ab6e182b4b79edb89d22582c3",
     "docs/SRE.md": "33099421854e605ddd997725782a1784ccc73d3a8455645241f2652d2b88cd86",
