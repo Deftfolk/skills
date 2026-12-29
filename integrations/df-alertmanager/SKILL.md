@@ -19,7 +19,7 @@ Work on the requested integration only. Read the target repository instructions 
 1. Deftfolk supplies facts only: its alert rules, the pack's routing (severities, never_investigate, default owner and team), owners per pod, the critical channel and the gauges plugins.py adds (stop switch, crew release). Prometheus, Alertmanager and their configuration are sre-core's templates/monitoring, rendered and installed from the pinned release (D-164). Edit the pack, never rendered output.
 2. Trace the metric producer and scrape job through the expression, hold duration, severity, team and skill annotation. A metric a rule uses must exist; sre_core.lint checks the rule routes to a real skill. Include healthy, absent and sustained-failure samples.
 3. The incident loop is sre-core's sre_core/bridge/lib/incident.py. It reads Alertmanager, keys incidents by fingerprint, skips never_investigate alerts, relays every critical alert to the critical channel without a model call, and caps runs per tick and per day. Preserve the kill switch (`deftfolk sre disable`): alerts still post, nothing is investigated. Change that behaviour in sre-core, not here.
-4. Distinguish state recorded from notification delivered. Preserve evidence if chat itself is down. Never post private data to another channel. The actuator confirms a trigger in Alertmanager itself before any action (CONTRACT.md guard 1).
+4. Distinguish state recorded from notification delivered. Preserve evidence if chat itself is down. Never post private data to another channel. On Podman sre-core runs no fix: an alert ends in a finding and the owner's command.
 
 ## Prove the change
 

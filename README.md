@@ -35,7 +35,7 @@ Use [the role matrix](docs/roles.md) for all 40 roles, their triggers, outputs a
 | Who is this release for? | CMO | Product marketing verifies claims, marketing drafts, growth measures adoption |
 | Can we meet this account's requirements? | Sales | Solutions engineer tests fit. CRO handles exceptions. Humans own commitments. |
 | Is the customer getting the intended result? | Customer success | Support triages, FDE validates the environment, PM follows recurring gaps |
-| What happens during an outage? | SRE | Human incident commander owns high-impact choices. The actuator remains separate. |
+| What happens during an outage? | SRE | Human incident commander owns high-impact choices. The SRE agent recommends; a human acts. |
 
 The owner retains CEO decisions. Existing Deftfolk bot profiles remain unchanged. New CTO, CMO and Product Engineer identities are optional. Sales and Customer Success need tested account isolation before activation. Start other roles as bounded workers or advisors.
 
@@ -102,7 +102,7 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 | [holmesgpt](integrations/df-holmesgpt/SKILL.md) | integrating HolmesGPT investigation, CLI ask or streaming tool results | sre, ai-evaluator |
 | [holmes-runbook](integrations/df-holmes-runbook/SKILL.md) | adding a HolmesGPT runbook, alert mapping or SRE evaluation fixture | sre, ai-evaluator |
 | [alertmanager](integrations/df-alertmanager/SKILL.md) | connecting Prometheus alerts through Alertmanager to Mattermost incident threads | sre, platform |
-| [sre-actions](integrations/df-sre-actions/SKILL.md) | changing guarded SRE proposals, owner reactions or remediation policy | sre, security |
+| [sre-actions](integrations/df-sre-actions/SKILL.md) | changing what the SRE agent may change, write approvals or the pinned sre-core release | sre, security |
 | [temporal](integrations/df-temporal/SKILL.md) | changing Temporal workflow history, retry semantics or durable handoffs | platform, chief-of-staff |
 | [github-apps](integrations/df-github-apps/SKILL.md) | connecting a repository, troubleshooting GitHub App access or changing MCP permissions | platform, security |
 | [gh-aw](integrations/df-gh-aw/SKILL.md) | editing GitHub Agentic Workflows for implementation, review or verified delivery | engineer, reviewer |
@@ -124,7 +124,7 @@ Use the key in the first column with `pick.py`. Each guide names the relevant fi
 | A direct reply is threaded but the later PR notice is elsewhere | `mattermost-thread` | The gateway and Temporal use different senders. |
 | An alert reaches ops but the diagnosis lacks observations | `holmesgpt` | A tool returning no data cannot establish the cause. |
 | The wrong incident instructions were selected | `holmes-runbook` | Validate the native SRE annotation and folder mapping. |
-| A human wants to ask SRE in chat | `sre-chat` | Read-only route in sre-core. Preserve separate actuator approval. |
+| A human wants to ask SRE in chat | `sre-chat` | Read-only route in sre-core. A chat reply never approves a write. |
 | A portable skill duplicates a native one | `persona-import` | Keep one authoritative handler and preserve its native contract. |
 
 ## Hermes and other workers
